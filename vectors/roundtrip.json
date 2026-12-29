@@ -5,7 +5,7 @@
     {
       "id": "roundtrip/diagnostic/defaults",
       "target": "diagnostic",
-      "description": "schema_version defaults to 0.1.0 and is always serialized.",
+      "description": "schema_version defaults to 0.2.0 and is always serialized.",
       "input": {
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
@@ -13,7 +13,7 @@
         "source": "acme"
       },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
@@ -25,21 +25,29 @@
       "target": "diagnostic",
       "description": "Every declared Diagnostic attribute survives parse and serialize unchanged.",
       "input": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "code": "VALIDATE_XREF_UNRESOLVED",
         "severity": "warning",
         "message": "Unresolved cross-reference to '#clause-5'.",
         "source": "globex",
         "status": "open",
         "location": {
-          "document": "sources/doc-12345.adoc",
-          "element_id": "clause-5",
-          "line": 42,
-          "column": 3,
-          "span": {
-            "start": 1200,
-            "end": 1240
-          }
+          "artifact": "file:///home/user/sources/doc-12345.adoc",
+          "range": {
+            "start": {
+              "line": 42,
+              "column": 3
+            },
+            "end": {
+              "line": 42,
+              "column": 40
+            }
+          },
+          "pointer": "/sections/clause-5",
+          "pointer_scheme": "json-pointer",
+          "symbol": "validate.xref",
+          "context": "Unresolved cross-reference to '#clause-5'.",
+          "metanorma:element_id": "clause-5"
         },
         "notes": [
           "Check the anchor name.",
@@ -50,9 +58,17 @@
             "code": "DOC_XREF_UNRESOLVED",
             "message": "Same target referenced here.",
             "location": {
-              "document": "sources/doc-12345.adoc",
-              "line": 17,
-              "column": 1
+              "artifact": "file:///home/user/sources/doc-12345.adoc",
+              "range": {
+                "start": {
+                  "line": 17,
+                  "column": 1
+                },
+                "end": {
+                  "line": 17,
+                  "column": 20
+                }
+              }
             }
           }
         ],
@@ -64,21 +80,29 @@
         }
       },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "code": "VALIDATE_XREF_UNRESOLVED",
         "severity": "warning",
         "message": "Unresolved cross-reference to '#clause-5'.",
         "source": "globex",
         "status": "open",
         "location": {
-          "document": "sources/doc-12345.adoc",
-          "element_id": "clause-5",
-          "line": 42,
-          "column": 3,
-          "span": {
-            "start": 1200,
-            "end": 1240
-          }
+          "artifact": "file:///home/user/sources/doc-12345.adoc",
+          "range": {
+            "start": {
+              "line": 42,
+              "column": 3
+            },
+            "end": {
+              "line": 42,
+              "column": 40
+            }
+          },
+          "pointer": "/sections/clause-5",
+          "pointer_scheme": "json-pointer",
+          "symbol": "validate.xref",
+          "context": "Unresolved cross-reference to '#clause-5'.",
+          "metanorma:element_id": "clause-5"
         },
         "notes": [
           "Check the anchor name.",
@@ -89,9 +113,17 @@
             "code": "DOC_XREF_UNRESOLVED",
             "message": "Same target referenced here.",
             "location": {
-              "document": "sources/doc-12345.adoc",
-              "line": 17,
-              "column": 1
+              "artifact": "file:///home/user/sources/doc-12345.adoc",
+              "range": {
+                "start": {
+                  "line": 17,
+                  "column": 1
+                },
+                "end": {
+                  "line": 17,
+                  "column": 20
+                }
+              }
             }
           }
         ],
@@ -119,7 +151,7 @@
         ]
       },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
@@ -140,7 +172,7 @@
         "source": "globex"
       },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "name": "globex.compile",
         "level": "info",
         "source": "globex"
@@ -150,14 +182,14 @@
       "id": "roundtrip/channel/full",
       "target": "channel",
       "input": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "name": "globex.compile",
         "level": "info",
         "source": "globex",
         "description": "Document compile pipeline progress."
       },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "name": "globex.compile",
         "level": "info",
         "source": "globex",
@@ -173,7 +205,7 @@
         "level": "info"
       },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "timestamp": "2026-12-29T02:00:00Z",
         "channel": "globex.compile",
         "level": "info"
@@ -183,7 +215,7 @@
       "id": "roundtrip/log_event/full",
       "target": "log_event",
       "input": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "timestamp": "2026-12-29T02:00:00Z",
         "channel": "globex.compile",
         "level": "info",
@@ -195,7 +227,7 @@
         "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001"
       },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "timestamp": "2026-12-29T02:00:00Z",
         "channel": "globex.compile",
         "level": "info",
@@ -222,10 +254,10 @@
         ]
       },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "diagnostics": [
           {
-            "schema_version": "0.1.0",
+            "schema_version": "0.2.0",
             "code": "ACME_PARSE_ERROR",
             "severity": "error",
             "message": "Unexpected token at line 1",
@@ -238,38 +270,129 @@
       "id": "roundtrip/diagnostics/full",
       "target": "diagnostics",
       "input": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "diagnostics": [
           {
-            "schema_version": "0.1.0",
+            "schema_version": "0.2.0",
             "code": "VALIDATE_XREF_UNRESOLVED",
             "severity": "warning",
             "message": "Unresolved cross-reference to '#clause-5'.",
             "source": "globex",
             "location": {
-              "document": "sources/doc-12345.adoc",
-              "line": 42,
-              "column": 3
+              "artifact": "sources/doc-12345.adoc",
+              "range": {
+                "start": {
+                  "line": 42,
+                  "column": 3
+                },
+                "end": {
+                  "line": 42,
+                  "column": 3
+                }
+              }
             }
           }
         ]
       },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "diagnostics": [
           {
-            "schema_version": "0.1.0",
+            "schema_version": "0.2.0",
             "code": "VALIDATE_XREF_UNRESOLVED",
             "severity": "warning",
             "message": "Unresolved cross-reference to '#clause-5'.",
             "source": "globex",
             "location": {
-              "document": "sources/doc-12345.adoc",
-              "line": 42,
-              "column": 3
+              "artifact": "sources/doc-12345.adoc",
+              "range": {
+                "start": {
+                  "line": 42,
+                  "column": 3
+                },
+                "end": {
+                  "line": 42,
+                  "column": 3
+                }
+              }
             }
           }
         ]
+      }
+    },
+    {
+      "id": "roundtrip/location/full",
+      "target": "location",
+      "description": "Every Location facet survives parse and serialize unchanged; namespaced extension attributes are preserved.",
+      "input": {
+        "artifact": "file:///C:/work/sources/a.adoc",
+        "range": {
+          "start": {
+            "offset": 10,
+            "line": 2,
+            "column": 1
+          },
+          "end": {
+            "offset": 12,
+            "line": 2,
+            "column": 3
+          }
+        },
+        "pointer": "clause-5",
+        "pointer_scheme": "element-id",
+        "symbol": "validate.xref",
+        "context": "see clause 5",
+        "metanorma:element_id": "clause-5"
+      },
+      "output": {
+        "artifact": "file:///C:/work/sources/a.adoc",
+        "range": {
+          "start": {
+            "offset": 10,
+            "line": 2,
+            "column": 1
+          },
+          "end": {
+            "offset": 12,
+            "line": 2,
+            "column": 3
+          }
+        },
+        "pointer": "clause-5",
+        "pointer_scheme": "element-id",
+        "symbol": "validate.xref",
+        "context": "see clause 5",
+        "metanorma:element_id": "clause-5"
+      }
+    },
+    {
+      "id": "roundtrip/diagnostic/unknown-location-fields",
+      "target": "diagnostic",
+      "description": "Unknown fields of a nested Location are preserved on serialize.",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "artifact": "sources/a.adoc",
+          "future_location_field": {
+            "k": 1
+          }
+        }
+      },
+      "output": {
+        "schema_version": "0.2.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "artifact": "sources/a.adoc",
+          "future_location_field": {
+            "k": 1
+          }
+        }
       }
     }
   ]

@@ -4,11 +4,13 @@
   "profiles": {
     "acme": {
       "profile": "acme",
-      "profile_version": "0.1.0",
-      "schema_version": "0.1.0",
+      "profile_version": "0.2.0",
+      "schema_version": "0.2.0",
       "source": "acme",
       "description": "Minimal acme profile for conformance vectors.",
-      "code_prefixes": ["ACME_"],
+      "code_prefixes": [
+        "ACME_"
+      ],
       "codes": {
         "ACME_PARSE_ERROR": {
           "source": "acme",
@@ -25,7 +27,10 @@
         "acme.record_id": {
           "type": "string",
           "description": "Bibliographic item identifier.",
-          "applies_to": ["Diagnostic", "LogEvent"]
+          "applies_to": [
+            "Diagnostic",
+            "LogEvent"
+          ]
         }
       },
       "channels": [
@@ -39,11 +44,16 @@
     },
     "globex": {
       "profile": "globex",
-      "profile_version": "0.1.0",
-      "schema_version": "0.1.0",
+      "profile_version": "0.2.0",
+      "schema_version": "0.2.0",
       "source": "globex",
       "description": "Minimal globex profile for conformance vectors.",
-      "code_prefixes": ["GLOBEX_", "DOC_", "VALIDATE_", "TEMPLATE_"],
+      "code_prefixes": [
+        "GLOBEX_",
+        "DOC_",
+        "VALIDATE_",
+        "TEMPLATE_"
+      ],
       "codes": {
         "GLOBEX_COMPILE_ERROR": {
           "source": "globex",
@@ -65,12 +75,17 @@
         "globex.document_type": {
           "type": "string",
           "description": "Globex document type.",
-          "applies_to": ["Diagnostic", "LogEvent"]
+          "applies_to": [
+            "Diagnostic",
+            "LogEvent"
+          ]
         },
         "globex.profile": {
           "type": "string",
           "description": "Document profile name.",
-          "applies_to": ["Diagnostic"]
+          "applies_to": [
+            "Diagnostic"
+          ]
         }
       },
       "channels": [
@@ -84,8 +99,8 @@
     },
     "example": {
       "profile": "example",
-      "profile_version": "0.1.0",
-      "schema_version": "0.1.0",
+      "profile_version": "0.2.0",
+      "schema_version": "0.2.0",
       "source": "example",
       "description": "Example profile using the implicit source prefix and an integer extension.",
       "codes": {
@@ -99,12 +114,17 @@
         "example.step": {
           "type": "integer",
           "description": "1-based step number.",
-          "applies_to": ["Diagnostic"]
+          "applies_to": [
+            "Diagnostic"
+          ]
         },
         "example.run_id": {
           "type": "string",
           "description": "Run identifier.",
-          "applies_to": ["Diagnostic", "LogEvent"]
+          "applies_to": [
+            "Diagnostic",
+            "LogEvent"
+          ]
         }
       },
       "channels": [
@@ -138,7 +158,11 @@
     {
       "id": "profile/valid-minimal-inline",
       "validate": "profile",
-      "profile": { "profile": "acme", "source": "acme", "schema_version": "0.1.0" },
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.2.0"
+      },
       "errors": []
     },
     {
@@ -146,11 +170,13 @@
       "validate": "profile",
       "profile": {
         "profile": "example",
-        "profile_version": "0.1.0",
-        "schema_version": "0.1.0",
+        "profile_version": "0.2.0",
+        "schema_version": "0.2.0",
         "source": "example",
         "description": "Inline example profile.",
-        "code_prefixes": ["EXAMPLE_"],
+        "code_prefixes": [
+          "EXAMPLE_"
+        ],
         "codes": {
           "EXAMPLE_NOTICE": {
             "source": "example",
@@ -162,7 +188,10 @@
           "example.run_id": {
             "type": "string",
             "description": "Run identifier.",
-            "applies_to": ["Diagnostic", "LogEvent"]
+            "applies_to": [
+              "Diagnostic",
+              "LogEvent"
+            ]
           }
         },
         "channels": [
@@ -182,9 +211,12 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "codes": {
-          "ACME_FAILURE": { "source": "acme", "summary": "Failure." }
+          "ACME_FAILURE": {
+            "source": "acme",
+            "summary": "Failure."
+          }
         }
       },
       "errors": []
@@ -192,32 +224,74 @@
     {
       "id": "profile/missing-source",
       "validate": "profile",
-      "profile": { "profile": "acme", "schema_version": "0.1.0" },
-      "errors": [{ "pointer": "/source", "keyword": "required" }]
+      "profile": {
+        "profile": "acme",
+        "schema_version": "0.2.0"
+      },
+      "errors": [
+        {
+          "pointer": "/source",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "profile/missing-profile-name",
       "validate": "profile",
-      "profile": { "source": "acme", "schema_version": "0.1.0" },
-      "errors": [{ "pointer": "/profile", "keyword": "required" }]
+      "profile": {
+        "source": "acme",
+        "schema_version": "0.2.0"
+      },
+      "errors": [
+        {
+          "pointer": "/profile",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "profile/missing-schema-version",
       "validate": "profile",
-      "profile": { "profile": "acme", "source": "acme" },
-      "errors": [{ "pointer": "/schema_version", "keyword": "required" }]
+      "profile": {
+        "profile": "acme",
+        "source": "acme"
+      },
+      "errors": [
+        {
+          "pointer": "/schema_version",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "profile/bad-profile-name",
       "validate": "profile",
-      "profile": { "profile": "Acme", "source": "acme", "schema_version": "0.1.0" },
-      "errors": [{ "pointer": "/profile", "keyword": "pattern" }]
+      "profile": {
+        "profile": "Acme",
+        "source": "acme",
+        "schema_version": "0.2.0"
+      },
+      "errors": [
+        {
+          "pointer": "/profile",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "profile/bad-schema-version",
       "validate": "profile",
-      "profile": { "profile": "acme", "source": "acme", "schema_version": "0.1" },
-      "errors": [{ "pointer": "/schema_version", "keyword": "pattern" }]
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.1"
+      },
+      "errors": [
+        {
+          "pointer": "/schema_version",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "profile/code-wrong-namespace",
@@ -225,12 +299,20 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "codes": {
-          "OTHER_FAILURE": { "source": "acme", "summary": "Failure." }
+          "OTHER_FAILURE": {
+            "source": "acme",
+            "summary": "Failure."
+          }
         }
       },
-      "errors": [{ "pointer": "/codes/OTHER_FAILURE", "keyword": "namespace" }]
+      "errors": [
+        {
+          "pointer": "/codes/OTHER_FAILURE",
+          "keyword": "namespace"
+        }
+      ]
     },
     {
       "id": "profile/code-prefix-pattern",
@@ -238,10 +320,17 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.1.0",
-        "code_prefixes": ["ACM-"]
+        "schema_version": "0.2.0",
+        "code_prefixes": [
+          "ACM-"
+        ]
       },
-      "errors": [{ "pointer": "/code_prefixes/0", "keyword": "pattern" }]
+      "errors": [
+        {
+          "pointer": "/code_prefixes/0",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "profile/extension-wrong-namespace",
@@ -249,12 +338,19 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "extensions": {
-          "other.run_id": { "type": "string" }
+          "other.run_id": {
+            "type": "string"
+          }
         }
       },
-      "errors": [{ "pointer": "/extensions/other.run_id", "keyword": "namespace" }]
+      "errors": [
+        {
+          "pointer": "/extensions/other.run_id",
+          "keyword": "namespace"
+        }
+      ]
     },
     {
       "id": "profile/extension-unnamespaced",
@@ -262,12 +358,19 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "extensions": {
-          "run_id": { "type": "string" }
+          "run_id": {
+            "type": "string"
+          }
         }
       },
-      "errors": [{ "pointer": "/extensions/run_id", "keyword": "namespace" }]
+      "errors": [
+        {
+          "pointer": "/extensions/run_id",
+          "keyword": "namespace"
+        }
+      ]
     },
     {
       "id": "profile/extension-bad-type",
@@ -275,12 +378,19 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "extensions": {
-          "acme.run_id": { "type": "uuid" }
+          "acme.run_id": {
+            "type": "uuid"
+          }
         }
       },
-      "errors": [{ "pointer": "/extensions/acme.run_id/type", "keyword": "enum" }]
+      "errors": [
+        {
+          "pointer": "/extensions/acme.run_id/type",
+          "keyword": "enum"
+        }
+      ]
     },
     {
       "id": "profile/extension-missing-type",
@@ -288,12 +398,17 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "extensions": {
           "acme.run_id": {}
         }
       },
-      "errors": [{ "pointer": "/extensions/acme.run_id/type", "keyword": "required" }]
+      "errors": [
+        {
+          "pointer": "/extensions/acme.run_id/type",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "profile/channel-wrong-namespace",
@@ -301,12 +416,21 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "channels": [
-          { "name": "other.workflow", "level": "info", "source": "acme" }
+          {
+            "name": "other.workflow",
+            "level": "info",
+            "source": "acme"
+          }
         ]
       },
-      "errors": [{ "pointer": "/channels/0/name", "keyword": "namespace" }]
+      "errors": [
+        {
+          "pointer": "/channels/0/name",
+          "keyword": "namespace"
+        }
+      ]
     },
     {
       "id": "profile/channel-bad-level",
@@ -314,12 +438,21 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "channels": [
-          { "name": "acme.workflow", "level": "verbose", "source": "acme" }
+          {
+            "name": "acme.workflow",
+            "level": "verbose",
+            "source": "acme"
+          }
         ]
       },
-      "errors": [{ "pointer": "/channels/0/level", "keyword": "enum" }]
+      "errors": [
+        {
+          "pointer": "/channels/0/level",
+          "keyword": "enum"
+        }
+      ]
     },
     {
       "id": "profile/channel-source-mismatch",
@@ -327,12 +460,21 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "channels": [
-          { "name": "acme.workflow", "level": "info", "source": "other" }
+          {
+            "name": "acme.workflow",
+            "level": "info",
+            "source": "other"
+          }
         ]
       },
-      "errors": [{ "pointer": "/channels/0/source", "keyword": "const" }]
+      "errors": [
+        {
+          "pointer": "/channels/0/source",
+          "keyword": "const"
+        }
+      ]
     },
     {
       "id": "profile/unknown-top-level-property",
@@ -340,10 +482,15 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "extra": true
       },
-      "errors": [{ "pointer": "/extra", "keyword": "additionalProperties" }]
+      "errors": [
+        {
+          "pointer": "/extra",
+          "keyword": "additionalProperties"
+        }
+      ]
     },
     {
       "id": "profile/code-entry-missing-summary",
@@ -351,12 +498,19 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "codes": {
-          "ACME_FAILURE": { "source": "acme" }
+          "ACME_FAILURE": {
+            "source": "acme"
+          }
         }
       },
-      "errors": [{ "pointer": "/codes/ACME_FAILURE/summary", "keyword": "required" }]
+      "errors": [
+        {
+          "pointer": "/codes/ACME_FAILURE/summary",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "profile/code-entry-bad-severity",
@@ -364,7 +518,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "codes": {
           "ACME_FAILURE": {
             "source": "acme",
@@ -373,19 +527,29 @@
           }
         }
       },
-      "errors": [{ "pointer": "/codes/ACME_FAILURE/default_severity", "keyword": "enum" }]
+      "errors": [
+        {
+          "pointer": "/codes/ACME_FAILURE/default_severity",
+          "keyword": "enum"
+        }
+      ]
     },
     {
       "id": "registry/valid-acme",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["acme", "globex"],
+      "profile_refs": [
+        "acme",
+        "globex"
+      ],
       "input": {
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
         "source": "acme",
-        "metadata": { "acme.record_id": "REC-12345" }
+        "metadata": {
+          "acme.record_id": "REC-12345"
+        }
       },
       "errors": []
     },
@@ -393,13 +557,19 @@
       "id": "registry/valid-globex-iso-prefix",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["acme", "globex"],
+      "profile_refs": [
+        "acme",
+        "globex"
+      ],
       "input": {
         "code": "DOC_XREF_UNRESOLVED",
         "severity": "warning",
         "message": "Unresolved cross-reference.",
         "source": "globex",
-        "metadata": { "globex.document_type": "article", "globex.profile": "docs" }
+        "metadata": {
+          "globex.document_type": "article",
+          "globex.profile": "docs"
+        }
       },
       "errors": []
     },
@@ -407,7 +577,10 @@
       "id": "registry/valid-globex-gb-prefix",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["acme", "globex"],
+      "profile_refs": [
+        "acme",
+        "globex"
+      ],
       "input": {
         "code": "TEMPLATE_HEADER_INVALID",
         "severity": "error",
@@ -420,13 +593,19 @@
       "id": "registry/valid-example-implicit-prefix",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["example", "acme"],
+      "profile_refs": [
+        "example",
+        "acme"
+      ],
       "input": {
         "code": "EXAMPLE_NOTICE",
         "severity": "info",
         "message": "A generic notice.",
         "source": "example",
-        "metadata": { "example.step": 3, "example.run_id": "run-42" }
+        "metadata": {
+          "example.step": 3,
+          "example.run_id": "run-42"
+        }
       },
       "errors": []
     },
@@ -434,80 +613,129 @@
       "id": "registry/unregistered-source",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["acme", "globex"],
+      "profile_refs": [
+        "acme",
+        "globex"
+      ],
       "input": {
         "code": "UNREGISTERED_NOTICE",
         "severity": "warning",
         "message": "Term not found.",
         "source": "unregistered"
       },
-      "errors": [{ "pointer": "/source", "keyword": "unregistered_source" }]
+      "errors": [
+        {
+          "pointer": "/source",
+          "keyword": "unregistered_source"
+        }
+      ]
     },
     {
       "id": "registry/code-wrong-namespace",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["acme", "globex"],
+      "profile_refs": [
+        "acme",
+        "globex"
+      ],
       "input": {
         "code": "GLOBEX_COMPILE_ERROR",
         "severity": "error",
         "message": "Compile failed.",
         "source": "acme"
       },
-      "errors": [{ "pointer": "/code", "keyword": "namespace" }]
+      "errors": [
+        {
+          "pointer": "/code",
+          "keyword": "namespace"
+        }
+      ]
     },
     {
       "id": "registry/code-wrong-namespace-globex",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["acme", "globex"],
+      "profile_refs": [
+        "acme",
+        "globex"
+      ],
       "input": {
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Parse failed.",
         "source": "globex"
       },
-      "errors": [{ "pointer": "/code", "keyword": "namespace" }]
+      "errors": [
+        {
+          "pointer": "/code",
+          "keyword": "namespace"
+        }
+      ]
     },
     {
       "id": "registry/extension-undeclared",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["acme", "globex"],
+      "profile_refs": [
+        "acme",
+        "globex"
+      ],
       "input": {
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Parse failed.",
         "source": "acme",
-        "metadata": { "acme.unknown_extension": "x" }
+        "metadata": {
+          "acme.unknown_extension": "x"
+        }
       },
-      "errors": [{ "pointer": "/metadata/acme.unknown_extension", "keyword": "undeclared_extension" }]
+      "errors": [
+        {
+          "pointer": "/metadata/acme.unknown_extension",
+          "keyword": "undeclared_extension"
+        }
+      ]
     },
     {
       "id": "registry/extension-wrong-type",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["acme", "globex"],
+      "profile_refs": [
+        "acme",
+        "globex"
+      ],
       "input": {
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Parse failed.",
         "source": "acme",
-        "metadata": { "acme.record_id": 42 }
+        "metadata": {
+          "acme.record_id": 42
+        }
       },
-      "errors": [{ "pointer": "/metadata/acme.record_id", "keyword": "type" }]
+      "errors": [
+        {
+          "pointer": "/metadata/acme.record_id",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "registry/extension-cross-profile",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["acme", "globex"],
+      "profile_refs": [
+        "acme",
+        "globex"
+      ],
       "input": {
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Parse failed.",
         "source": "acme",
-        "metadata": { "globex.document_type": "article" }
+        "metadata": {
+          "globex.document_type": "article"
+        }
       },
       "errors": []
     },
@@ -515,13 +743,19 @@
       "id": "registry/unknown-plain-metadata",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["acme", "globex"],
+      "profile_refs": [
+        "acme",
+        "globex"
+      ],
       "input": {
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Parse failed.",
         "source": "acme",
-        "metadata": { "note": "free-form", "step": 3 }
+        "metadata": {
+          "note": "free-form",
+          "step": 3
+        }
       },
       "errors": []
     },
@@ -529,27 +763,44 @@
       "id": "registry/extension-integer-wrong-type",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["example", "acme"],
+      "profile_refs": [
+        "example",
+        "acme"
+      ],
       "input": {
         "code": "EXAMPLE_NOTICE",
         "severity": "info",
         "message": "Notice.",
         "source": "example",
-        "metadata": { "example.step": "three" }
+        "metadata": {
+          "example.step": "three"
+        }
       },
-      "errors": [{ "pointer": "/metadata/example.step", "keyword": "type" }]
+      "errors": [
+        {
+          "pointer": "/metadata/example.step",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "registry/schema-invalid-input-first",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["acme"],
+      "profile_refs": [
+        "acme"
+      ],
       "input": {
         "severity": "error",
         "message": "Missing code.",
         "source": "acme"
       },
-      "errors": [{ "pointer": "/code", "keyword": "required" }]
+      "errors": [
+        {
+          "pointer": "/code",
+          "keyword": "required"
+        }
+      ]
     }
   ]
 }

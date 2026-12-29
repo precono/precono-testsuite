@@ -18,7 +18,7 @@
       "target": "diagnostic",
       "description": "schema_version is accepted when explicit.",
       "input": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
@@ -30,25 +30,51 @@
       "target": "diagnostic",
       "description": "Every declared Diagnostic attribute at once.",
       "input": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "code": "VALIDATE_XREF_UNRESOLVED",
         "severity": "warning",
         "message": "Unresolved cross-reference to '#clause-5'.",
         "source": "globex",
         "status": "open",
         "location": {
-          "document": "sources/doc-12345.adoc",
-          "element_id": "clause-5",
-          "line": 42,
-          "column": 3,
-          "span": { "start": 1200, "end": 1240 }
+          "artifact": "file:///home/user/sources/doc-12345.adoc",
+          "range": {
+            "start": {
+              "line": 42,
+              "column": 3
+            },
+            "end": {
+              "line": 42,
+              "column": 40
+            }
+          },
+          "pointer": "/sections/clause-5",
+          "pointer_scheme": "json-pointer",
+          "symbol": "validate.xref",
+          "context": "Unresolved cross-reference to '#clause-5'.",
+          "metanorma:element_id": "clause-5"
         },
-        "notes": ["Check the anchor name.", "The anchor may be defined in a later include."],
+        "notes": [
+          "Check the anchor name.",
+          "The anchor may be defined in a later include."
+        ],
         "related": [
           {
             "code": "DOC_XREF_UNRESOLVED",
             "message": "Same target referenced here.",
-            "location": { "document": "sources/doc-12345.adoc", "line": 17, "column": 1 }
+            "location": {
+              "artifact": "file:///home/user/sources/doc-12345.adoc",
+              "range": {
+                "start": {
+                  "line": 17,
+                  "column": 1
+                },
+                "end": {
+                  "line": 17,
+                  "column": 20
+                }
+              }
+            }
           }
         ],
         "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001",
@@ -57,7 +83,9 @@
           "globex.profile": "docs",
           "acme.record_id": "REC-12345"
         },
-        "unmapped": { "legacy_field": "kept" }
+        "unmapped": {
+          "legacy_field": "kept"
+        }
       }
     },
     {
@@ -69,52 +97,85 @@
         "severity": "error",
         "message": "Unexpected token at line 1",
         "source": "acme",
-        "future_attr": [1, 2, 3]
+        "future_attr": [
+          1,
+          2,
+          3
+        ]
       }
     },
     {
-      "id": "diagnostic/location-document-only",
+      "id": "diagnostic/location-artifact-only",
       "target": "diagnostic",
       "input": {
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Bad record",
         "source": "acme",
-        "location": { "document": "sources/a.adoc" }
-      }
+        "location": {
+          "artifact": "sources/a.adoc"
+        }
+      },
+      "description": "A Location with only an artifact URI reference."
     },
     {
-      "id": "diagnostic/location-element-only",
+      "id": "diagnostic/location-pointer-scheme",
       "target": "diagnostic",
       "input": {
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Bad record",
         "source": "acme",
-        "location": { "element_id": "clause-5" }
-      }
+        "location": {
+          "pointer": "clause-5",
+          "pointer_scheme": "element-id"
+        }
+      },
+      "description": "A Location with a pointer and pointer_scheme."
     },
     {
-      "id": "diagnostic/location-line-column",
+      "id": "diagnostic/location-range-line-column",
       "target": "diagnostic",
       "input": {
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Bad record",
         "source": "acme",
-        "location": { "line": 1, "column": 1 }
-      }
+        "location": {
+          "range": {
+            "start": {
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "line": 1,
+              "column": 5
+            }
+          }
+        }
+      },
+      "description": "A Location with a line/column range."
     },
     {
-      "id": "diagnostic/location-span",
+      "id": "diagnostic/location-range-offset",
       "target": "diagnostic",
       "input": {
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Bad record",
         "source": "acme",
-        "location": { "span": { "start": 0, "end": 10 } }
-      }
+        "location": {
+          "range": {
+            "start": {
+              "offset": 0
+            },
+            "end": {
+              "offset": 10
+            }
+          }
+        }
+      },
+      "description": "A Location with a Unicode scalar-value offset range."
     },
     {
       "id": "diagnostic/notes-empty-array",
@@ -139,14 +200,246 @@
       }
     },
     {
-      "id": "location/minimal",
+      "id": "location/range-offset",
       "target": "location",
-      "input": { "document": "sources/a.adoc" }
+      "input": {
+        "range": {
+          "start": {
+            "offset": 5
+          },
+          "end": {
+            "offset": 10
+          }
+        }
+      },
+      "description": "A Unicode scalar-value offset range."
     },
     {
-      "id": "location/span",
+      "id": "location/artifact-file-posix",
       "target": "location",
-      "input": { "span": { "start": 5, "end": 10 } }
+      "description": "A POSIX file URI.",
+      "input": {
+        "artifact": "file:///home/user/sources/a.adoc"
+      }
+    },
+    {
+      "id": "location/artifact-file-windows",
+      "target": "location",
+      "description": "A Windows drive-letter file URI.",
+      "input": {
+        "artifact": "file:///C:/Users/user/sources/a.adoc"
+      }
+    },
+    {
+      "id": "location/artifact-file-macos",
+      "target": "location",
+      "description": "A macOS file URI.",
+      "input": {
+        "artifact": "file:///Users/user/sources/a.adoc"
+      }
+    },
+    {
+      "id": "location/artifact-https",
+      "target": "location",
+      "description": "An https URL.",
+      "input": {
+        "artifact": "https://example.org/docs/spec.html"
+      }
+    },
+    {
+      "id": "location/artifact-urn",
+      "target": "location",
+      "description": "A URN.",
+      "input": {
+        "artifact": "urn:uuid:123e4567-e89b-12d3-a456-426614174000"
+      }
+    },
+    {
+      "id": "location/artifact-relative-with-fragment",
+      "target": "location",
+      "description": "A relative URI reference with a fragment.",
+      "input": {
+        "artifact": "sources/a.adoc#clause-5"
+      }
+    },
+    {
+      "id": "location/range-line-column",
+      "target": "location",
+      "description": "A line/column range.",
+      "input": {
+        "range": {
+          "start": {
+            "line": 42,
+            "column": 3
+          },
+          "end": {
+            "line": 42,
+            "column": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "location/range-mixed",
+      "target": "location",
+      "description": "A range with different coordinate kinds at each end.",
+      "input": {
+        "range": {
+          "start": {
+            "offset": 1200,
+            "line": 42
+          },
+          "end": {
+            "line": 44,
+            "column": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "location/unassigned-offset",
+      "target": "location",
+      "description": "Offset 0 is valid; offsets count Unicode scalar values.",
+      "input": {
+        "range": {
+          "start": {
+            "offset": 0
+          },
+          "end": {
+            "offset": 3
+          }
+        },
+        "context": "a😀b"
+      }
+    },
+    {
+      "id": "location/pointer-json-pointer",
+      "target": "location",
+      "description": "json-pointer scheme.",
+      "input": {
+        "pointer": "/glossary/title",
+        "pointer_scheme": "json-pointer"
+      }
+    },
+    {
+      "id": "location/pointer-jsonpath",
+      "target": "location",
+      "description": "jsonpath scheme.",
+      "input": {
+        "pointer": "$.glossary.title",
+        "pointer_scheme": "jsonpath"
+      }
+    },
+    {
+      "id": "location/pointer-xpath",
+      "target": "location",
+      "description": "xpath scheme.",
+      "input": {
+        "pointer": "/document/clause[@id='c5']/title",
+        "pointer_scheme": "xpath"
+      }
+    },
+    {
+      "id": "location/pointer-css-selector",
+      "target": "location",
+      "description": "css-selector scheme.",
+      "input": {
+        "pointer": "section.clause > h2",
+        "pointer_scheme": "css-selector"
+      }
+    },
+    {
+      "id": "location/pointer-element-id",
+      "target": "location",
+      "description": "element-id scheme.",
+      "input": {
+        "pointer": "clause-5",
+        "pointer_scheme": "element-id"
+      }
+    },
+    {
+      "id": "location/pointer-symbol",
+      "target": "location",
+      "description": "symbol scheme.",
+      "input": {
+        "pointer": "Acme::Parser#parse",
+        "pointer_scheme": "symbol"
+      }
+    },
+    {
+      "id": "location/pointer-uri-fragment",
+      "target": "location",
+      "description": "uri-fragment scheme.",
+      "input": {
+        "pointer": "#clause-5",
+        "pointer_scheme": "uri-fragment"
+      }
+    },
+    {
+      "id": "location/pointer-profile-scheme",
+      "target": "location",
+      "description": "A profile-declared pointer scheme is open.",
+      "input": {
+        "pointer": "term-42",
+        "pointer_scheme": "example.term"
+      }
+    },
+    {
+      "id": "location/symbol-only",
+      "target": "location",
+      "description": "A symbol alone locates a concept.",
+      "input": {
+        "symbol": "Acme::Parser#parse"
+      }
+    },
+    {
+      "id": "location/context-only",
+      "target": "location",
+      "description": "A context snippet alone.",
+      "input": {
+        "context": "Unexpected token at line 1"
+      }
+    },
+    {
+      "id": "location/extension-attribute",
+      "target": "location",
+      "description": "A namespaced profile extension attribute is preserved.",
+      "input": {
+        "artifact": "sources/a.adoc",
+        "metanorma:element_id": "clause-5"
+      }
+    },
+    {
+      "id": "location/jsonld-type",
+      "target": "location",
+      "description": "A Location carrying a JSON-LD @type keyword.",
+      "input": {
+        "@type": "precono:Location",
+        "artifact": "sources/a.adoc"
+      }
+    },
+    {
+      "id": "diagnostic/location-extension-attribute",
+      "target": "diagnostic",
+      "description": "A diagnostic whose Location carries a namespaced extension attribute.",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "artifact": "file:///C:/work/sources/a.adoc",
+          "range": {
+            "start": {
+              "offset": 10
+            },
+            "end": {
+              "offset": 12
+            }
+          },
+          "metanorma:element_id": "clause-5"
+        }
+      }
     },
     {
       "id": "channel/minimal",
@@ -161,7 +454,7 @@
       "id": "channel/full",
       "target": "channel",
       "input": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "name": "globex.compile",
         "level": "info",
         "source": "globex",
@@ -191,14 +484,19 @@
       "id": "log_event/full",
       "target": "log_event",
       "input": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "timestamp": "2026-12-29T02:00:00Z",
         "channel": "globex.compile",
         "level": "info",
         "message": "Compiled document",
-        "attributes": { "document": "sources/doc-12345.adoc", "duration_ms": 1200 },
+        "attributes": {
+          "document": "sources/doc-12345.adoc",
+          "duration_ms": 1200
+        },
         "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001",
-        "unmapped": { "future_flag": true }
+        "unmapped": {
+          "future_flag": true
+        }
       }
     },
     {
@@ -217,19 +515,23 @@
         "timestamp": "2026-12-29T02:00:00Z",
         "channel": "globex.compile",
         "level": "info",
-        "trace_flags": ["sampled"]
+        "trace_flags": [
+          "sampled"
+        ]
       }
     },
     {
       "id": "diagnostics/empty",
       "target": "diagnostics",
-      "input": { "diagnostics": [] }
+      "input": {
+        "diagnostics": []
+      }
     },
     {
       "id": "diagnostics/full",
       "target": "diagnostics",
       "input": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "diagnostics": [
           {
             "code": "ACME_PARSE_ERROR",
@@ -238,12 +540,24 @@
             "source": "acme"
           },
           {
-            "schema_version": "0.1.0",
+            "schema_version": "0.2.0",
             "code": "VALIDATE_XREF_UNRESOLVED",
             "severity": "warning",
             "message": "Unresolved cross-reference to '#clause-5'.",
             "source": "globex",
-            "location": { "document": "sources/doc-12345.adoc", "line": 42, "column": 3 }
+            "location": {
+              "artifact": "sources/doc-12345.adoc",
+              "range": {
+                "start": {
+                  "line": 42,
+                  "column": 3
+                },
+                "end": {
+                  "line": 42,
+                  "column": 3
+                }
+              }
+            }
           }
         ]
       }

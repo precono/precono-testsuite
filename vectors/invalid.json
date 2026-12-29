@@ -5,74 +5,190 @@
     {
       "id": "diagnostic/missing-code",
       "target": "diagnostic",
-      "input": { "severity": "error", "message": "m", "source": "acme" },
-      "errors": [{ "pointer": "/code", "keyword": "required" }]
+      "input": {
+        "severity": "error",
+        "message": "m",
+        "source": "acme"
+      },
+      "errors": [
+        {
+          "pointer": "/code",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "diagnostic/missing-severity",
       "target": "diagnostic",
-      "input": { "code": "ACME_X", "message": "m", "source": "acme" },
-      "errors": [{ "pointer": "/severity", "keyword": "required" }]
+      "input": {
+        "code": "ACME_X",
+        "message": "m",
+        "source": "acme"
+      },
+      "errors": [
+        {
+          "pointer": "/severity",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "diagnostic/missing-message",
       "target": "diagnostic",
-      "input": { "code": "ACME_X", "severity": "error", "source": "acme" },
-      "errors": [{ "pointer": "/message", "keyword": "required" }]
+      "input": {
+        "code": "ACME_X",
+        "severity": "error",
+        "source": "acme"
+      },
+      "errors": [
+        {
+          "pointer": "/message",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "diagnostic/missing-source",
       "target": "diagnostic",
-      "input": { "code": "ACME_X", "severity": "error", "message": "m" },
-      "errors": [{ "pointer": "/source", "keyword": "required" }]
+      "input": {
+        "code": "ACME_X",
+        "severity": "error",
+        "message": "m"
+      },
+      "errors": [
+        {
+          "pointer": "/source",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "diagnostic/severity-enum-unknown",
       "target": "diagnostic",
-      "input": { "code": "ACME_X", "severity": "critical", "message": "m", "source": "acme" },
-      "errors": [{ "pointer": "/severity", "keyword": "enum" }]
+      "input": {
+        "code": "ACME_X",
+        "severity": "critical",
+        "message": "m",
+        "source": "acme"
+      },
+      "errors": [
+        {
+          "pointer": "/severity",
+          "keyword": "enum"
+        }
+      ]
     },
     {
       "id": "diagnostic/severity-enum-case",
       "target": "diagnostic",
-      "input": { "code": "ACME_X", "severity": "Error", "message": "m", "source": "acme" },
-      "errors": [{ "pointer": "/severity", "keyword": "enum" }]
+      "input": {
+        "code": "ACME_X",
+        "severity": "Error",
+        "message": "m",
+        "source": "acme"
+      },
+      "errors": [
+        {
+          "pointer": "/severity",
+          "keyword": "enum"
+        }
+      ]
     },
     {
       "id": "diagnostic/code-pattern-lowercase",
       "target": "diagnostic",
-      "input": { "code": "acme_parse_error", "severity": "error", "message": "m", "source": "acme" },
-      "errors": [{ "pointer": "/code", "keyword": "pattern" }]
+      "input": {
+        "code": "acme_parse_error",
+        "severity": "error",
+        "message": "m",
+        "source": "acme"
+      },
+      "errors": [
+        {
+          "pointer": "/code",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "diagnostic/code-pattern-empty",
       "target": "diagnostic",
-      "input": { "code": "", "severity": "error", "message": "m", "source": "acme" },
-      "errors": [{ "pointer": "/code", "keyword": "pattern" }]
+      "input": {
+        "code": "",
+        "severity": "error",
+        "message": "m",
+        "source": "acme"
+      },
+      "errors": [
+        {
+          "pointer": "/code",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "diagnostic/code-pattern-dash",
       "target": "diagnostic",
-      "input": { "code": "ACME-PARSE", "severity": "error", "message": "m", "source": "acme" },
-      "errors": [{ "pointer": "/code", "keyword": "pattern" }]
+      "input": {
+        "code": "ACME-PARSE",
+        "severity": "error",
+        "message": "m",
+        "source": "acme"
+      },
+      "errors": [
+        {
+          "pointer": "/code",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "diagnostic/message-type",
       "target": "diagnostic",
-      "input": { "code": "ACME_X", "severity": "error", "message": 42, "source": "acme" },
-      "errors": [{ "pointer": "/message", "keyword": "type" }]
+      "input": {
+        "code": "ACME_X",
+        "severity": "error",
+        "message": 42,
+        "source": "acme"
+      },
+      "errors": [
+        {
+          "pointer": "/message",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "diagnostic/source-pattern-uppercase",
       "target": "diagnostic",
-      "input": { "code": "ACME_X", "severity": "error", "message": "m", "source": "Acme" },
-      "errors": [{ "pointer": "/source", "keyword": "pattern" }]
+      "input": {
+        "code": "ACME_X",
+        "severity": "error",
+        "message": "m",
+        "source": "Acme"
+      },
+      "errors": [
+        {
+          "pointer": "/source",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "diagnostic/source-pattern-dash",
       "target": "diagnostic",
-      "input": { "code": "ACME_X", "severity": "error", "message": "m", "source": "acme-lib" },
-      "errors": [{ "pointer": "/source", "keyword": "pattern" }]
+      "input": {
+        "code": "ACME_X",
+        "severity": "error",
+        "message": "m",
+        "source": "acme-lib"
+      },
+      "errors": [
+        {
+          "pointer": "/source",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "diagnostic/schema-version-short",
@@ -84,7 +200,12 @@
         "message": "m",
         "source": "acme"
       },
-      "errors": [{ "pointer": "/schema_version", "keyword": "pattern" }]
+      "errors": [
+        {
+          "pointer": "/schema_version",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "diagnostic/schema-version-prefixed",
@@ -96,7 +217,12 @@
         "message": "m",
         "source": "acme"
       },
-      "errors": [{ "pointer": "/schema_version", "keyword": "pattern" }]
+      "errors": [
+        {
+          "pointer": "/schema_version",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "diagnostic/status-enum",
@@ -108,103 +234,12 @@
         "source": "acme",
         "status": "closed"
       },
-      "errors": [{ "pointer": "/status", "keyword": "enum" }]
-    },
-    {
-      "id": "diagnostic/location-type",
-      "target": "diagnostic",
-      "input": {
-        "code": "ACME_X",
-        "severity": "error",
-        "message": "m",
-        "source": "acme",
-        "location": "clause-5"
-      },
-      "errors": [{ "pointer": "/location", "keyword": "type" }]
-    },
-    {
-      "id": "diagnostic/location-line-minimum",
-      "target": "diagnostic",
-      "input": {
-        "code": "ACME_X",
-        "severity": "error",
-        "message": "m",
-        "source": "acme",
-        "location": { "line": 0 }
-      },
-      "errors": [{ "pointer": "/location/line", "keyword": "minimum" }]
-    },
-    {
-      "id": "diagnostic/location-column-type",
-      "target": "diagnostic",
-      "input": {
-        "code": "ACME_X",
-        "severity": "error",
-        "message": "m",
-        "source": "acme",
-        "location": { "column": "3" }
-      },
-      "errors": [{ "pointer": "/location/column", "keyword": "type" }]
-    },
-    {
-      "id": "diagnostic/location-empty",
-      "target": "diagnostic",
-      "input": {
-        "code": "ACME_X",
-        "severity": "error",
-        "message": "m",
-        "source": "acme",
-        "location": {}
-      },
-      "errors": [{ "pointer": "/location", "keyword": "minProperties" }]
-    },
-    {
-      "id": "diagnostic/location-document-type",
-      "target": "diagnostic",
-      "input": {
-        "code": "ACME_X",
-        "severity": "error",
-        "message": "m",
-        "source": "acme",
-        "location": { "document": 5 }
-      },
-      "errors": [{ "pointer": "/location/document", "keyword": "type" }]
-    },
-    {
-      "id": "diagnostic/location-span-missing-end",
-      "target": "diagnostic",
-      "input": {
-        "code": "ACME_X",
-        "severity": "error",
-        "message": "m",
-        "source": "acme",
-        "location": { "span": { "start": 0 } }
-      },
-      "errors": [{ "pointer": "/location/span/end", "keyword": "required" }]
-    },
-    {
-      "id": "diagnostic/location-span-negative-start",
-      "target": "diagnostic",
-      "input": {
-        "code": "ACME_X",
-        "severity": "error",
-        "message": "m",
-        "source": "acme",
-        "location": { "span": { "start": -1, "end": 4 } }
-      },
-      "errors": [{ "pointer": "/location/span/start", "keyword": "minimum" }]
-    },
-    {
-      "id": "diagnostic/location-span-extra-property",
-      "target": "diagnostic",
-      "input": {
-        "code": "ACME_X",
-        "severity": "error",
-        "message": "m",
-        "source": "acme",
-        "location": { "span": { "start": 0, "end": 4, "unit": "chars" } }
-      },
-      "errors": [{ "pointer": "/location/span/unit", "keyword": "additionalProperties" }]
+      "errors": [
+        {
+          "pointer": "/status",
+          "keyword": "enum"
+        }
+      ]
     },
     {
       "id": "diagnostic/notes-type",
@@ -216,7 +251,12 @@
         "source": "acme",
         "notes": "not an array"
       },
-      "errors": [{ "pointer": "/notes", "keyword": "type" }]
+      "errors": [
+        {
+          "pointer": "/notes",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "diagnostic/notes-item-type",
@@ -226,9 +266,17 @@
         "severity": "error",
         "message": "m",
         "source": "acme",
-        "notes": ["ok", 3]
+        "notes": [
+          "ok",
+          3
+        ]
       },
-      "errors": [{ "pointer": "/notes/1", "keyword": "type" }]
+      "errors": [
+        {
+          "pointer": "/notes/1",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "diagnostic/related-missing-code",
@@ -238,9 +286,18 @@
         "severity": "error",
         "message": "m",
         "source": "acme",
-        "related": [{ "message": "related message" }]
+        "related": [
+          {
+            "message": "related message"
+          }
+        ]
       },
-      "errors": [{ "pointer": "/related/0/code", "keyword": "required" }]
+      "errors": [
+        {
+          "pointer": "/related/0/code",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "diagnostic/related-code-pattern",
@@ -250,21 +307,18 @@
         "severity": "error",
         "message": "m",
         "source": "acme",
-        "related": [{ "code": "lower_case" }]
+        "related": [
+          {
+            "code": "lower_case"
+          }
+        ]
       },
-      "errors": [{ "pointer": "/related/0/code", "keyword": "pattern" }]
-    },
-    {
-      "id": "diagnostic/related-location-empty",
-      "target": "diagnostic",
-      "input": {
-        "code": "ACME_X",
-        "severity": "error",
-        "message": "m",
-        "source": "acme",
-        "related": [{ "code": "ACME_Y", "location": {} }]
-      },
-      "errors": [{ "pointer": "/related/0/location", "keyword": "minProperties" }]
+      "errors": [
+        {
+          "pointer": "/related/0/code",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "diagnostic/metadata-type",
@@ -276,7 +330,12 @@
         "source": "acme",
         "metadata": []
       },
-      "errors": [{ "pointer": "/metadata", "keyword": "type" }]
+      "errors": [
+        {
+          "pointer": "/metadata",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "diagnostic/unmapped-type",
@@ -288,7 +347,12 @@
         "source": "acme",
         "unmapped": "x"
       },
-      "errors": [{ "pointer": "/unmapped", "keyword": "type" }]
+      "errors": [
+        {
+          "pointer": "/unmapped",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "diagnostic/correlation-id-type",
@@ -300,7 +364,12 @@
         "source": "acme",
         "correlation_id": 7
       },
-      "errors": [{ "pointer": "/correlation_id", "keyword": "type" }]
+      "errors": [
+        {
+          "pointer": "/correlation_id",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "diagnostic/correlation-id-min-length",
@@ -312,55 +381,129 @@
         "source": "acme",
         "correlation_id": ""
       },
-      "errors": [{ "pointer": "/correlation_id", "keyword": "minLength" }]
+      "errors": [
+        {
+          "pointer": "/correlation_id",
+          "keyword": "minLength"
+        }
+      ]
     },
     {
       "id": "channel/missing-name",
       "target": "channel",
-      "input": { "level": "info", "source": "globex" },
-      "errors": [{ "pointer": "/name", "keyword": "required" }]
+      "input": {
+        "level": "info",
+        "source": "globex"
+      },
+      "errors": [
+        {
+          "pointer": "/name",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "channel/missing-level",
       "target": "channel",
-      "input": { "name": "globex.compile", "source": "globex" },
-      "errors": [{ "pointer": "/level", "keyword": "required" }]
+      "input": {
+        "name": "globex.compile",
+        "source": "globex"
+      },
+      "errors": [
+        {
+          "pointer": "/level",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "channel/missing-source",
       "target": "channel",
-      "input": { "name": "globex.compile", "level": "info" },
-      "errors": [{ "pointer": "/source", "keyword": "required" }]
+      "input": {
+        "name": "globex.compile",
+        "level": "info"
+      },
+      "errors": [
+        {
+          "pointer": "/source",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "channel/name-pattern-no-dot",
       "target": "channel",
-      "input": { "name": "compile", "level": "info", "source": "globex" },
-      "errors": [{ "pointer": "/name", "keyword": "pattern" }]
+      "input": {
+        "name": "compile",
+        "level": "info",
+        "source": "globex"
+      },
+      "errors": [
+        {
+          "pointer": "/name",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "channel/name-pattern-uppercase",
       "target": "channel",
-      "input": { "name": "Globex.Compile", "level": "info", "source": "globex" },
-      "errors": [{ "pointer": "/name", "keyword": "pattern" }]
+      "input": {
+        "name": "Globex.Compile",
+        "level": "info",
+        "source": "globex"
+      },
+      "errors": [
+        {
+          "pointer": "/name",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "channel/name-pattern-trailing-dot",
       "target": "channel",
-      "input": { "name": "globex.", "level": "info", "source": "globex" },
-      "errors": [{ "pointer": "/name", "keyword": "pattern" }]
+      "input": {
+        "name": "globex.",
+        "level": "info",
+        "source": "globex"
+      },
+      "errors": [
+        {
+          "pointer": "/name",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "channel/level-enum",
       "target": "channel",
-      "input": { "name": "globex.compile", "level": "verbose", "source": "globex" },
-      "errors": [{ "pointer": "/level", "keyword": "enum" }]
+      "input": {
+        "name": "globex.compile",
+        "level": "verbose",
+        "source": "globex"
+      },
+      "errors": [
+        {
+          "pointer": "/level",
+          "keyword": "enum"
+        }
+      ]
     },
     {
       "id": "channel/source-pattern",
       "target": "channel",
-      "input": { "name": "globex.compile", "level": "info", "source": "Globex" },
-      "errors": [{ "pointer": "/source", "keyword": "pattern" }]
+      "input": {
+        "name": "globex.compile",
+        "level": "info",
+        "source": "Globex"
+      },
+      "errors": [
+        {
+          "pointer": "/source",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "channel/description-type",
@@ -371,25 +514,54 @@
         "source": "globex",
         "description": 5
       },
-      "errors": [{ "pointer": "/description", "keyword": "type" }]
+      "errors": [
+        {
+          "pointer": "/description",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "log_event/missing-channel",
       "target": "log_event",
-      "input": { "timestamp": "2026-12-29T02:00:00Z", "level": "info" },
-      "errors": [{ "pointer": "/channel", "keyword": "required" }]
+      "input": {
+        "timestamp": "2026-12-29T02:00:00Z",
+        "level": "info"
+      },
+      "errors": [
+        {
+          "pointer": "/channel",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "log_event/missing-level",
       "target": "log_event",
-      "input": { "timestamp": "2026-12-29T02:00:00Z", "channel": "globex.compile" },
-      "errors": [{ "pointer": "/level", "keyword": "required" }]
+      "input": {
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "globex.compile"
+      },
+      "errors": [
+        {
+          "pointer": "/level",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "log_event/missing-timestamp",
       "target": "log_event",
-      "input": { "channel": "globex.compile", "level": "info" },
-      "errors": [{ "pointer": "/timestamp", "keyword": "required" }]
+      "input": {
+        "channel": "globex.compile",
+        "level": "info"
+      },
+      "errors": [
+        {
+          "pointer": "/timestamp",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "log_event/timestamp-format-space",
@@ -399,7 +571,12 @@
         "channel": "globex.compile",
         "level": "info"
       },
-      "errors": [{ "pointer": "/timestamp", "keyword": "format" }]
+      "errors": [
+        {
+          "pointer": "/timestamp",
+          "keyword": "format"
+        }
+      ]
     },
     {
       "id": "log_event/timestamp-format-no-zone",
@@ -409,7 +586,12 @@
         "channel": "globex.compile",
         "level": "info"
       },
-      "errors": [{ "pointer": "/timestamp", "keyword": "format" }]
+      "errors": [
+        {
+          "pointer": "/timestamp",
+          "keyword": "format"
+        }
+      ]
     },
     {
       "id": "log_event/timestamp-format-garbage",
@@ -419,7 +601,12 @@
         "channel": "globex.compile",
         "level": "info"
       },
-      "errors": [{ "pointer": "/timestamp", "keyword": "format" }]
+      "errors": [
+        {
+          "pointer": "/timestamp",
+          "keyword": "format"
+        }
+      ]
     },
     {
       "id": "log_event/channel-pattern",
@@ -429,7 +616,12 @@
         "channel": "globex",
         "level": "info"
       },
-      "errors": [{ "pointer": "/channel", "keyword": "pattern" }]
+      "errors": [
+        {
+          "pointer": "/channel",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "log_event/level-enum-warning",
@@ -439,7 +631,12 @@
         "channel": "globex.compile",
         "level": "warning"
       },
-      "errors": [{ "pointer": "/level", "keyword": "enum" }]
+      "errors": [
+        {
+          "pointer": "/level",
+          "keyword": "enum"
+        }
+      ]
     },
     {
       "id": "log_event/attributes-type",
@@ -450,7 +647,12 @@
         "level": "info",
         "attributes": []
       },
-      "errors": [{ "pointer": "/attributes", "keyword": "type" }]
+      "errors": [
+        {
+          "pointer": "/attributes",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "log_event/message-type",
@@ -461,7 +663,12 @@
         "level": "info",
         "message": 12
       },
-      "errors": [{ "pointer": "/message", "keyword": "type" }]
+      "errors": [
+        {
+          "pointer": "/message",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "log_event/schema-version-pattern",
@@ -472,25 +679,53 @@
         "channel": "globex.compile",
         "level": "info"
       },
-      "errors": [{ "pointer": "/schema_version", "keyword": "pattern" }]
+      "errors": [
+        {
+          "pointer": "/schema_version",
+          "keyword": "pattern"
+        }
+      ]
     },
     {
       "id": "diagnostics/missing-diagnostics",
       "target": "diagnostics",
-      "input": { "schema_version": "0.1.0" },
-      "errors": [{ "pointer": "/diagnostics", "keyword": "required" }]
+      "input": {
+        "schema_version": "0.2.0"
+      },
+      "errors": [
+        {
+          "pointer": "/diagnostics",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "diagnostics/type",
       "target": "diagnostics",
-      "input": { "diagnostics": {} },
-      "errors": [{ "pointer": "/diagnostics", "keyword": "type" }]
+      "input": {
+        "diagnostics": {}
+      },
+      "errors": [
+        {
+          "pointer": "/diagnostics",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "diagnostics/item-not-object",
       "target": "diagnostics",
-      "input": { "diagnostics": ["oops"] },
-      "errors": [{ "pointer": "/diagnostics/0", "keyword": "type" }]
+      "input": {
+        "diagnostics": [
+          "oops"
+        ]
+      },
+      "errors": [
+        {
+          "pointer": "/diagnostics/0",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "diagnostics/item-missing-severity",
@@ -503,10 +738,19 @@
             "message": "m",
             "source": "acme"
           },
-          { "code": "ACME_X", "message": "m", "source": "acme" }
+          {
+            "code": "ACME_X",
+            "message": "m",
+            "source": "acme"
+          }
         ]
       },
-      "errors": [{ "pointer": "/diagnostics/1/severity", "keyword": "required" }]
+      "errors": [
+        {
+          "pointer": "/diagnostics/1/severity",
+          "keyword": "required"
+        }
+      ]
     },
     {
       "id": "diagnostics/item-bad-severity",
@@ -521,7 +765,404 @@
           }
         ]
       },
-      "errors": [{ "pointer": "/diagnostics/0/severity", "keyword": "enum" }]
+      "errors": [
+        {
+          "pointer": "/diagnostics/0/severity",
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "id": "diagnostics/schema-version-pattern",
+      "target": "diagnostics",
+      "input": {
+        "schema_version": "1.0",
+        "diagnostics": []
+      },
+      "errors": [
+        {
+          "pointer": "/schema_version",
+          "keyword": "pattern"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/location-empty",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {}
+      },
+      "errors": [
+        {
+          "pointer": "/location",
+          "keyword": "minProperties"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/location-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": "sources/a.adoc"
+      },
+      "errors": [
+        {
+          "pointer": "/location",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/location-artifact-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "artifact": 42
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/location/artifact",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/location-range-missing-end",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "range": {
+            "start": {
+              "offset": 0
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/location/range/end",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/location-range-start-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "range": {
+            "start": 1,
+            "end": {
+              "offset": 1
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/location/range/start",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/location-range-position-empty",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "range": {
+            "start": {},
+            "end": {
+              "offset": 1
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/location/range/start",
+          "keyword": "minProperties"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/location-range-offset-negative",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "range": {
+            "start": {
+              "offset": -1
+            },
+            "end": {
+              "offset": 1
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/location/range/start/offset",
+          "keyword": "minimum"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/location-range-offset-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "range": {
+            "start": {
+              "offset": 1.5
+            },
+            "end": {
+              "offset": 2
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/location/range/start/offset",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/location-range-line-minimum",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "range": {
+            "start": {
+              "line": 0
+            },
+            "end": {
+              "line": 1
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/location/range/start/line",
+          "keyword": "minimum"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/location-range-column-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "range": {
+            "start": {
+              "column": "1"
+            },
+            "end": {
+              "column": 2
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/location/range/start/column",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/location-pointer-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "pointer": 5
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/location/pointer",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/location-pointer-scheme-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "pointer": "a",
+          "pointer_scheme": []
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/location/pointer_scheme",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/location-symbol-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "symbol": true
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/location/symbol",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/location-context-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "context": {}
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/location/context",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/related-location-empty",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "related": [
+          {
+            "code": "DOC_XREF_UNRESOLVED",
+            "location": {}
+          }
+        ]
+      },
+      "errors": [
+        {
+          "pointer": "/related/0/location",
+          "keyword": "minProperties"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/context-keyword-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "@context": 42
+      },
+      "errors": [
+        {
+          "pointer": "/@context",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/type-keyword-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "@type": 42
+      },
+      "errors": [
+        {
+          "pointer": "/@type",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/id-keyword-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "@id": 5
+      },
+      "errors": [
+        {
+          "pointer": "/@id",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "diagnostics/item-nested-location",
@@ -531,43 +1172,249 @@
           {
             "code": "ACME_PARSE_ERROR",
             "severity": "error",
-            "message": "m",
+            "message": "Bad record",
             "source": "acme"
           },
           {
-            "code": "ACME_X",
-            "severity": "error",
+            "code": "VALIDATE_XREF_UNRESOLVED",
+            "severity": "warning",
             "message": "m",
-            "source": "acme",
-            "location": { "line": 0 }
+            "source": "globex",
+            "location": {
+              "artifact": 3
+            }
           }
         ]
       },
-      "errors": [{ "pointer": "/diagnostics/1/location/line", "keyword": "minimum" }]
-    },
-    {
-      "id": "diagnostics/schema-version-pattern",
-      "target": "diagnostics",
-      "input": { "schema_version": "1.0", "diagnostics": [] },
-      "errors": [{ "pointer": "/schema_version", "keyword": "pattern" }]
+      "errors": [
+        {
+          "pointer": "/diagnostics/1/location/artifact",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "location/empty",
       "target": "location",
       "input": {},
-      "errors": [{ "pointer": "", "keyword": "minProperties" }]
+      "errors": [
+        {
+          "pointer": "",
+          "keyword": "minProperties"
+        }
+      ]
+    },
+    {
+      "id": "location/artifact-type",
+      "target": "location",
+      "input": {
+        "artifact": 3
+      },
+      "errors": [
+        {
+          "pointer": "/artifact",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "location/range-missing-start",
+      "target": "location",
+      "input": {
+        "range": {
+          "end": {
+            "offset": 1
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/range/start",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "location/range-end-type",
+      "target": "location",
+      "input": {
+        "range": {
+          "start": {
+            "offset": 0
+          },
+          "end": 5
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/range/end",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "location/range-start-empty",
+      "target": "location",
+      "input": {
+        "range": {
+          "start": {},
+          "end": {
+            "offset": 1
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/range/start",
+          "keyword": "minProperties"
+        }
+      ]
+    },
+    {
+      "id": "location/offset-negative",
+      "target": "location",
+      "input": {
+        "range": {
+          "start": {
+            "offset": -2
+          },
+          "end": {
+            "offset": 0
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/range/start/offset",
+          "keyword": "minimum"
+        }
+      ]
+    },
+    {
+      "id": "location/offset-type",
+      "target": "location",
+      "input": {
+        "range": {
+          "start": {
+            "offset": "0"
+          },
+          "end": {
+            "offset": 1
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/range/start/offset",
+          "keyword": "type"
+        }
+      ]
     },
     {
       "id": "location/line-minimum",
       "target": "location",
-      "input": { "line": 0 },
-      "errors": [{ "pointer": "/line", "keyword": "minimum" }]
+      "input": {
+        "range": {
+          "start": {
+            "line": 0
+          },
+          "end": {
+            "line": 1
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/range/start/line",
+          "keyword": "minimum"
+        }
+      ]
     },
     {
-      "id": "location/span-missing-start",
+      "id": "location/column-minimum",
       "target": "location",
-      "input": { "span": { "end": 4 } },
-      "errors": [{ "pointer": "/span/start", "keyword": "required" }]
+      "input": {
+        "range": {
+          "start": {
+            "column": 0
+          },
+          "end": {
+            "column": 1
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/range/start/column",
+          "keyword": "minimum"
+        }
+      ]
+    },
+    {
+      "id": "location/pointer-type",
+      "target": "location",
+      "input": {
+        "pointer": 5
+      },
+      "errors": [
+        {
+          "pointer": "/pointer",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "location/pointer-scheme-type",
+      "target": "location",
+      "input": {
+        "pointer_scheme": 5
+      },
+      "errors": [
+        {
+          "pointer": "/pointer_scheme",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "location/symbol-type",
+      "target": "location",
+      "input": {
+        "symbol": []
+      },
+      "errors": [
+        {
+          "pointer": "/symbol",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "location/context-type",
+      "target": "location",
+      "input": {
+        "context": 5
+      },
+      "errors": [
+        {
+          "pointer": "/context",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "location/type-keyword-type",
+      "target": "location",
+      "input": {
+        "@type": 5,
+        "artifact": "sources/a.adoc"
+      },
+      "errors": [
+        {
+          "pointer": "/@type",
+          "keyword": "type"
+        }
+      ]
     }
   ]
 }
