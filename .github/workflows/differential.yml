@@ -1,0 +1,57 @@
+name: Differential
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  differential:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout testsuite
+        uses: actions/checkout@v4
+      - name: Checkout precono-ruby
+        uses: actions/checkout@v4
+        with:
+          repository: precono/precono-ruby
+          path: rt-ruby
+      - name: Checkout precono-rs
+        uses: actions/checkout@v4
+        with:
+          repository: precono/precono-rs
+          path: rt-rs
+      - name: Checkout precono-py
+        uses: actions/checkout@v4
+        with:
+          repository: precono/precono-py
+          path: rt-py
+      - name: Checkout precono-ts
+        uses: actions/checkout@v4
+        with:
+          repository: precono/precono-ts
+          path: rt-ts
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build runtime CLIs
+        run: |
+          (cd rt-rs && cargo build --bins)
+          (cd rt-ts && npm ci && npm run build)
+      - name: Run differential fuzz harness
+        run: |
+          python3 scripts/differential_fuzz.py --cases 60 \
+            --ruby "rt-ruby::ruby -Ilib bin/precono" \
+            --rs "rt-rs::./target/debug/precono" \
+            --py "rt-py::env PYTHONPATH=src python -m precono" \
+            --ts "rt-ts::node dist/cli.js"

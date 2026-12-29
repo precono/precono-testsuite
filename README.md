@@ -74,14 +74,32 @@ Validation is driven by the schema files in
 `channel`, `log_event`, `diagnostics`, `provenance`, `stream_envelope`,
 `policy`.
 
+**Target dispatch.** The message target of a JSON object is detected by this
+rule, in order:
+
+1. `diagnostics` key present → `diagnostics`;
+2. `severity` or `code` key present → `diagnostic`;
+3. `channel` or `timestamp` key present → `log_event`;
+4. `name` key present, or `level` and `source` keys present → `channel`;
+5. otherwise no message target.
+
 **Stream envelope target.** Validating a `stream_envelope` validates the
 envelope against `stream_envelope.schema.json`, then validates `message`
-against the message target detected by dispatch (`diagnostic` when `severity`
-and `code` and `source` are present; `log_event` when `timestamp` and
-`channel` are present; `diagnostics` when `diagnostics` is present; `channel`
-when `name` and `level` and `source` are present). Errors inside `message` are
-reported at `/message/<pointer>`. A `message` that matches no target (or is
-not an object) is a `type` violation at `/message`.
+against its message target by the dispatch rule above. Errors inside `message`
+are reported at `/message/<pointer>`. A `message` that matches no target (or
+is not an object) is a `type` violation at `/message`.
+
+**CLI document target.** `precono validate FILE` detects the target of a
+document by this rule, in order:
+
+1. `message` is an object and none of `diagnostics`, `code`, `severity`,
+   `name`, `level`, `source` is present → `stream_envelope` (an envelope may
+   carry `timestamp` or `correlation_id`, so it is checked first);
+2. else the message target above;
+3. else `tool` or `input_digest` present → `provenance`;
+4. else any of `filter`, `routing`, `escalations`, `suppressions`, `sampling`,
+   `budget` present → `policy`;
+5. else the document target cannot be determined (exit 1).
 
 ### Parse / serialize model semantics
 
@@ -139,7 +157,11 @@ Every runtime exposes an RFC 8785 JSON Canonicalization Scheme (JCS) entry point
 canonical case, `canonical(input)` must equal `output` byte for byte:
 
 - object keys sorted by UTF-16 code units (`"a" < "𝄞" < "＀"`);
-- ECMAScript number formatting (`1e+21`, `1e-7`, `0.000001`, `0` for `-0`);
+- ECMAScript number formatting (`1e+21`, `1e-7`, `0.000001`, `0` for `-0`),
+  with every number treated as an IEEE 754 double per the ECMAScript data
+  model: integers outside the exact double range (|n| > 2^53) round to the
+  nearest double (`12345678901234567890` → `12345678901234567000`,
+  `9007199254740993` → `9007199254740992`);
 - minimal JSON string escaping (control characters as lowercase `\u00xx`, `"`,
   `\`, `\b`, `\f`, `\n`, `\r`, `\t`; other characters literal).
 
