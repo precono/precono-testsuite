@@ -1,0 +1,221 @@
+{
+  "kind": "jsonld",
+  "description": "Messages carrying JSON-LD keywords. `input` must validate, parse and serialize to `output`; the @context, @type and @id keywords are first-class fields, never captured in `unmapped`.",
+  "cases": [
+    {
+      "id": "jsonld/diagnostic-context-uri",
+      "target": "diagnostic",
+      "input": {
+        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "@type": "precono:Diagnostic",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme"
+      },
+      "output": {
+        "schema_version": "0.2.0",
+        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "@type": "precono:Diagnostic",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme"
+      }
+    },
+    {
+      "id": "jsonld/diagnostic-context-array",
+      "target": "diagnostic",
+      "input": {
+        "@context": [
+          "https://precono.org/ns/0.2/context.jsonld",
+          {
+            "example.run_id": "https://precono.org/ns/example#run_id"
+          }
+        ],
+        "@type": "precono:Diagnostic",
+        "code": "EXAMPLE_NOTICE",
+        "severity": "info",
+        "message": "Workflow step completed.",
+        "source": "example",
+        "metadata": {
+          "example.run_id": "run-42"
+        }
+      },
+      "output": {
+        "schema_version": "0.2.0",
+        "@context": [
+          "https://precono.org/ns/0.2/context.jsonld",
+          {
+            "example.run_id": "https://precono.org/ns/example#run_id"
+          }
+        ],
+        "@type": "precono:Diagnostic",
+        "code": "EXAMPLE_NOTICE",
+        "severity": "info",
+        "message": "Workflow step completed.",
+        "source": "example",
+        "metadata": {
+          "example.run_id": "run-42"
+        }
+      }
+    },
+    {
+      "id": "jsonld/diagnostic-context-inline",
+      "target": "diagnostic",
+      "input": {
+        "@context": {
+          "@vocab": "https://precono.org/ns/0.2#",
+          "precono": "https://precono.org/ns/0.2#"
+        },
+        "@type": "precono:Diagnostic",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme"
+      },
+      "output": {
+        "schema_version": "0.2.0",
+        "@context": {
+          "@vocab": "https://precono.org/ns/0.2#",
+          "precono": "https://precono.org/ns/0.2#"
+        },
+        "@type": "precono:Diagnostic",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme"
+      }
+    },
+    {
+      "id": "jsonld/diagnostic-type-array",
+      "target": "diagnostic",
+      "input": {
+        "@type": [
+          "precono:Diagnostic",
+          "https://precono.org/ns/0.2#Diagnostic"
+        ],
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme"
+      },
+      "output": {
+        "schema_version": "0.2.0",
+        "@type": [
+          "precono:Diagnostic",
+          "https://precono.org/ns/0.2#Diagnostic"
+        ],
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme"
+      }
+    },
+    {
+      "id": "jsonld/diagnostic-id",
+      "target": "diagnostic",
+      "input": {
+        "@id": "https://example.org/diagnostics/1",
+        "@type": "precono:Diagnostic",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme"
+      },
+      "output": {
+        "schema_version": "0.2.0",
+        "@id": "https://example.org/diagnostics/1",
+        "@type": "precono:Diagnostic",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme"
+      }
+    },
+    {
+      "id": "jsonld/log_event-context-type",
+      "target": "log_event",
+      "input": {
+        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "@type": "precono:LogEvent",
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "globex.compile",
+        "level": "info",
+        "message": "Compiled document"
+      },
+      "output": {
+        "schema_version": "0.2.0",
+        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "@type": "precono:LogEvent",
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "globex.compile",
+        "level": "info",
+        "message": "Compiled document"
+      }
+    },
+    {
+      "id": "jsonld/channel-type",
+      "target": "channel",
+      "input": {
+        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "@type": "precono:Channel",
+        "name": "globex.compile",
+        "level": "info",
+        "source": "globex"
+      },
+      "output": {
+        "schema_version": "0.2.0",
+        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "@type": "precono:Channel",
+        "name": "globex.compile",
+        "level": "info",
+        "source": "globex"
+      }
+    },
+    {
+      "id": "jsonld/diagnostics-context-type",
+      "target": "diagnostics",
+      "input": {
+        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "@type": "precono:Diagnostics",
+        "diagnostics": [
+          {
+            "@type": "precono:Diagnostic",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Bad record",
+            "source": "acme"
+          }
+        ]
+      },
+      "output": {
+        "schema_version": "0.2.0",
+        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "@type": "precono:Diagnostics",
+        "diagnostics": [
+          {
+            "schema_version": "0.2.0",
+            "@type": "precono:Diagnostic",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Bad record",
+            "source": "acme"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jsonld/location-type",
+      "target": "location",
+      "input": {
+        "@type": "precono:Location",
+        "artifact": "sources/a.adoc"
+      },
+      "output": {
+        "@type": "precono:Location",
+        "artifact": "sources/a.adoc"
+      }
+    }
+  ]
+}

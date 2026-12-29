@@ -1,6 +1,6 @@
 # Precono conformance testsuite
 
-Shared cross-runtime test vectors for **Precono** schema 0.1.0.
+Shared cross-runtime test vectors for **Precono** schema 0.2.0.
 
 Every Precono runtime (`precono-rs`, `precono-ruby`, `precono-python`,
 `precono-ts`) consumes this repository as a `testsuite/` submodule and runs the
@@ -18,6 +18,8 @@ runtime.
 | `vectors/unmapped.json` | Unknown-field capture in `unmapped` and write-back on serialize. |
 | `vectors/enums.json` | Accepted / rejected values for the shared enums. |
 | `vectors/profiles.json` | Profile fragment validation and profile-registry validation. |
+| `vectors/jsonld.json` | Messages carrying JSON-LD keywords (`@context`, `@type`, `@id`) round-trip as first-class fields. |
+| `vectors/canonical.json` | RFC 8785 (JCS) canonical JSON goldens. |
 | `scripts/check_vectors.rb` | Structural sanity check of the vector files. |
 
 ## Runtime contract
@@ -56,8 +58,9 @@ Validation is driven by the schema files in
 | `minLength` | String length lower bound. |
 | `minimum` | Numeric lower bound. |
 | `minProperties` | Object size lower bound. |
-| `format: date-time` | **Enforced**: RFC 3339 timestamp matching `^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2})$`. |
-| `$ref: "<file>.schema.json"` | Resolve relative to the schema directory and validate against that schema. |
+| `format: date-time` | **Enforced**: RFC 3339 timestamp matching `^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2})$`. Other `format` values (`uri-reference` on `Location.artifact`) are annotations only. |
+| `$ref: "<file>.schema.json"` | Resolve relative to the schema directory and validate against that schema; the referenced document becomes the root for fragment refs. |
+| `$ref: "#/$defs/<name>"` | Resolve the JSON Pointer fragment against the root schema document and validate against that subschema. |
 
 ### Targets
 
@@ -70,7 +73,7 @@ A runtime exposes frozen value objects for `Diagnostic`, `Location`, `Channel`,
 `LogEvent` and `Diagnostics`.
 
 - **Defaults.** `schema_version` is optional on input; parsing materialises
-  `"0.1.0"` when absent. Serialization always writes `schema_version`.
+  `"0.2.0"` when absent. Serialization always writes `schema_version`.
 - **Optionals.** Absent optional attributes stay absent; present empty arrays
   (e.g. `notes: []`) stay present. Optional attributes are never serialized as
   `null`.
@@ -78,12 +81,36 @@ A runtime exposes frozen value objects for `Diagnostic`, `Location`, `Channel`,
   `unmapped` map. An explicit input `unmapped` object is merged into the same
   map. On serialization, `unmapped` entries are written back as **top-level**
   fields; the literal `unmapped` key never appears on the wire. If an unmapped
-  key collides with a declared attribute, the declared attribute wins.
+  key collides with a declared attribute, the declared attribute wins. A
+  `Location` carries its own `unmapped` map the same way (namespaced extension
+  attributes such as `metanorma:element_id` survive parse and serialize).
+- **Location 0.2.** `Location` is the abstract locator: `artifact` (RFC 3986
+  URI reference), `range` of positions (`offset` 0-based Unicode scalar values;
+  `line`/`column` 1-based; at least one coordinate per position), `pointer` and
+  `pointer_scheme`, `symbol`, `context`, plus namespaced extension attributes.
+  Unknown fields of nested locations are preserved.
+- **JSON-LD keywords.** `@context`, `@type` and `@id` are declared properties,
+  not unknown fields: parsing keeps them as first-class attributes (they never
+  land in `unmapped`) and serialization writes them back unchanged. The
+  `jsonld` vectors pin this: `input` validates, parses and serializes to
+  `output`.
 - **Recursion.** `Diagnostics` parsing applies the same defaults and `unmapped`
   rules to each `Diagnostic` item.
 - **Round-trip.** `parse(input)` followed by `serialize` deep-equals `output`
   (key order is irrelevant; JSON objects compare by members). Serializing the
   parsed `output` again is idempotent.
+
+### Canonical JSON (`vectors/canonical.json`)
+
+Every runtime exposes an RFC 8785 JSON Canonicalization Scheme (JCS) entry point
+(`Precono.canonical_json` in Ruby, `precono::canonical_json` in Rust,
+`precono.canonical_json` in Python, `canonicalJson` in TypeScript). For each
+canonical case, `canonical(input)` must equal `output` byte for byte:
+
+- object keys sorted by UTF-16 code units (`"a" < "𝄞" < "＀"`);
+- ECMAScript number formatting (`1e+21`, `1e-7`, `0.000001`, `0` for `-0`);
+- minimal JSON string escaping (control characters as lowercase `\u00xx`, `"`,
+  `\`, `\b`, `\f`, `\n`, `\r`, `\t`; other characters literal).
 
 ### Enum vocabularies
 

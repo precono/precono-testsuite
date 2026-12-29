@@ -10,17 +10,26 @@
         "severity": "error",
         "message": "Unexpected token at line 1",
         "source": "acme",
-        "future_field": { "a": 1 },
+        "future_field": {
+          "a": 1
+        },
         "future_flag": true
       },
-      "unmapped": { "future_field": { "a": 1 }, "future_flag": true },
+      "unmapped": {
+        "future_field": {
+          "a": 1
+        },
+        "future_flag": true
+      },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
         "source": "acme",
-        "future_field": { "a": 1 },
+        "future_field": {
+          "a": 1
+        },
         "future_flag": true
       }
     },
@@ -32,11 +41,15 @@
         "severity": "error",
         "message": "Unexpected token at line 1",
         "source": "acme",
-        "unmapped": { "x_extra": "y" }
+        "unmapped": {
+          "x_extra": "y"
+        }
       },
-      "unmapped": { "x_extra": "y" },
+      "unmapped": {
+        "x_extra": "y"
+      },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
@@ -52,18 +65,29 @@
         "severity": "error",
         "message": "Unexpected token at line 1",
         "source": "acme",
-        "unmapped": { "alpha": 1 },
-        "beta": [2]
+        "unmapped": {
+          "alpha": 1
+        },
+        "beta": [
+          2
+        ]
       },
-      "unmapped": { "alpha": 1, "beta": [2] },
+      "unmapped": {
+        "alpha": 1,
+        "beta": [
+          2
+        ]
+      },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
         "source": "acme",
         "alpha": 1,
-        "beta": [2]
+        "beta": [
+          2
+        ]
       }
     },
     {
@@ -77,7 +101,7 @@
       },
       "unmapped": {},
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
@@ -91,15 +115,23 @@
         "timestamp": "2026-12-29T02:00:00Z",
         "channel": "globex.compile",
         "level": "info",
-        "trace_flags": ["sampled"]
+        "trace_flags": [
+          "sampled"
+        ]
       },
-      "unmapped": { "trace_flags": ["sampled"] },
+      "unmapped": {
+        "trace_flags": [
+          "sampled"
+        ]
+      },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "timestamp": "2026-12-29T02:00:00Z",
         "channel": "globex.compile",
         "level": "info",
-        "trace_flags": ["sampled"]
+        "trace_flags": [
+          "sampled"
+        ]
       }
     },
     {
@@ -111,9 +143,11 @@
         "source": "globex",
         "future": 1
       },
-      "unmapped": { "future": 1 },
+      "unmapped": {
+        "future": 1
+      },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "name": "globex.compile",
         "level": "info",
         "source": "globex",
@@ -127,9 +161,11 @@
         "diagnostics": [],
         "extra_container": true
       },
-      "unmapped": { "extra_container": true },
+      "unmapped": {
+        "extra_container": true
+      },
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "diagnostics": [],
         "extra_container": true
       }
@@ -151,10 +187,10 @@
       },
       "unmapped": {},
       "output": {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "diagnostics": [
           {
-            "schema_version": "0.1.0",
+            "schema_version": "0.2.0",
             "code": "ACME_PARSE_ERROR",
             "severity": "error",
             "message": "Unexpected token at line 1",
@@ -162,6 +198,49 @@
             "item_future": 7
           }
         ]
+      }
+    },
+    {
+      "id": "location/extension-attribute-preserved",
+      "target": "location",
+      "description": "A namespaced extension attribute on a Location is captured in Location.unmapped and written back at the top level of the location object.",
+      "input": {
+        "artifact": "sources/a.adoc",
+        "metanorma:element_id": "clause-5"
+      },
+      "unmapped": {
+        "metanorma:element_id": "clause-5"
+      },
+      "output": {
+        "artifact": "sources/a.adoc",
+        "metanorma:element_id": "clause-5"
+      }
+    },
+    {
+      "id": "diagnostic/location-extension",
+      "target": "diagnostic",
+      "description": "A namespaced extension attribute inside a nested Location is preserved on serialize.",
+      "input": {
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "artifact": "file:///C:/work/sources/a.adoc",
+          "metanorma:element_id": "clause-5"
+        }
+      },
+      "unmapped": {},
+      "output": {
+        "schema_version": "0.2.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "acme",
+        "location": {
+          "artifact": "file:///C:/work/sources/a.adoc",
+          "metanorma:element_id": "clause-5"
+        }
       }
     }
   ]

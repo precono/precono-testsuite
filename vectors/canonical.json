@@ -1,0 +1,109 @@
+{
+  "kind": "canonical",
+  "description": "RFC 8785 JSON Canonicalization Scheme (JCS) goldens: deterministic serialization with keys sorted by UTF-16 code units, ECMAScript number formatting and minimal string escaping. `canonical(input)` must equal `output` byte for byte.",
+  "cases": [
+    {
+      "id": "canonical/empty-object",
+      "input": {},
+      "output": "{}"
+    },
+    {
+      "id": "canonical/sorted-keys",
+      "input": {
+        "b": 1,
+        "a": {
+          "d": [
+            3,
+            2,
+            1
+          ],
+          "c": true
+        }
+      },
+      "output": "{\"a\":{\"c\":true,\"d\":[3,2,1]},\"b\":1}"
+    },
+    {
+      "id": "canonical/nested-arrays",
+      "input": {
+        "list": [
+          {
+            "z": null,
+            "a": "x"
+          },
+          [],
+          {}
+        ],
+        "flag": false
+      },
+      "output": "{\"flag\":false,\"list\":[{\"a\":\"x\",\"z\":null},[],{}]}"
+    },
+    {
+      "id": "canonical/utf16-key-order",
+      "input": {
+        "＀": 1,
+        "𝄞": 2,
+        "a": 3
+      },
+      "output": "{\"a\":3,\"𝄞\":2,\"＀\":1}"
+    },
+    {
+      "id": "canonical/string-escapes",
+      "input": {
+        "s": "a\u0001b\tc\n\"\\",
+        "t": "é😀"
+      },
+      "output": "{\"s\":\"a\\u0001b\\tc\\n\\\"\\\\\",\"t\":\"é😀\"}"
+    },
+    {
+      "id": "canonical/numbers",
+      "input": {
+        "n1": 0,
+        "n2": 1,
+        "n3": -1,
+        "n4": 1.5,
+        "n5": 0.1,
+        "n6": 100,
+        "n7": 1e+21,
+        "n8": 1e-07,
+        "n9": 1e-06,
+        "n10": 0
+      },
+      "output": "{\"n1\":0,\"n10\":0,\"n2\":1,\"n3\":-1,\"n4\":1.5,\"n5\":0.1,\"n6\":100,\"n7\":1e+21,\"n8\":1e-7,\"n9\":0.000001}"
+    },
+    {
+      "id": "canonical/diagnostic",
+      "input": {
+        "schema_version": "0.2.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token at line 1",
+        "source": "acme",
+        "location": {
+          "artifact": "sources/a.adoc",
+          "range": {
+            "start": {
+              "offset": 10
+            },
+            "end": {
+              "offset": 12
+            }
+          }
+        },
+        "metadata": {
+          "acme.record_id": "REC-1"
+        }
+      },
+      "output": "{\"code\":\"ACME_PARSE_ERROR\",\"location\":{\"artifact\":\"sources/a.adoc\",\"range\":{\"end\":{\"offset\":12},\"start\":{\"offset\":10}}},\"message\":\"Unexpected token at line 1\",\"metadata\":{\"acme.record_id\":\"REC-1\"},\"schema_version\":\"0.2.0\",\"severity\":\"error\",\"source\":\"acme\"}"
+    },
+    {
+      "id": "canonical/short-strings",
+      "input": [
+        "a",
+        1,
+        true,
+        null
+      ],
+      "output": "[\"a\",1,true,null]"
+    }
+  ]
+}

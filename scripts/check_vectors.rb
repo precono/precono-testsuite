@@ -66,8 +66,22 @@ files.each do |kind, rel_path|
       end
       fail!(failures, "#{id}: errors must be an array") unless kase["errors"].is_a?(Array)
     else
+      if kind == "canonical"
+        fail!(failures, "#{id}: canonical case needs an input") unless kase.key?("input")
+        unless kase["output"].is_a?(String)
+          fail!(failures, "#{id}: canonical output must be a string")
+        end
+        next
+      end
       fail!(failures, "#{id}: input must be an object") unless kase["input"].is_a?(Hash)
-      if kind == "invalid"
+      targets = %w[diagnostic location channel log_event diagnostics]
+      unless targets.include?(kase["target"])
+        fail!(failures, "#{id}: target must be one of #{targets.join(', ')}")
+      end
+      case kind
+      when "valid"
+        nil
+      when "invalid"
         errs = kase["errors"]
         if !errs.is_a?(Array) || errs.empty?
           fail!(failures, "#{id}: invalid case needs at least one expected error")
@@ -78,10 +92,27 @@ files.each do |kind, rel_path|
             end
           end
         end
-      elsif %w[roundtrip unmapped].include?(kind)
+      when "location"
+        next unless kase.key?("errors")
+
+        errs = kase["errors"]
+        if !errs.is_a?(Array) || errs.empty?
+          fail!(failures, "#{id}: location invalid case needs at least one expected error")
+        else
+          errs.each do |err|
+            unless err.is_a?(Hash) && err["pointer"].is_a?(String) && err["keyword"].is_a?(String)
+              fail!(failures, "#{id}: expected errors need pointer and keyword")
+            end
+          end
+        end
+      when "jsonld", "roundtrip"
         fail!(failures, "#{id}: output must be an object") unless kase["output"].is_a?(Hash)
+      when "unmapped"
+        fail!(failures, "#{id}: output must be an object") unless kase["output"].is_a?(Hash)
+        fail!(failures, "#{id}: unmapped must be an object") unless kase["unmapped"].is_a?(Hash)
+      else
+        fail!(failures, "#{id}: unknown vector kind #{kind}")
       end
-      fail!(failures, "#{id}: unmapped must be an object") if kind == "unmapped" && !kase["unmapped"].is_a?(Hash)
     end
   end
 end
