@@ -18,3 +18,30 @@ jobs:
           ruby-version: '4.0'
       - name: Check vector structure
         run: ruby scripts/check_vectors.rb
+
+  independent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: precono/precono-schema
+          path: precono-schema
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install CI-only validation tools
+        run: |
+          python -m pip install --quiet jsonschema rfc3339-validator pyld
+          npm ci --prefix scripts --no-audit --no-fund
+      - name: Independent schema validation (Python jsonschema)
+        run: python3 scripts/independent_check.py --schema-dir precono-schema
+      - name: Independent schema validation (Node ajv)
+        run: node scripts/independent_check.mjs --schema-dir precono-schema
+      - name: Projection golden checks
+        run: python3 scripts/check_projections.py
+      - name: JSON-LD expansion check
+        run: python3 scripts/check_jsonld.py --schema-dir precono-schema
