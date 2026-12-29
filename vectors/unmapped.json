@@ -1,0 +1,168 @@
+{
+  "kind": "unmapped",
+  "description": "Unknown top-level fields are captured into model.unmapped and written back as top-level fields on serialization. The literal `unmapped` key is an input-side bag merged into the model and never appears on the wire.",
+  "cases": [
+    {
+      "id": "diagnostic/unknown-top-level",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token at line 1",
+        "source": "relaton",
+        "future_field": { "a": 1 },
+        "future_flag": true
+      },
+      "unmapped": { "future_field": { "a": 1 }, "future_flag": true },
+      "output": {
+        "schema_version": "0.1.0",
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token at line 1",
+        "source": "relaton",
+        "future_field": { "a": 1 },
+        "future_flag": true
+      }
+    },
+    {
+      "id": "diagnostic/explicit-unmapped-object",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token at line 1",
+        "source": "relaton",
+        "unmapped": { "x_extra": "y" }
+      },
+      "unmapped": { "x_extra": "y" },
+      "output": {
+        "schema_version": "0.1.0",
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token at line 1",
+        "source": "relaton",
+        "x_extra": "y"
+      }
+    },
+    {
+      "id": "diagnostic/mixed",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token at line 1",
+        "source": "relaton",
+        "unmapped": { "alpha": 1 },
+        "beta": [2]
+      },
+      "unmapped": { "alpha": 1, "beta": [2] },
+      "output": {
+        "schema_version": "0.1.0",
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token at line 1",
+        "source": "relaton",
+        "alpha": 1,
+        "beta": [2]
+      }
+    },
+    {
+      "id": "diagnostic/none",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token at line 1",
+        "source": "relaton"
+      },
+      "unmapped": {},
+      "output": {
+        "schema_version": "0.1.0",
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token at line 1",
+        "source": "relaton"
+      }
+    },
+    {
+      "id": "log_event/unknown-top-level",
+      "target": "log_event",
+      "input": {
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "metanorma.compile",
+        "level": "info",
+        "trace_flags": ["sampled"]
+      },
+      "unmapped": { "trace_flags": ["sampled"] },
+      "output": {
+        "schema_version": "0.1.0",
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "metanorma.compile",
+        "level": "info",
+        "trace_flags": ["sampled"]
+      }
+    },
+    {
+      "id": "channel/unknown-top-level",
+      "target": "channel",
+      "input": {
+        "name": "metanorma.compile",
+        "level": "info",
+        "source": "metanorma",
+        "future": 1
+      },
+      "unmapped": { "future": 1 },
+      "output": {
+        "schema_version": "0.1.0",
+        "name": "metanorma.compile",
+        "level": "info",
+        "source": "metanorma",
+        "future": 1
+      }
+    },
+    {
+      "id": "diagnostics/unknown-top-level",
+      "target": "diagnostics",
+      "input": {
+        "diagnostics": [],
+        "extra_container": true
+      },
+      "unmapped": { "extra_container": true },
+      "output": {
+        "schema_version": "0.1.0",
+        "diagnostics": [],
+        "extra_container": true
+      }
+    },
+    {
+      "id": "diagnostics/item-unknown-top-level",
+      "target": "diagnostics",
+      "description": "Unknown fields of nested Diagnostic items are preserved inside those items.",
+      "input": {
+        "diagnostics": [
+          {
+            "code": "RELATON_PARSE_ERROR",
+            "severity": "error",
+            "message": "Unexpected token at line 1",
+            "source": "relaton",
+            "item_future": 7
+          }
+        ]
+      },
+      "unmapped": {},
+      "output": {
+        "schema_version": "0.1.0",
+        "diagnostics": [
+          {
+            "schema_version": "0.1.0",
+            "code": "RELATON_PARSE_ERROR",
+            "severity": "error",
+            "message": "Unexpected token at line 1",
+            "source": "relaton",
+            "item_future": 7
+          }
+        ]
+      }
+    }
+  ]
+}

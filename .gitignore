@@ -1,0 +1,11 @@
+*.gem
+.bundle/
+vendor/bundle/
+node_modules/
+target/
+__pycache__/
+.pytest_cache/
+dist/
+dist-test/
+_site/
+.DS_Store

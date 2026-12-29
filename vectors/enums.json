@@ -1,0 +1,18 @@
+{
+  "kind": "enums",
+  "description": "Shared vocabularies. A runtime's enum set must equal the accepted list; every rejected value fails validation with keyword `enum` when placed in its natural attribute.",
+  "enums": {
+    "severity": {
+      "accepted": ["error", "warning", "info", "hint"],
+      "rejected": ["critical", "Error", "note", ""]
+    },
+    "level": {
+      "accepted": ["trace", "debug", "info", "warn", "error", "fatal"],
+      "rejected": ["warning", "INFO", "verbose", ""]
+    },
+    "status": {
+      "accepted": ["open", "resolved", "suppressed"],
+      "rejected": ["closed", "OPEN", ""]
+    }
+  }
+}

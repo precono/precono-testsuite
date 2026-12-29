@@ -1,0 +1,260 @@
+{
+  "kind": "valid",
+  "description": "Inputs that pass schema validation and parse into a model.",
+  "cases": [
+    {
+      "id": "diagnostic/minimal",
+      "target": "diagnostic",
+      "description": "The four required Diagnostic attributes.",
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token at line 1",
+        "source": "relaton"
+      }
+    },
+    {
+      "id": "diagnostic/with-schema-version",
+      "target": "diagnostic",
+      "description": "schema_version is accepted when explicit.",
+      "input": {
+        "schema_version": "0.1.0",
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token at line 1",
+        "source": "relaton"
+      }
+    },
+    {
+      "id": "diagnostic/full",
+      "target": "diagnostic",
+      "description": "Every declared Diagnostic attribute at once.",
+      "input": {
+        "schema_version": "0.1.0",
+        "code": "STANDOC_XREF_UNRESOLVED",
+        "severity": "warning",
+        "message": "Unresolved cross-reference to '#clause-5'.",
+        "source": "metanorma",
+        "status": "open",
+        "location": {
+          "document": "sources/iso-12345.adoc",
+          "element_id": "clause-5",
+          "line": 42,
+          "column": 3,
+          "span": { "start": 1200, "end": 1240 }
+        },
+        "notes": ["Check the anchor name.", "The anchor may be defined in a later include."],
+        "related": [
+          {
+            "code": "ISO_XREF_UNRESOLVED",
+            "message": "Same target referenced here.",
+            "location": { "document": "sources/iso-12345.adoc", "line": 17, "column": 1 }
+          }
+        ],
+        "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001",
+        "metadata": {
+          "metanorma.document_type": "article",
+          "metanorma.flavor": "iso",
+          "relaton.bibitem_id": "ISO 12345"
+        },
+        "unmapped": { "legacy_field": "kept" }
+      }
+    },
+    {
+      "id": "diagnostic/unknown-top-level-field",
+      "target": "diagnostic",
+      "description": "Unknown top-level fields are accepted (additionalProperties: true).",
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token at line 1",
+        "source": "relaton",
+        "future_attr": [1, 2, 3]
+      }
+    },
+    {
+      "id": "diagnostic/location-document-only",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "relaton",
+        "location": { "document": "sources/a.adoc" }
+      }
+    },
+    {
+      "id": "diagnostic/location-element-only",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "relaton",
+        "location": { "element_id": "clause-5" }
+      }
+    },
+    {
+      "id": "diagnostic/location-line-column",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "relaton",
+        "location": { "line": 1, "column": 1 }
+      }
+    },
+    {
+      "id": "diagnostic/location-span",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "relaton",
+        "location": { "span": { "start": 0, "end": 10 } }
+      }
+    },
+    {
+      "id": "diagnostic/notes-empty-array",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "relaton",
+        "notes": []
+      }
+    },
+    {
+      "id": "diagnostic/status-resolved",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad record",
+        "source": "relaton",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "location/minimal",
+      "target": "location",
+      "input": { "document": "sources/a.adoc" }
+    },
+    {
+      "id": "location/span",
+      "target": "location",
+      "input": { "span": { "start": 5, "end": 10 } }
+    },
+    {
+      "id": "channel/minimal",
+      "target": "channel",
+      "input": {
+        "name": "metanorma.compile",
+        "level": "info",
+        "source": "metanorma"
+      }
+    },
+    {
+      "id": "channel/full",
+      "target": "channel",
+      "input": {
+        "schema_version": "0.1.0",
+        "name": "metanorma.compile",
+        "level": "info",
+        "source": "metanorma",
+        "description": "Document compile pipeline progress."
+      }
+    },
+    {
+      "id": "channel/deep-name",
+      "target": "channel",
+      "description": "Channel names may have multiple dot-separated segments.",
+      "input": {
+        "name": "metanorma.validate.structure",
+        "level": "debug",
+        "source": "metanorma"
+      }
+    },
+    {
+      "id": "log_event/minimal",
+      "target": "log_event",
+      "input": {
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "metanorma.compile",
+        "level": "info"
+      }
+    },
+    {
+      "id": "log_event/full",
+      "target": "log_event",
+      "input": {
+        "schema_version": "0.1.0",
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "metanorma.compile",
+        "level": "info",
+        "message": "Compiled document",
+        "attributes": { "document": "sources/iso-12345.adoc", "duration_ms": 1200 },
+        "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001",
+        "unmapped": { "future_flag": true }
+      }
+    },
+    {
+      "id": "log_event/timestamp-offset",
+      "target": "log_event",
+      "input": {
+        "timestamp": "2026-12-29T10:00:00.250+08:00",
+        "channel": "relaton.parse",
+        "level": "debug"
+      }
+    },
+    {
+      "id": "log_event/unknown-top-level-field",
+      "target": "log_event",
+      "input": {
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "metanorma.compile",
+        "level": "info",
+        "trace_flags": ["sampled"]
+      }
+    },
+    {
+      "id": "diagnostics/empty",
+      "target": "diagnostics",
+      "input": { "diagnostics": [] }
+    },
+    {
+      "id": "diagnostics/full",
+      "target": "diagnostics",
+      "input": {
+        "schema_version": "0.1.0",
+        "diagnostics": [
+          {
+            "code": "RELATON_PARSE_ERROR",
+            "severity": "error",
+            "message": "Unexpected token at line 1",
+            "source": "relaton"
+          },
+          {
+            "schema_version": "0.1.0",
+            "code": "STANDOC_XREF_UNRESOLVED",
+            "severity": "warning",
+            "message": "Unresolved cross-reference to '#clause-5'.",
+            "source": "metanorma",
+            "location": { "document": "sources/iso-12345.adoc", "line": 42, "column": 3 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "diagnostics/unknown-top-level-field",
+      "target": "diagnostics",
+      "input": {
+        "diagnostics": [],
+        "future_attr": "kept"
+      }
+    }
+  ]
+}

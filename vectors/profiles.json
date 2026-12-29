@@ -1,0 +1,555 @@
+{
+  "kind": "profiles",
+  "description": "Profile fragment validation and profile-registry validation. `validate: profile` validates one profile fragment (metaschema + namespace lint). `validate: registry` validates a target message against a list of registered profiles (source ownership, code namespace, metadata extension declarations).",
+  "profiles": {
+    "relaton": {
+      "profile": "relaton",
+      "profile_version": "0.1.0",
+      "schema_version": "0.1.0",
+      "source": "relaton",
+      "description": "Minimal relaton profile for conformance vectors.",
+      "code_prefixes": ["RELATON_"],
+      "codes": {
+        "RELATON_PARSE_ERROR": {
+          "source": "relaton",
+          "default_severity": "error",
+          "summary": "Relaton could not parse the input."
+        },
+        "RELATON_ITEM_NOT_FOUND": {
+          "source": "relaton",
+          "default_severity": "warning",
+          "summary": "The requested item was not found."
+        }
+      },
+      "extensions": {
+        "relaton.bibitem_id": {
+          "type": "string",
+          "description": "Bibliographic item identifier.",
+          "applies_to": ["Diagnostic", "LogEvent"]
+        }
+      },
+      "channels": [
+        {
+          "name": "relaton.parse",
+          "level": "info",
+          "source": "relaton",
+          "description": "Parsing of bibliographic records."
+        }
+      ]
+    },
+    "metanorma": {
+      "profile": "metanorma",
+      "profile_version": "0.1.0",
+      "schema_version": "0.1.0",
+      "source": "metanorma",
+      "description": "Minimal metanorma profile for conformance vectors.",
+      "code_prefixes": ["METANORMA_", "ISO_", "STANDOC_", "GB_"],
+      "codes": {
+        "METANORMA_COMPILE_ERROR": {
+          "source": "metanorma",
+          "default_severity": "error",
+          "summary": "The document failed to compile."
+        },
+        "ISO_XREF_UNRESOLVED": {
+          "source": "metanorma",
+          "default_severity": "warning",
+          "summary": "A cross-reference target could not be resolved."
+        },
+        "GB_HEADER_INVALID": {
+          "source": "metanorma",
+          "default_severity": "error",
+          "summary": "The GB standard header block is malformed."
+        }
+      },
+      "extensions": {
+        "metanorma.document_type": {
+          "type": "string",
+          "description": "Metanorma document type.",
+          "applies_to": ["Diagnostic", "LogEvent"]
+        },
+        "metanorma.flavor": {
+          "type": "string",
+          "description": "Metanorma flavor name.",
+          "applies_to": ["Diagnostic"]
+        }
+      },
+      "channels": [
+        {
+          "name": "metanorma.compile",
+          "level": "info",
+          "source": "metanorma",
+          "description": "Document compile pipeline progress."
+        }
+      ]
+    },
+    "example": {
+      "profile": "example",
+      "profile_version": "0.1.0",
+      "schema_version": "0.1.0",
+      "source": "example",
+      "description": "Example profile using the implicit source prefix and an integer extension.",
+      "codes": {
+        "EXAMPLE_NOTICE": {
+          "source": "example",
+          "default_severity": "info",
+          "summary": "A generic notice."
+        }
+      },
+      "extensions": {
+        "example.step": {
+          "type": "integer",
+          "description": "1-based step number.",
+          "applies_to": ["Diagnostic"]
+        },
+        "example.run_id": {
+          "type": "string",
+          "description": "Run identifier.",
+          "applies_to": ["Diagnostic", "LogEvent"]
+        }
+      },
+      "channels": [
+        {
+          "name": "example.workflow",
+          "level": "info",
+          "source": "example"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "profile/valid-relaton",
+      "validate": "profile",
+      "profile": "relaton",
+      "errors": []
+    },
+    {
+      "id": "profile/valid-metanorma",
+      "validate": "profile",
+      "profile": "metanorma",
+      "errors": []
+    },
+    {
+      "id": "profile/valid-example",
+      "validate": "profile",
+      "profile": "example",
+      "errors": []
+    },
+    {
+      "id": "profile/valid-minimal-inline",
+      "validate": "profile",
+      "profile": { "profile": "acme", "source": "acme", "schema_version": "0.1.0" },
+      "errors": []
+    },
+    {
+      "id": "profile/valid-inline-example",
+      "validate": "profile",
+      "profile": {
+        "profile": "example",
+        "profile_version": "0.1.0",
+        "schema_version": "0.1.0",
+        "source": "example",
+        "description": "Inline example profile.",
+        "code_prefixes": ["EXAMPLE_"],
+        "codes": {
+          "EXAMPLE_NOTICE": {
+            "source": "example",
+            "default_severity": "info",
+            "summary": "Notice."
+          }
+        },
+        "extensions": {
+          "example.run_id": {
+            "type": "string",
+            "description": "Run identifier.",
+            "applies_to": ["Diagnostic", "LogEvent"]
+          }
+        },
+        "channels": [
+          {
+            "name": "example.workflow",
+            "level": "info",
+            "source": "example",
+            "description": "Workflow progress."
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "profile/implicit-code-prefix",
+      "validate": "profile",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.1.0",
+        "codes": {
+          "ACME_FAILURE": { "source": "acme", "summary": "Failure." }
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "profile/missing-source",
+      "validate": "profile",
+      "profile": { "profile": "acme", "schema_version": "0.1.0" },
+      "errors": [{ "pointer": "/source", "keyword": "required" }]
+    },
+    {
+      "id": "profile/missing-profile-name",
+      "validate": "profile",
+      "profile": { "source": "acme", "schema_version": "0.1.0" },
+      "errors": [{ "pointer": "/profile", "keyword": "required" }]
+    },
+    {
+      "id": "profile/missing-schema-version",
+      "validate": "profile",
+      "profile": { "profile": "acme", "source": "acme" },
+      "errors": [{ "pointer": "/schema_version", "keyword": "required" }]
+    },
+    {
+      "id": "profile/bad-profile-name",
+      "validate": "profile",
+      "profile": { "profile": "Acme", "source": "acme", "schema_version": "0.1.0" },
+      "errors": [{ "pointer": "/profile", "keyword": "pattern" }]
+    },
+    {
+      "id": "profile/bad-schema-version",
+      "validate": "profile",
+      "profile": { "profile": "acme", "source": "acme", "schema_version": "0.1" },
+      "errors": [{ "pointer": "/schema_version", "keyword": "pattern" }]
+    },
+    {
+      "id": "profile/code-wrong-namespace",
+      "validate": "profile",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.1.0",
+        "codes": {
+          "OTHER_FAILURE": { "source": "acme", "summary": "Failure." }
+        }
+      },
+      "errors": [{ "pointer": "/codes/OTHER_FAILURE", "keyword": "namespace" }]
+    },
+    {
+      "id": "profile/code-prefix-pattern",
+      "validate": "profile",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.1.0",
+        "code_prefixes": ["ACM-"]
+      },
+      "errors": [{ "pointer": "/code_prefixes/0", "keyword": "pattern" }]
+    },
+    {
+      "id": "profile/extension-wrong-namespace",
+      "validate": "profile",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.1.0",
+        "extensions": {
+          "other.run_id": { "type": "string" }
+        }
+      },
+      "errors": [{ "pointer": "/extensions/other.run_id", "keyword": "namespace" }]
+    },
+    {
+      "id": "profile/extension-unnamespaced",
+      "validate": "profile",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.1.0",
+        "extensions": {
+          "run_id": { "type": "string" }
+        }
+      },
+      "errors": [{ "pointer": "/extensions/run_id", "keyword": "namespace" }]
+    },
+    {
+      "id": "profile/extension-bad-type",
+      "validate": "profile",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.1.0",
+        "extensions": {
+          "acme.run_id": { "type": "uuid" }
+        }
+      },
+      "errors": [{ "pointer": "/extensions/acme.run_id/type", "keyword": "enum" }]
+    },
+    {
+      "id": "profile/extension-missing-type",
+      "validate": "profile",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.1.0",
+        "extensions": {
+          "acme.run_id": {}
+        }
+      },
+      "errors": [{ "pointer": "/extensions/acme.run_id/type", "keyword": "required" }]
+    },
+    {
+      "id": "profile/channel-wrong-namespace",
+      "validate": "profile",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.1.0",
+        "channels": [
+          { "name": "other.workflow", "level": "info", "source": "acme" }
+        ]
+      },
+      "errors": [{ "pointer": "/channels/0/name", "keyword": "namespace" }]
+    },
+    {
+      "id": "profile/channel-bad-level",
+      "validate": "profile",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.1.0",
+        "channels": [
+          { "name": "acme.workflow", "level": "verbose", "source": "acme" }
+        ]
+      },
+      "errors": [{ "pointer": "/channels/0/level", "keyword": "enum" }]
+    },
+    {
+      "id": "profile/channel-source-mismatch",
+      "validate": "profile",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.1.0",
+        "channels": [
+          { "name": "acme.workflow", "level": "info", "source": "other" }
+        ]
+      },
+      "errors": [{ "pointer": "/channels/0/source", "keyword": "const" }]
+    },
+    {
+      "id": "profile/unknown-top-level-property",
+      "validate": "profile",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.1.0",
+        "extra": true
+      },
+      "errors": [{ "pointer": "/extra", "keyword": "additionalProperties" }]
+    },
+    {
+      "id": "profile/code-entry-missing-summary",
+      "validate": "profile",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.1.0",
+        "codes": {
+          "ACME_FAILURE": { "source": "acme" }
+        }
+      },
+      "errors": [{ "pointer": "/codes/ACME_FAILURE/summary", "keyword": "required" }]
+    },
+    {
+      "id": "profile/code-entry-bad-severity",
+      "validate": "profile",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.1.0",
+        "codes": {
+          "ACME_FAILURE": {
+            "source": "acme",
+            "summary": "Failure.",
+            "default_severity": "critical"
+          }
+        }
+      },
+      "errors": [{ "pointer": "/codes/ACME_FAILURE/default_severity", "keyword": "enum" }]
+    },
+    {
+      "id": "registry/valid-relaton",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": ["relaton", "metanorma"],
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token at line 1",
+        "source": "relaton",
+        "metadata": { "relaton.bibitem_id": "ISO 12345" }
+      },
+      "errors": []
+    },
+    {
+      "id": "registry/valid-metanorma-iso-prefix",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": ["relaton", "metanorma"],
+      "input": {
+        "code": "ISO_XREF_UNRESOLVED",
+        "severity": "warning",
+        "message": "Unresolved cross-reference.",
+        "source": "metanorma",
+        "metadata": { "metanorma.document_type": "article", "metanorma.flavor": "iso" }
+      },
+      "errors": []
+    },
+    {
+      "id": "registry/valid-metanorma-gb-prefix",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": ["relaton", "metanorma"],
+      "input": {
+        "code": "GB_HEADER_INVALID",
+        "severity": "error",
+        "message": "The GB standard header block is malformed.",
+        "source": "metanorma"
+      },
+      "errors": []
+    },
+    {
+      "id": "registry/valid-example-implicit-prefix",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": ["example", "relaton"],
+      "input": {
+        "code": "EXAMPLE_NOTICE",
+        "severity": "info",
+        "message": "A generic notice.",
+        "source": "example",
+        "metadata": { "example.step": 3, "example.run_id": "run-42" }
+      },
+      "errors": []
+    },
+    {
+      "id": "registry/unregistered-source",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": ["relaton", "metanorma"],
+      "input": {
+        "code": "GLOSSARIST_TERM_NOT_FOUND",
+        "severity": "warning",
+        "message": "Term not found.",
+        "source": "glossarist"
+      },
+      "errors": [{ "pointer": "/source", "keyword": "unregistered_source" }]
+    },
+    {
+      "id": "registry/code-wrong-namespace",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": ["relaton", "metanorma"],
+      "input": {
+        "code": "METANORMA_COMPILE_ERROR",
+        "severity": "error",
+        "message": "Compile failed.",
+        "source": "relaton"
+      },
+      "errors": [{ "pointer": "/code", "keyword": "namespace" }]
+    },
+    {
+      "id": "registry/code-wrong-namespace-metanorma",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": ["relaton", "metanorma"],
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Parse failed.",
+        "source": "metanorma"
+      },
+      "errors": [{ "pointer": "/code", "keyword": "namespace" }]
+    },
+    {
+      "id": "registry/extension-undeclared",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": ["relaton", "metanorma"],
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Parse failed.",
+        "source": "relaton",
+        "metadata": { "relaton.unknown_extension": "x" }
+      },
+      "errors": [{ "pointer": "/metadata/relaton.unknown_extension", "keyword": "undeclared_extension" }]
+    },
+    {
+      "id": "registry/extension-wrong-type",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": ["relaton", "metanorma"],
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Parse failed.",
+        "source": "relaton",
+        "metadata": { "relaton.bibitem_id": 42 }
+      },
+      "errors": [{ "pointer": "/metadata/relaton.bibitem_id", "keyword": "type" }]
+    },
+    {
+      "id": "registry/extension-cross-profile",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": ["relaton", "metanorma"],
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Parse failed.",
+        "source": "relaton",
+        "metadata": { "metanorma.document_type": "article" }
+      },
+      "errors": []
+    },
+    {
+      "id": "registry/unknown-plain-metadata",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": ["relaton", "metanorma"],
+      "input": {
+        "code": "RELATON_PARSE_ERROR",
+        "severity": "error",
+        "message": "Parse failed.",
+        "source": "relaton",
+        "metadata": { "note": "free-form", "step": 3 }
+      },
+      "errors": []
+    },
+    {
+      "id": "registry/extension-integer-wrong-type",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": ["example", "relaton"],
+      "input": {
+        "code": "EXAMPLE_NOTICE",
+        "severity": "info",
+        "message": "Notice.",
+        "source": "example",
+        "metadata": { "example.step": "three" }
+      },
+      "errors": [{ "pointer": "/metadata/example.step", "keyword": "type" }]
+    },
+    {
+      "id": "registry/schema-invalid-input-first",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": ["relaton"],
+      "input": {
+        "severity": "error",
+        "message": "Missing code.",
+        "source": "relaton"
+      },
+      "errors": [{ "pointer": "/code", "keyword": "required" }]
+    }
+  ]
+}

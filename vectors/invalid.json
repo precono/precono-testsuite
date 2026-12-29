@@ -1,0 +1,573 @@
+{
+  "kind": "invalid",
+  "description": "Inputs that fail schema validation. `errors` lists the (pointer, keyword) pairs every runtime must report.",
+  "cases": [
+    {
+      "id": "diagnostic/missing-code",
+      "target": "diagnostic",
+      "input": { "severity": "error", "message": "m", "source": "relaton" },
+      "errors": [{ "pointer": "/code", "keyword": "required" }]
+    },
+    {
+      "id": "diagnostic/missing-severity",
+      "target": "diagnostic",
+      "input": { "code": "RELATON_X", "message": "m", "source": "relaton" },
+      "errors": [{ "pointer": "/severity", "keyword": "required" }]
+    },
+    {
+      "id": "diagnostic/missing-message",
+      "target": "diagnostic",
+      "input": { "code": "RELATON_X", "severity": "error", "source": "relaton" },
+      "errors": [{ "pointer": "/message", "keyword": "required" }]
+    },
+    {
+      "id": "diagnostic/missing-source",
+      "target": "diagnostic",
+      "input": { "code": "RELATON_X", "severity": "error", "message": "m" },
+      "errors": [{ "pointer": "/source", "keyword": "required" }]
+    },
+    {
+      "id": "diagnostic/severity-enum-unknown",
+      "target": "diagnostic",
+      "input": { "code": "RELATON_X", "severity": "critical", "message": "m", "source": "relaton" },
+      "errors": [{ "pointer": "/severity", "keyword": "enum" }]
+    },
+    {
+      "id": "diagnostic/severity-enum-case",
+      "target": "diagnostic",
+      "input": { "code": "RELATON_X", "severity": "Error", "message": "m", "source": "relaton" },
+      "errors": [{ "pointer": "/severity", "keyword": "enum" }]
+    },
+    {
+      "id": "diagnostic/code-pattern-lowercase",
+      "target": "diagnostic",
+      "input": { "code": "relaton_parse_error", "severity": "error", "message": "m", "source": "relaton" },
+      "errors": [{ "pointer": "/code", "keyword": "pattern" }]
+    },
+    {
+      "id": "diagnostic/code-pattern-empty",
+      "target": "diagnostic",
+      "input": { "code": "", "severity": "error", "message": "m", "source": "relaton" },
+      "errors": [{ "pointer": "/code", "keyword": "pattern" }]
+    },
+    {
+      "id": "diagnostic/code-pattern-dash",
+      "target": "diagnostic",
+      "input": { "code": "RELATON-PARSE", "severity": "error", "message": "m", "source": "relaton" },
+      "errors": [{ "pointer": "/code", "keyword": "pattern" }]
+    },
+    {
+      "id": "diagnostic/message-type",
+      "target": "diagnostic",
+      "input": { "code": "RELATON_X", "severity": "error", "message": 42, "source": "relaton" },
+      "errors": [{ "pointer": "/message", "keyword": "type" }]
+    },
+    {
+      "id": "diagnostic/source-pattern-uppercase",
+      "target": "diagnostic",
+      "input": { "code": "RELATON_X", "severity": "error", "message": "m", "source": "Relaton" },
+      "errors": [{ "pointer": "/source", "keyword": "pattern" }]
+    },
+    {
+      "id": "diagnostic/source-pattern-dash",
+      "target": "diagnostic",
+      "input": { "code": "RELATON_X", "severity": "error", "message": "m", "source": "relaton-lib" },
+      "errors": [{ "pointer": "/source", "keyword": "pattern" }]
+    },
+    {
+      "id": "diagnostic/schema-version-short",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.1",
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton"
+      },
+      "errors": [{ "pointer": "/schema_version", "keyword": "pattern" }]
+    },
+    {
+      "id": "diagnostic/schema-version-prefixed",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "v0.1.0",
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton"
+      },
+      "errors": [{ "pointer": "/schema_version", "keyword": "pattern" }]
+    },
+    {
+      "id": "diagnostic/status-enum",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "status": "closed"
+      },
+      "errors": [{ "pointer": "/status", "keyword": "enum" }]
+    },
+    {
+      "id": "diagnostic/location-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "location": "clause-5"
+      },
+      "errors": [{ "pointer": "/location", "keyword": "type" }]
+    },
+    {
+      "id": "diagnostic/location-line-minimum",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "location": { "line": 0 }
+      },
+      "errors": [{ "pointer": "/location/line", "keyword": "minimum" }]
+    },
+    {
+      "id": "diagnostic/location-column-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "location": { "column": "3" }
+      },
+      "errors": [{ "pointer": "/location/column", "keyword": "type" }]
+    },
+    {
+      "id": "diagnostic/location-empty",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "location": {}
+      },
+      "errors": [{ "pointer": "/location", "keyword": "minProperties" }]
+    },
+    {
+      "id": "diagnostic/location-document-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "location": { "document": 5 }
+      },
+      "errors": [{ "pointer": "/location/document", "keyword": "type" }]
+    },
+    {
+      "id": "diagnostic/location-span-missing-end",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "location": { "span": { "start": 0 } }
+      },
+      "errors": [{ "pointer": "/location/span/end", "keyword": "required" }]
+    },
+    {
+      "id": "diagnostic/location-span-negative-start",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "location": { "span": { "start": -1, "end": 4 } }
+      },
+      "errors": [{ "pointer": "/location/span/start", "keyword": "minimum" }]
+    },
+    {
+      "id": "diagnostic/location-span-extra-property",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "location": { "span": { "start": 0, "end": 4, "unit": "chars" } }
+      },
+      "errors": [{ "pointer": "/location/span/unit", "keyword": "additionalProperties" }]
+    },
+    {
+      "id": "diagnostic/notes-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "notes": "not an array"
+      },
+      "errors": [{ "pointer": "/notes", "keyword": "type" }]
+    },
+    {
+      "id": "diagnostic/notes-item-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "notes": ["ok", 3]
+      },
+      "errors": [{ "pointer": "/notes/1", "keyword": "type" }]
+    },
+    {
+      "id": "diagnostic/related-missing-code",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "related": [{ "message": "related message" }]
+      },
+      "errors": [{ "pointer": "/related/0/code", "keyword": "required" }]
+    },
+    {
+      "id": "diagnostic/related-code-pattern",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "related": [{ "code": "lower_case" }]
+      },
+      "errors": [{ "pointer": "/related/0/code", "keyword": "pattern" }]
+    },
+    {
+      "id": "diagnostic/related-location-empty",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "related": [{ "code": "RELATON_Y", "location": {} }]
+      },
+      "errors": [{ "pointer": "/related/0/location", "keyword": "minProperties" }]
+    },
+    {
+      "id": "diagnostic/metadata-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "metadata": []
+      },
+      "errors": [{ "pointer": "/metadata", "keyword": "type" }]
+    },
+    {
+      "id": "diagnostic/unmapped-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "unmapped": "x"
+      },
+      "errors": [{ "pointer": "/unmapped", "keyword": "type" }]
+    },
+    {
+      "id": "diagnostic/correlation-id-type",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "correlation_id": 7
+      },
+      "errors": [{ "pointer": "/correlation_id", "keyword": "type" }]
+    },
+    {
+      "id": "diagnostic/correlation-id-min-length",
+      "target": "diagnostic",
+      "input": {
+        "code": "RELATON_X",
+        "severity": "error",
+        "message": "m",
+        "source": "relaton",
+        "correlation_id": ""
+      },
+      "errors": [{ "pointer": "/correlation_id", "keyword": "minLength" }]
+    },
+    {
+      "id": "channel/missing-name",
+      "target": "channel",
+      "input": { "level": "info", "source": "metanorma" },
+      "errors": [{ "pointer": "/name", "keyword": "required" }]
+    },
+    {
+      "id": "channel/missing-level",
+      "target": "channel",
+      "input": { "name": "metanorma.compile", "source": "metanorma" },
+      "errors": [{ "pointer": "/level", "keyword": "required" }]
+    },
+    {
+      "id": "channel/missing-source",
+      "target": "channel",
+      "input": { "name": "metanorma.compile", "level": "info" },
+      "errors": [{ "pointer": "/source", "keyword": "required" }]
+    },
+    {
+      "id": "channel/name-pattern-no-dot",
+      "target": "channel",
+      "input": { "name": "compile", "level": "info", "source": "metanorma" },
+      "errors": [{ "pointer": "/name", "keyword": "pattern" }]
+    },
+    {
+      "id": "channel/name-pattern-uppercase",
+      "target": "channel",
+      "input": { "name": "Metanorma.Compile", "level": "info", "source": "metanorma" },
+      "errors": [{ "pointer": "/name", "keyword": "pattern" }]
+    },
+    {
+      "id": "channel/name-pattern-trailing-dot",
+      "target": "channel",
+      "input": { "name": "metanorma.", "level": "info", "source": "metanorma" },
+      "errors": [{ "pointer": "/name", "keyword": "pattern" }]
+    },
+    {
+      "id": "channel/level-enum",
+      "target": "channel",
+      "input": { "name": "metanorma.compile", "level": "verbose", "source": "metanorma" },
+      "errors": [{ "pointer": "/level", "keyword": "enum" }]
+    },
+    {
+      "id": "channel/source-pattern",
+      "target": "channel",
+      "input": { "name": "metanorma.compile", "level": "info", "source": "Metanorma" },
+      "errors": [{ "pointer": "/source", "keyword": "pattern" }]
+    },
+    {
+      "id": "channel/description-type",
+      "target": "channel",
+      "input": {
+        "name": "metanorma.compile",
+        "level": "info",
+        "source": "metanorma",
+        "description": 5
+      },
+      "errors": [{ "pointer": "/description", "keyword": "type" }]
+    },
+    {
+      "id": "log_event/missing-channel",
+      "target": "log_event",
+      "input": { "timestamp": "2026-12-29T02:00:00Z", "level": "info" },
+      "errors": [{ "pointer": "/channel", "keyword": "required" }]
+    },
+    {
+      "id": "log_event/missing-level",
+      "target": "log_event",
+      "input": { "timestamp": "2026-12-29T02:00:00Z", "channel": "metanorma.compile" },
+      "errors": [{ "pointer": "/level", "keyword": "required" }]
+    },
+    {
+      "id": "log_event/missing-timestamp",
+      "target": "log_event",
+      "input": { "channel": "metanorma.compile", "level": "info" },
+      "errors": [{ "pointer": "/timestamp", "keyword": "required" }]
+    },
+    {
+      "id": "log_event/timestamp-format-space",
+      "target": "log_event",
+      "input": {
+        "timestamp": "2026-12-29 02:00:00",
+        "channel": "metanorma.compile",
+        "level": "info"
+      },
+      "errors": [{ "pointer": "/timestamp", "keyword": "format" }]
+    },
+    {
+      "id": "log_event/timestamp-format-no-zone",
+      "target": "log_event",
+      "input": {
+        "timestamp": "2026-12-29T02:00:00",
+        "channel": "metanorma.compile",
+        "level": "info"
+      },
+      "errors": [{ "pointer": "/timestamp", "keyword": "format" }]
+    },
+    {
+      "id": "log_event/timestamp-format-garbage",
+      "target": "log_event",
+      "input": {
+        "timestamp": "not-a-timestamp",
+        "channel": "metanorma.compile",
+        "level": "info"
+      },
+      "errors": [{ "pointer": "/timestamp", "keyword": "format" }]
+    },
+    {
+      "id": "log_event/channel-pattern",
+      "target": "log_event",
+      "input": {
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "metanorma",
+        "level": "info"
+      },
+      "errors": [{ "pointer": "/channel", "keyword": "pattern" }]
+    },
+    {
+      "id": "log_event/level-enum-warning",
+      "target": "log_event",
+      "input": {
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "metanorma.compile",
+        "level": "warning"
+      },
+      "errors": [{ "pointer": "/level", "keyword": "enum" }]
+    },
+    {
+      "id": "log_event/attributes-type",
+      "target": "log_event",
+      "input": {
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "metanorma.compile",
+        "level": "info",
+        "attributes": []
+      },
+      "errors": [{ "pointer": "/attributes", "keyword": "type" }]
+    },
+    {
+      "id": "log_event/message-type",
+      "target": "log_event",
+      "input": {
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "metanorma.compile",
+        "level": "info",
+        "message": 12
+      },
+      "errors": [{ "pointer": "/message", "keyword": "type" }]
+    },
+    {
+      "id": "log_event/schema-version-pattern",
+      "target": "log_event",
+      "input": {
+        "schema_version": "0.1",
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "metanorma.compile",
+        "level": "info"
+      },
+      "errors": [{ "pointer": "/schema_version", "keyword": "pattern" }]
+    },
+    {
+      "id": "diagnostics/missing-diagnostics",
+      "target": "diagnostics",
+      "input": { "schema_version": "0.1.0" },
+      "errors": [{ "pointer": "/diagnostics", "keyword": "required" }]
+    },
+    {
+      "id": "diagnostics/type",
+      "target": "diagnostics",
+      "input": { "diagnostics": {} },
+      "errors": [{ "pointer": "/diagnostics", "keyword": "type" }]
+    },
+    {
+      "id": "diagnostics/item-not-object",
+      "target": "diagnostics",
+      "input": { "diagnostics": ["oops"] },
+      "errors": [{ "pointer": "/diagnostics/0", "keyword": "type" }]
+    },
+    {
+      "id": "diagnostics/item-missing-severity",
+      "target": "diagnostics",
+      "input": {
+        "diagnostics": [
+          {
+            "code": "RELATON_PARSE_ERROR",
+            "severity": "error",
+            "message": "m",
+            "source": "relaton"
+          },
+          { "code": "RELATON_X", "message": "m", "source": "relaton" }
+        ]
+      },
+      "errors": [{ "pointer": "/diagnostics/1/severity", "keyword": "required" }]
+    },
+    {
+      "id": "diagnostics/item-bad-severity",
+      "target": "diagnostics",
+      "input": {
+        "diagnostics": [
+          {
+            "code": "RELATON_PARSE_ERROR",
+            "severity": "critical",
+            "message": "m",
+            "source": "relaton"
+          }
+        ]
+      },
+      "errors": [{ "pointer": "/diagnostics/0/severity", "keyword": "enum" }]
+    },
+    {
+      "id": "diagnostics/item-nested-location",
+      "target": "diagnostics",
+      "input": {
+        "diagnostics": [
+          {
+            "code": "RELATON_PARSE_ERROR",
+            "severity": "error",
+            "message": "m",
+            "source": "relaton"
+          },
+          {
+            "code": "RELATON_X",
+            "severity": "error",
+            "message": "m",
+            "source": "relaton",
+            "location": { "line": 0 }
+          }
+        ]
+      },
+      "errors": [{ "pointer": "/diagnostics/1/location/line", "keyword": "minimum" }]
+    },
+    {
+      "id": "diagnostics/schema-version-pattern",
+      "target": "diagnostics",
+      "input": { "schema_version": "1.0", "diagnostics": [] },
+      "errors": [{ "pointer": "/schema_version", "keyword": "pattern" }]
+    },
+    {
+      "id": "location/empty",
+      "target": "location",
+      "input": {},
+      "errors": [{ "pointer": "", "keyword": "minProperties" }]
+    },
+    {
+      "id": "location/line-minimum",
+      "target": "location",
+      "input": { "line": 0 },
+      "errors": [{ "pointer": "/line", "keyword": "minimum" }]
+    },
+    {
+      "id": "location/span-missing-start",
+      "target": "location",
+      "input": { "span": { "end": 4 } },
+      "errors": [{ "pointer": "/span/start", "keyword": "required" }]
+    }
+  ]
+}
