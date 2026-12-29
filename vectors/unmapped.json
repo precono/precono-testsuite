@@ -206,14 +206,14 @@
       "description": "A namespaced extension attribute on a Location is captured in Location.unmapped and written back at the top level of the location object.",
       "input": {
         "artifact": "sources/a.adoc",
-        "metanorma:element_id": "clause-5"
+        "metanorma.element_id": "clause-5"
       },
       "unmapped": {
-        "metanorma:element_id": "clause-5"
+        "metanorma.element_id": "clause-5"
       },
       "output": {
         "artifact": "sources/a.adoc",
-        "metanorma:element_id": "clause-5"
+        "metanorma.element_id": "clause-5"
       }
     },
     {
@@ -227,7 +227,7 @@
         "source": "acme",
         "location": {
           "artifact": "file:///C:/work/sources/a.adoc",
-          "metanorma:element_id": "clause-5"
+          "metanorma.element_id": "clause-5"
         }
       },
       "unmapped": {},
@@ -239,7 +239,7 @@
         "source": "acme",
         "location": {
           "artifact": "file:///C:/work/sources/a.adoc",
-          "metanorma:element_id": "clause-5"
+          "metanorma.element_id": "clause-5"
         }
       }
     }

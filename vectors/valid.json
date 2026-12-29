@@ -52,7 +52,7 @@
           "pointer_scheme": "json-pointer",
           "symbol": "validate.xref",
           "context": "Unresolved cross-reference to '#clause-5'.",
-          "metanorma:element_id": "clause-5"
+          "metanorma.element_id": "clause-5"
         },
         "notes": [
           "Check the anchor name.",
@@ -406,7 +406,7 @@
       "description": "A namespaced profile extension attribute is preserved.",
       "input": {
         "artifact": "sources/a.adoc",
-        "metanorma:element_id": "clause-5"
+        "metanorma.element_id": "clause-5"
       }
     },
     {
@@ -437,7 +437,7 @@
               "offset": 12
             }
           },
-          "metanorma:element_id": "clause-5"
+          "metanorma.element_id": "clause-5"
         }
       }
     },
@@ -568,6 +568,69 @@
       "input": {
         "diagnostics": [],
         "future_attr": "kept"
+      }
+    },
+    {
+      "id": "location/metanorma-presenter-relative",
+      "target": "location",
+      "description": "Metanorma presenter Location: relative artifact, point range, element-id pointer.",
+      "input": {
+        "artifact": "doc.adoc",
+        "range": {
+          "start": {
+            "line": 42,
+            "column": 7
+          },
+          "end": {
+            "line": 42,
+            "column": 7
+          }
+        },
+        "pointer": "_sec1",
+        "pointer_scheme": "element-id"
+      }
+    },
+    {
+      "id": "location/metanorma-presenter-windows",
+      "target": "location",
+      "description": "Metanorma presenter Location over a Windows absolute artifact URI.",
+      "input": {
+        "artifact": "file:///C:/work/doc.adoc",
+        "range": {
+          "start": {
+            "line": 42,
+            "column": 7
+          },
+          "end": {
+            "line": 42,
+            "column": 7
+          }
+        },
+        "pointer": "_sec1",
+        "pointer_scheme": "element-id"
+      }
+    },
+    {
+      "id": "diagnostic/metanorma-profile-extensions",
+      "target": "diagnostic",
+      "description": "Metanorma validation diagnostic with metanorma.* metadata extensions.",
+      "input": {
+        "code": "STANDOC_38",
+        "severity": "error",
+        "message": "Crossreference target UNDEFINED_REF is undefined",
+        "source": "metanorma",
+        "location": {
+          "artifact": "doc.adoc",
+          "pointer": "_sec1",
+          "pointer_scheme": "element-id"
+        },
+        "metadata": {
+          "metanorma.stage": "validation",
+          "metanorma.rule_id": "STANDOC_38",
+          "metanorma.policy": "error",
+          "metanorma.message_ref": "STANDOC_38",
+          "metanorma.channel": "standoc"
+        }
       }
     }
   ]

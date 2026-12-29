@@ -83,11 +83,12 @@ A runtime exposes frozen value objects for `Diagnostic`, `Location`, `Channel`,
   fields; the literal `unmapped` key never appears on the wire. If an unmapped
   key collides with a declared attribute, the declared attribute wins. A
   `Location` carries its own `unmapped` map the same way (namespaced extension
-  attributes such as `metanorma:element_id` survive parse and serialize).
+  attributes such as `metanorma.element_id` survive parse and serialize).
 - **Location 0.2.** `Location` is the abstract locator: `artifact` (RFC 3986
   URI reference), `range` of positions (`offset` 0-based Unicode scalar values;
   `line`/`column` 1-based; at least one coordinate per position), `pointer` and
-  `pointer_scheme`, `symbol`, `context`, plus namespaced extension attributes.
+  `pointer_scheme`, `symbol`, `context`, plus profile extension attributes
+  keyed `<profile>.<attribute>` (the dot form; e.g. `metanorma.element_id`).
   Unknown fields of nested locations are preserved.
 - **JSON-LD keywords.** `@context`, `@type` and `@id` are declared properties,
   not unknown fields: parsing keeps them as first-class attributes (they never
@@ -156,6 +157,14 @@ top-level `profiles` map or an inline profile object.
        `integer`, `number`, `boolean`, `object`, `array`) → `/metadata/<key>`
        `type`.
    - plain (unnamespaced) metadata keys are free-form and never rejected.
+   - for the `location` object's unknown fields: each key matching
+     `^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$` (extension keys are the dot form
+     `<profile>.<attribute>`):
+     - must be declared in the merged extension declarations → `/location/<key>`
+       `undeclared_extension`;
+     - its JSON value type must match the declared `type` → `/location/<key>`
+       `type`.
+   - plain (unnamespaced) location fields are free-form and never rejected.
 
 In `profiles.json`, registry cases name their profiles in `profile_refs`.
 

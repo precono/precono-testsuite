@@ -47,7 +47,7 @@
           "pointer_scheme": "json-pointer",
           "symbol": "validate.xref",
           "context": "Unresolved cross-reference to '#clause-5'.",
-          "metanorma:element_id": "clause-5"
+          "metanorma.element_id": "clause-5"
         },
         "notes": [
           "Check the anchor name.",
@@ -102,7 +102,7 @@
           "pointer_scheme": "json-pointer",
           "symbol": "validate.xref",
           "context": "Unresolved cross-reference to '#clause-5'.",
-          "metanorma:element_id": "clause-5"
+          "metanorma.element_id": "clause-5"
         },
         "notes": [
           "Check the anchor name.",
@@ -342,7 +342,7 @@
         "pointer_scheme": "element-id",
         "symbol": "validate.xref",
         "context": "see clause 5",
-        "metanorma:element_id": "clause-5"
+        "metanorma.element_id": "clause-5"
       },
       "output": {
         "artifact": "file:///C:/work/sources/a.adoc",
@@ -362,7 +362,7 @@
         "pointer_scheme": "element-id",
         "symbol": "validate.xref",
         "context": "see clause 5",
-        "metanorma:element_id": "clause-5"
+        "metanorma.element_id": "clause-5"
       }
     },
     {
@@ -392,6 +392,118 @@
           "future_location_field": {
             "k": 1
           }
+        }
+      }
+    },
+    {
+      "id": "roundtrip/location/metanorma-presenter-relative",
+      "target": "location",
+      "description": "Metanorma presenter Location (relative artifact, point range, element-id pointer) round-trips unchanged.",
+      "input": {
+        "artifact": "doc.adoc",
+        "range": {
+          "start": {
+            "line": 42,
+            "column": 7
+          },
+          "end": {
+            "line": 42,
+            "column": 7
+          }
+        },
+        "pointer": "_sec1",
+        "pointer_scheme": "element-id"
+      },
+      "output": {
+        "artifact": "doc.adoc",
+        "range": {
+          "start": {
+            "line": 42,
+            "column": 7
+          },
+          "end": {
+            "line": 42,
+            "column": 7
+          }
+        },
+        "pointer": "_sec1",
+        "pointer_scheme": "element-id"
+      }
+    },
+    {
+      "id": "roundtrip/location/metanorma-presenter-windows",
+      "target": "location",
+      "description": "Metanorma presenter Location over a Windows absolute artifact URI round-trips unchanged.",
+      "input": {
+        "artifact": "file:///C:/work/doc.adoc",
+        "range": {
+          "start": {
+            "line": 42,
+            "column": 7
+          },
+          "end": {
+            "line": 42,
+            "column": 7
+          }
+        },
+        "pointer": "_sec1",
+        "pointer_scheme": "element-id"
+      },
+      "output": {
+        "artifact": "file:///C:/work/doc.adoc",
+        "range": {
+          "start": {
+            "line": 42,
+            "column": 7
+          },
+          "end": {
+            "line": 42,
+            "column": 7
+          }
+        },
+        "pointer": "_sec1",
+        "pointer_scheme": "element-id"
+      }
+    },
+    {
+      "id": "roundtrip/diagnostic/metanorma-profile",
+      "target": "diagnostic",
+      "description": "Metanorma diagnostic with profile extensions round-trips; schema_version defaults to 0.2.0.",
+      "input": {
+        "code": "STANDOC_38",
+        "severity": "error",
+        "message": "Crossreference target UNDEFINED_REF is undefined",
+        "source": "metanorma",
+        "location": {
+          "artifact": "doc.adoc",
+          "pointer": "_sec1",
+          "pointer_scheme": "element-id"
+        },
+        "metadata": {
+          "metanorma.stage": "validation",
+          "metanorma.rule_id": "STANDOC_38",
+          "metanorma.policy": "error",
+          "metanorma.message_ref": "STANDOC_38",
+          "metanorma.channel": "standoc"
+        }
+      },
+      "output": {
+        "schema_version": "0.2.0",
+        "code": "STANDOC_38",
+        "severity": "error",
+        "message": "Crossreference target UNDEFINED_REF is undefined",
+        "source": "metanorma",
+        "location": {
+          "artifact": "doc.adoc",
+          "pointer": "_sec1",
+          "pointer_scheme": "element-id"
+        },
+        "metadata": {
+          "metanorma.stage": "validation",
+          "metanorma.rule_id": "STANDOC_38",
+          "metanorma.policy": "error",
+          "metanorma.message_ref": "STANDOC_38",
+          "metanorma.channel": "standoc"
         }
       }
     }
