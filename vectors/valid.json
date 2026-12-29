@@ -934,7 +934,7 @@
       "input": {
         "schema_version": "0.3.0",
         "filter": "relaton.*=warn,metanorma.compile=debug",
-        "routing": "metanorma.validate=>sarif://,*=otlp://",
+        "routing": "metanorma.validate=>sarif://,*=>otlp://",
         "escalations": [
           {
             "selector": "metanorma.validate",
