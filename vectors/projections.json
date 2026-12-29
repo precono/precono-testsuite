@@ -1,0 +1,710 @@
+{
+  "kind": "projections",
+  "description": "Golden export projections: SARIF 2.1.0, LSP Diagnostics, LSP code actions and OTLP logs built from a Diagnostics payload.",
+  "cases": [
+    {
+      "id": "projections/sarif/basic",
+      "target": "sarif",
+      "input": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Unexpected token",
+            "source": "acme",
+            "correlation_id": "corr-1",
+            "location": {
+              "artifact": "file:///work/doc.adoc",
+              "range": {
+                "start": {
+                  "offset": 0,
+                  "line": 1,
+                  "column": 1
+                },
+                "end": {
+                  "offset": 3,
+                  "line": 1,
+                  "column": 4
+                }
+              }
+            },
+            "fix": {
+              "applicability": "safe",
+              "confidence": 0.9,
+              "rationale": "Replace the stray token.",
+              "edits": [
+                {
+                  "location": {
+                    "artifact": "file:///work/doc.adoc",
+                    "range": {
+                      "start": {
+                        "line": 1,
+                        "column": 1
+                      },
+                      "end": {
+                        "line": 1,
+                        "column": 4
+                      }
+                    }
+                  },
+                  "replacement": "<<"
+                }
+              ],
+              "links": [
+                "https://www.precono.org/docs/"
+              ]
+            }
+          },
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_NOTICE",
+            "severity": "info",
+            "message": "No range here",
+            "source": "acme",
+            "location": {
+              "artifact": "file:///work/other.adoc",
+              "pointer": "/clause-5",
+              "pointer_scheme": "element-id"
+            }
+          },
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_HINT",
+            "severity": "hint",
+            "message": "No location at all",
+            "source": "acme"
+          }
+        ]
+      },
+      "output": {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [
+          {
+            "tool": {
+              "driver": {
+                "name": "precono",
+                "informationUri": "https://www.precono.org",
+                "rules": [
+                  {
+                    "id": "ACME_PARSE_ERROR",
+                    "shortDescription": {
+                      "text": "Unexpected token"
+                    }
+                  },
+                  {
+                    "id": "ACME_NOTICE",
+                    "shortDescription": {
+                      "text": "No range here"
+                    }
+                  },
+                  {
+                    "id": "ACME_HINT",
+                    "shortDescription": {
+                      "text": "No location at all"
+                    }
+                  }
+                ]
+              }
+            },
+            "results": [
+              {
+                "ruleId": "ACME_PARSE_ERROR",
+                "level": "error",
+                "message": {
+                  "text": "Unexpected token"
+                },
+                "partialFingerprints": {
+                  "precono/v1": "2123a1df0e2ee5b2dcca0e3257e162f96a08fdc0332e422aebdf1eb6b0e1dd95"
+                },
+                "locations": [
+                  {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "file:///work/doc.adoc"
+                      },
+                      "region": {
+                        "startLine": 1,
+                        "startColumn": 1,
+                        "endLine": 1,
+                        "endColumn": 4
+                      }
+                    }
+                  }
+                ],
+                "fixes": [
+                  {
+                    "artifactChanges": [
+                      {
+                        "artifactLocation": {
+                          "uri": "file:///work/doc.adoc"
+                        },
+                        "replacements": [
+                          {
+                            "insertedContent": {
+                              "text": "<<"
+                            },
+                            "deletedRegion": {
+                              "startLine": 1,
+                              "startColumn": 1,
+                              "endLine": 1,
+                              "endColumn": 4
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "ruleId": "ACME_NOTICE",
+                "level": "note",
+                "message": {
+                  "text": "No range here"
+                },
+                "partialFingerprints": {
+                  "precono/v1": "6dba2166a9a523cb431dfc5bf5a0ed507070e29c6470ff885834c882b35e4c4a"
+                },
+                "locations": [
+                  {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "file:///work/other.adoc"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "ruleId": "ACME_HINT",
+                "level": "note",
+                "message": {
+                  "text": "No location at all"
+                },
+                "partialFingerprints": {
+                  "precono/v1": "eaeec19f0f85be4e8df83d14277939fcffc7df04ca3efb6ca962edcbb349ea4e"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "projections/lsp/basic",
+      "target": "lsp",
+      "input": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Unexpected token",
+            "source": "acme",
+            "correlation_id": "corr-1",
+            "location": {
+              "artifact": "file:///work/doc.adoc",
+              "range": {
+                "start": {
+                  "offset": 0,
+                  "line": 1,
+                  "column": 1
+                },
+                "end": {
+                  "offset": 3,
+                  "line": 1,
+                  "column": 4
+                }
+              }
+            },
+            "fix": {
+              "applicability": "safe",
+              "confidence": 0.9,
+              "rationale": "Replace the stray token.",
+              "edits": [
+                {
+                  "location": {
+                    "artifact": "file:///work/doc.adoc",
+                    "range": {
+                      "start": {
+                        "line": 1,
+                        "column": 1
+                      },
+                      "end": {
+                        "line": 1,
+                        "column": 4
+                      }
+                    }
+                  },
+                  "replacement": "<<"
+                }
+              ],
+              "links": [
+                "https://www.precono.org/docs/"
+              ]
+            }
+          },
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_NOTICE",
+            "severity": "info",
+            "message": "No range here",
+            "source": "acme",
+            "location": {
+              "artifact": "file:///work/other.adoc",
+              "pointer": "/clause-5",
+              "pointer_scheme": "element-id"
+            }
+          },
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_HINT",
+            "severity": "hint",
+            "message": "No location at all",
+            "source": "acme"
+          }
+        ]
+      },
+      "output": [
+        {
+          "range": {
+            "start": {
+              "line": 0,
+              "character": 0
+            },
+            "end": {
+              "line": 0,
+              "character": 3
+            }
+          },
+          "severity": 1,
+          "code": "ACME_PARSE_ERROR",
+          "source": "acme",
+          "message": "Unexpected token"
+        }
+      ]
+    },
+    {
+      "id": "projections/lsp/documents-utf16",
+      "target": "lsp",
+      "input": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_UNI",
+            "severity": "warning",
+            "message": "Astral column",
+            "source": "acme",
+            "location": {
+              "artifact": "file:///work/uni.adoc",
+              "range": {
+                "start": {
+                  "offset": 2
+                },
+                "end": {
+                  "offset": 5
+                }
+              }
+            },
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "location": {
+                    "artifact": "file:///work/uni.adoc",
+                    "range": {
+                      "start": {
+                        "offset": 2
+                      },
+                      "end": {
+                        "offset": 3
+                      }
+                    }
+                  },
+                  "replacement": "X"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "documents": {
+        "file:///work/uni.adoc": "a😀b\ncd"
+      },
+      "output": [
+        {
+          "range": {
+            "start": {
+              "line": 0,
+              "character": 3
+            },
+            "end": {
+              "line": 1,
+              "character": 1
+            }
+          },
+          "severity": 2,
+          "code": "ACME_UNI",
+          "source": "acme",
+          "message": "Astral column"
+        }
+      ]
+    },
+    {
+      "id": "projections/lsp-code-actions/basic",
+      "target": "lsp_code_actions",
+      "input": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Unexpected token",
+            "source": "acme",
+            "correlation_id": "corr-1",
+            "location": {
+              "artifact": "file:///work/doc.adoc",
+              "range": {
+                "start": {
+                  "offset": 0,
+                  "line": 1,
+                  "column": 1
+                },
+                "end": {
+                  "offset": 3,
+                  "line": 1,
+                  "column": 4
+                }
+              }
+            },
+            "fix": {
+              "applicability": "safe",
+              "confidence": 0.9,
+              "rationale": "Replace the stray token.",
+              "edits": [
+                {
+                  "location": {
+                    "artifact": "file:///work/doc.adoc",
+                    "range": {
+                      "start": {
+                        "line": 1,
+                        "column": 1
+                      },
+                      "end": {
+                        "line": 1,
+                        "column": 4
+                      }
+                    }
+                  },
+                  "replacement": "<<"
+                }
+              ],
+              "links": [
+                "https://www.precono.org/docs/"
+              ]
+            }
+          },
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_NOTICE",
+            "severity": "info",
+            "message": "No range here",
+            "source": "acme",
+            "location": {
+              "artifact": "file:///work/other.adoc",
+              "pointer": "/clause-5",
+              "pointer_scheme": "element-id"
+            }
+          },
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_HINT",
+            "severity": "hint",
+            "message": "No location at all",
+            "source": "acme"
+          }
+        ]
+      },
+      "output": [
+        {
+          "title": "Apply fix for ACME_PARSE_ERROR",
+          "kind": "quickfix",
+          "edit": {
+            "changes": {
+              "file:///work/doc.adoc": [
+                {
+                  "range": {
+                    "start": {
+                      "line": 0,
+                      "character": 0
+                    },
+                    "end": {
+                      "line": 0,
+                      "character": 3
+                    }
+                  },
+                  "newText": "<<"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "projections/otlp/basic",
+      "target": "otlp",
+      "input": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Unexpected token",
+            "source": "acme",
+            "correlation_id": "corr-1",
+            "location": {
+              "artifact": "file:///work/doc.adoc",
+              "range": {
+                "start": {
+                  "offset": 0,
+                  "line": 1,
+                  "column": 1
+                },
+                "end": {
+                  "offset": 3,
+                  "line": 1,
+                  "column": 4
+                }
+              }
+            },
+            "fix": {
+              "applicability": "safe",
+              "confidence": 0.9,
+              "rationale": "Replace the stray token.",
+              "edits": [
+                {
+                  "location": {
+                    "artifact": "file:///work/doc.adoc",
+                    "range": {
+                      "start": {
+                        "line": 1,
+                        "column": 1
+                      },
+                      "end": {
+                        "line": 1,
+                        "column": 4
+                      }
+                    }
+                  },
+                  "replacement": "<<"
+                }
+              ],
+              "links": [
+                "https://www.precono.org/docs/"
+              ]
+            }
+          },
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_NOTICE",
+            "severity": "info",
+            "message": "No range here",
+            "source": "acme",
+            "location": {
+              "artifact": "file:///work/other.adoc",
+              "pointer": "/clause-5",
+              "pointer_scheme": "element-id"
+            }
+          },
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_HINT",
+            "severity": "hint",
+            "message": "No location at all",
+            "source": "acme"
+          }
+        ]
+      },
+      "output": {
+        "resourceLogs": [
+          {
+            "resource": {
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "precono"
+                  }
+                }
+              ]
+            },
+            "scopeLogs": [
+              {
+                "scope": {
+                  "name": "precono"
+                },
+                "logRecords": [
+                  {
+                    "severityNumber": 17,
+                    "severityText": "ERROR",
+                    "body": {
+                      "stringValue": "Unexpected token"
+                    },
+                    "attributes": [
+                      {
+                        "key": "precono.code",
+                        "value": {
+                          "stringValue": "ACME_PARSE_ERROR"
+                        }
+                      },
+                      {
+                        "key": "precono.severity",
+                        "value": {
+                          "stringValue": "error"
+                        }
+                      },
+                      {
+                        "key": "precono.source",
+                        "value": {
+                          "stringValue": "acme"
+                        }
+                      },
+                      {
+                        "key": "precono.correlation_id",
+                        "value": {
+                          "stringValue": "corr-1"
+                        }
+                      },
+                      {
+                        "key": "precono.location.artifact",
+                        "value": {
+                          "stringValue": "file:///work/doc.adoc"
+                        }
+                      },
+                      {
+                        "key": "precono.location.range.start.offset",
+                        "value": {
+                          "intValue": "0"
+                        }
+                      },
+                      {
+                        "key": "precono.location.range.start.line",
+                        "value": {
+                          "intValue": "1"
+                        }
+                      },
+                      {
+                        "key": "precono.location.range.start.column",
+                        "value": {
+                          "intValue": "1"
+                        }
+                      },
+                      {
+                        "key": "precono.location.range.end.offset",
+                        "value": {
+                          "intValue": "3"
+                        }
+                      },
+                      {
+                        "key": "precono.location.range.end.line",
+                        "value": {
+                          "intValue": "1"
+                        }
+                      },
+                      {
+                        "key": "precono.location.range.end.column",
+                        "value": {
+                          "intValue": "4"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "body": {
+                      "stringValue": "No range here"
+                    },
+                    "attributes": [
+                      {
+                        "key": "precono.code",
+                        "value": {
+                          "stringValue": "ACME_NOTICE"
+                        }
+                      },
+                      {
+                        "key": "precono.severity",
+                        "value": {
+                          "stringValue": "info"
+                        }
+                      },
+                      {
+                        "key": "precono.source",
+                        "value": {
+                          "stringValue": "acme"
+                        }
+                      },
+                      {
+                        "key": "precono.location.artifact",
+                        "value": {
+                          "stringValue": "file:///work/other.adoc"
+                        }
+                      },
+                      {
+                        "key": "precono.location.pointer",
+                        "value": {
+                          "stringValue": "/clause-5"
+                        }
+                      },
+                      {
+                        "key": "precono.location.pointer_scheme",
+                        "value": {
+                          "stringValue": "element-id"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "severityNumber": 5,
+                    "severityText": "DEBUG",
+                    "body": {
+                      "stringValue": "No location at all"
+                    },
+                    "attributes": [
+                      {
+                        "key": "precono.code",
+                        "value": {
+                          "stringValue": "ACME_HINT"
+                        }
+                      },
+                      {
+                        "key": "precono.severity",
+                        "value": {
+                          "stringValue": "hint"
+                        }
+                      },
+                      {
+                        "key": "precono.source",
+                        "value": {
+                          "stringValue": "acme"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

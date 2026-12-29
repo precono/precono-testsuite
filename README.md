@@ -1,6 +1,6 @@
 # Precono conformance testsuite
 
-Shared cross-runtime test vectors for **Precono** schema 0.2.0.
+Shared cross-runtime test vectors for **Precono** schema 0.3.0.
 
 Every Precono runtime (`precono-rs`, `precono-ruby`, `precono-python`,
 `precono-ts`) consumes this repository as a `testsuite/` submodule and runs the
@@ -20,6 +20,10 @@ runtime.
 | `vectors/profiles.json` | Profile fragment validation and profile-registry validation. |
 | `vectors/jsonld.json` | Messages carrying JSON-LD keywords (`@context`, `@type`, `@id`) round-trip as first-class fields. |
 | `vectors/canonical.json` | RFC 8785 (JCS) canonical JSON goldens. |
+| `vectors/projections.json` | Golden SARIF, LSP, LSP code-action and OTLP projection outputs. |
+| `vectors/derived.json` | Golden derived computations: content keys, baselines, multiplicity, profile digests, attestations, code resolution, profile descriptions. |
+| `vectors/policy.json` | Policy evaluation goldens (`evaluate_policy` / `apply_policy`). |
+| `vectors/stream.json` | Stream helper goldens (`encode_stream`, `decode_stream`, env discovery). |
 | `scripts/check_vectors.rb` | Structural sanity check of the vector files. |
 
 ## Runtime contract
@@ -32,9 +36,10 @@ Every validation problem is reported as an object with:
   root (`""` is the root itself). For a missing required property the pointer is
   the pointer of the **missing property** (e.g. `/code`, `/diagnostics/1/severity`).
 - `keyword` — the JSON Schema keyword that failed (`type`, `required`, `enum`,
-  `pattern`, `minLength`, `minimum`, `minProperties`, `format`,
+  `pattern`, `minLength`, `minimum`, `maximum`, `minProperties`, `format`,
   `additionalProperties`), or one of the Precono extension keywords (`namespace`,
-  `const`, `unregistered_source`, `undeclared_extension`).
+  `const`, `unregistered_source`, `undeclared_extension`, `unknown_code`,
+  `deprecated_code`).
 - `message` — optional human-readable text.
 
 Invalid cases list the `(pointer, keyword)` pairs a runtime **must** include in
@@ -57,6 +62,7 @@ Validation is driven by the schema files in
 | `pattern` | ECMA-262 regex, **search** (unanchored) semantics. |
 | `minLength` | String length lower bound. |
 | `minimum` | Numeric lower bound. |
+| `maximum` | Numeric upper bound. |
 | `minProperties` | Object size lower bound. |
 | `format: date-time` | **Enforced**: RFC 3339 timestamp matching `^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2})$`. Other `format` values (`uri-reference` on `Location.artifact`) are annotations only. |
 | `$ref: "<file>.schema.json"` | Resolve relative to the schema directory and validate against that schema; the referenced document becomes the root for fragment refs. |
@@ -65,7 +71,17 @@ Validation is driven by the schema files in
 ### Targets
 
 `target` names the schema to validate against: `diagnostic`, `location`,
-`channel`, `log_event`, `diagnostics`.
+`channel`, `log_event`, `diagnostics`, `provenance`, `stream_envelope`,
+`policy`.
+
+**Stream envelope target.** Validating a `stream_envelope` validates the
+envelope against `stream_envelope.schema.json`, then validates `message`
+against the message target detected by dispatch (`diagnostic` when `severity`
+and `code` and `source` are present; `log_event` when `timestamp` and
+`channel` are present; `diagnostics` when `diagnostics` is present; `channel`
+when `name` and `level` and `source` are present). Errors inside `message` are
+reported at `/message/<pointer>`. A `message` that matches no target (or is
+not an object) is a `type` violation at `/message`.
 
 ### Parse / serialize model semantics
 
@@ -73,7 +89,7 @@ A runtime exposes frozen value objects for `Diagnostic`, `Location`, `Channel`,
 `LogEvent` and `Diagnostics`.
 
 - **Defaults.** `schema_version` is optional on input; parsing materialises
-  `"0.2.0"` when absent. Serialization always writes `schema_version`.
+  `"0.3.0"` when absent. Serialization always writes `schema_version`.
 - **Optionals.** Absent optional attributes stay absent; present empty arrays
   (e.g. `notes: []`) stay present. Optional attributes are never serialized as
   `null`.
@@ -97,6 +113,20 @@ A runtime exposes frozen value objects for `Diagnostic`, `Location`, `Channel`,
   `output`.
 - **Recursion.** `Diagnostics` parsing applies the same defaults and `unmapped`
   rules to each `Diagnostic` item.
+- **0.3.0 attributes.** `Diagnostic.fix` and `Diagnostic.classification`,
+  `Channel.classification`, `LogEvent.classification` and
+  `Diagnostics.provenance` are first-class declared attributes: they are
+  schema-validated, never land in `unmapped`, and are preserved on parse and
+  written on serialize. Unknown fields *inside* `fix` (or `provenance`) stay
+  inside that attribute; they are not promoted to the parent's `unmapped`.
+- **StreamEnvelope.** `target: "stream_envelope"` objects are parsed and
+  serialized with the same rules: envelope `schema_version` defaults to
+  `"0.3.0"` and is always serialized; the envelope's unknown top-level fields
+  are captured in the envelope `unmapped` map and written back at envelope top
+  level; `message` is parsed into its model type (so a message without
+  `schema_version` also gains the default on serialization) and its unknown
+  fields belong to the message's own `unmapped`; envelope `@context`, `@type`
+  and `@id` are first-class envelope attributes.
 - **Round-trip.** `parse(input)` followed by `serialize` deep-equals `output`
   (key order is irrelevant; JSON objects compare by members). Serializing the
   parsed `output` again is idempotent.
@@ -116,10 +146,12 @@ canonical case, `canonical(input)` must equal `output` byte for byte:
 ### Enum vocabularies
 
 The runtime exposes the schema's enum values as constants (`severity`,
-`level`, `status`). Each enum case lists `accepted` (the exact runtime set) and
-`rejected` values; a rejected value placed in its natural attribute (severity /
-status on a Diagnostic, level on a Channel or LogEvent) must fail validation
-with keyword `enum`.
+`level`, `status`, `classification`, `applicability`). Each enum case lists
+`accepted` (the exact runtime set) and `rejected` values; a rejected value
+placed in its natural attribute (severity / status / classification on a
+Diagnostic, level on a Channel or LogEvent, classification on a Channel or
+LogEvent, applicability in `Diagnostic.fix.applicability`) must fail
+validation with keyword `enum`.
 
 ### Profile validation (`validate: profile`)
 
@@ -165,8 +197,158 @@ top-level `profiles` map or an inline profile object.
      - its JSON value type must match the declared `type` → `/location/<key>`
        `type`.
    - plain (unnamespaced) location fields are free-form and never rejected.
+4. **Strict mode** (`strict: true`; a registry case carries `"strict": true`).
+   Non-strict behavior is unchanged. In strict mode, for a `diagnostic` input
+   whose `source` has a registered profile that declares a non-empty `codes`
+   map:
+   - declared codes = the keys of the profile's `codes` map plus every `aliases`
+     entry of every code entry;
+   - a `code` not declared and not an alias → `/code` `unknown_code`;
+   - a `code` that resolves (itself or as an alias) to an entry with
+     `deprecated: true` → `/code` `deprecated_code`.
+   A profile without a non-empty `codes` map adds no strict errors.
 
-In `profiles.json`, registry cases name their profiles in `profile_refs`.
+In `profiles.json`, registry cases name their profiles in `profile_refs` and
+set `"strict": true` for strict-mode cases.
+
+
+## Projections (`vectors/projections.json`)
+
+Each case names a `target` (`sarif`, `lsp`, `lsp_code_actions`, `otlp`), an
+`input` Diagnostics payload (`{"diagnostics": [...]}`), an optional `documents`
+map (`{"<artifact URI>": "<text>"}`) and a golden `output` object/array.
+
+- **`to_sarif(diagnostics)`** — SARIF 2.1.0:
+  `{"$schema": "https://json.schemastore.org/sarif-2.1.0.json", "version": "2.1.0", "runs": [{"tool": {"driver": {"name": "precono", "informationUri": "https://www.precono.org", "rules": [...]}}, "results": [...]}]}`.
+  Rules: one per distinct `code` in order of first appearance,
+  `{"id": code, "shortDescription": {"text": <message of the first diagnostic with that code>}}`.
+  Each result: `ruleId` = code; `level` error→`error`, warning→`warning`,
+  info/hint→`note`; `message` `{"text": message}`; `partialFingerprints`
+  `{"precono/v1": content_key(diagnostic)}` (no input digest);
+  `locations` present only when `location` is present, one entry
+  `{"physicalLocation": {...}}` with `artifactLocation` `{"uri": artifact}`
+  when `artifact` is present and `region` when `range` has any line/column
+  (`startLine`, `startColumn`, `endLine`, `endColumn`, only those present);
+  `fixes` present only when `fix` is present:
+  `[{"artifactChanges": [{"artifactLocation": {"uri": ...}, "replacements": [{"deletedRegion": region, "insertedContent": {"text": replacement or ""}}]}]}]`,
+  one artifactChange per edit, artifact from the edit location falling back to
+  the diagnostic location (edits with no resolvable artifact are skipped;
+  omit `fixes` when none remain; `deletedRegion` included when the edit range
+  has line/column).
+- **`to_lsp(diagnostics, documents = {})`** — array of LSP 3.17 Diagnostic
+  objects for diagnostics whose `location` has a `range` (others are omitted):
+  `{"range": {"start": {"line": n, "character": n}, "end": {...}}, "severity": 1|2|3|4, "code": code, "source": source, "message": message}`
+  with error→1, warning→2, info→3, hint→4. Position conversion: when
+  `documents[location.artifact]` text is given and the position has `offset`,
+  compute 0-based line and 0-based UTF-16 code-unit character from the offset
+  over the text with LF normalisation (`\r\n` and `\r` → `\n`; the offset
+  counts Unicode scalar values); else when the position has `line`, line =
+  line − 1 and character = (column or 1) − 1; else line 0, character 0.
+- **`to_lsp_code_actions(diagnostics, documents = {})`** — for each diagnostic
+  with a `fix` (in diagnostic order) that yields at least one edit with an
+  artifact and a range:
+  `{"title": "Apply fix for <code>", "kind": "quickfix", "edit": {"changes": {"<artifact>": [{"range": ..., "newText": replacement or ""}]}}}`.
+  Edits without an artifact (or without a range) are skipped; artifacts keep
+  first-appearance order; ranges convert as in `to_lsp`.
+- **`to_otlp(diagnostics)`** — OTLP JSON logs:
+  `{"resourceLogs": [{"resource": {"attributes": [{"key": "service.name", "value": {"stringValue": "precono"}}]}, "scopeLogs": [{"scope": {"name": "precono"}, "logRecords": [...]}]}]}`.
+  Each LogRecord: `severityNumber`/`severityText` error→17/`ERROR`,
+  warning→13/`WARN`, info→9/`INFO`, hint→5/`DEBUG`; `body` `{"stringValue": message}`;
+  `attributes` in this order, only when present:
+  `precono.code`, `precono.severity`, `precono.source`,
+  `precono.correlation_id` (stringValue),
+  `precono.location.artifact`, `precono.location.pointer`,
+  `precono.location.pointer_scheme`, `precono.location.symbol` (stringValue),
+  `precono.location.range.start.offset|line|column` and
+  `precono.location.range.end.offset|line|column` (intValue as a JSON string,
+  e.g. `{"intValue": "1200"}`; order offset, line, column).
+
+## Derived computations (`vectors/derived.json`)
+
+Each case has an `operation` and an `output`.
+
+- **`content_key`** — `content_key(diagnostic, input_digest = nil)` is the
+  lowercase hex SHA-256 of the RFC 8785 canonical JSON of an object holding
+  `code` (always), `input_digest` (only when given) and `location` (only when
+  the diagnostic has one).
+- **`filter_by_artifacts`** — `filter_by_artifacts(diagnostics, artifacts)`
+  keeps diagnostics whose `location.artifact` is in `artifacts`.
+- **`baseline_diff`** — `Baseline#diff(diagnostics, input_digest = nil)` →
+  `{"new": [sorted keys], "resolved": [sorted keys], "unchanged": [sorted keys], "counts": {key: run_count}}`.
+  A `Baseline` is the JSON document
+  `{"schema_version": "0.3.0", "keys": {"<hex>": <count>}}`; new = run keys
+  absent from the baseline, resolved = baseline keys absent from the run,
+  unchanged = in both, counts = every run key with its occurrence count.
+- **`baseline_update`** — `Baseline#update(diagnostics, input_digest = nil)` →
+  new baseline whose `keys` are the run keys with their run counts (baseline
+  keys absent from the run are dropped).
+- **`escalate_multiplicity`** — `escalate_multiplicity(diagnostics, input_digest = nil)`
+  returns the diagnostics in input order with severity escalated one step per
+  additional occurrence of the same content key, capped at `error`
+  (`hint < info < warning < error`; count 1 unchanged, count 2 +1 step, …).
+- **`profile_digest`** — `profile_digest(profile)` is the lowercase hex SHA-256
+  of the canonical JSON of the profile object with the top-level `signature`
+  member removed (same digest with or without a signature).
+- **`attestation`** — `attestation(diagnostics, tool: {name, version?}, input_digest)`:
+  `{"_type": "https://in-toto.io/Statement/v1", "subject": [{"name": "precono-diagnostics", "digest": {"sha256": <hex of canonical JSON of the serialized Diagnostics payload>}}], "predicateType": "https://precono.org/attestation/v1", "predicate": {"tool": tool, "schema_version": "0.3.0", "input_digest": {"algorithm": "sha256", "value": input_digest}, "diagnostic_count": n, "content_keys": [sorted content_key(d) for each diagnostic]}}`.
+- **`resolve_code`** — `Registry#resolve_code(code)` returns the canonical code
+  (entry key) for a declared code or one of its `aliases`, else `nil`.
+- **`describe_profile`** — `describe_profile(profile)` returns
+  `{"profile", "profile_version" (declared or "0.3.0"), "source", "schema_version", "codes": [sorted keys], "channels": [channel names in declared order], "extensions": [sorted keys], "code_prefixes": [...]}`.
+
+## Policy evaluation (`vectors/policy.json`)
+
+Each case has `operation` (`evaluate_policy` or `apply_policy`), the `policy`
+object, the message(s) and `now` (RFC 3339 string).
+
+- **Selectors.** A selector is `.`-separated segments, each `*` or a literal
+  matching `[A-Za-z_][A-Za-z0-9_]*`. It matches a name when its segment count
+  is ≤ the name's and each segment is `*` or equal to the corresponding name
+  segment. Candidate names: Diagnostic `[code, source]`, LogEvent
+  `[channel, first segment of channel]`, Channel `[name, source]`, else `[]`.
+  Among matching selectors the most specific wins (most segments; ties: last).
+- **Filter** (`selector=level` rules, comma-separated): effective level is the
+  diagnostic's (escalated) severity mapped `hint→debug, info→info,
+  warning→warn, error→error`, or the LogEvent `level`. If a rule matches and
+  its threshold is above the effective level the message is filtered
+  (`emit: false`, `reason: "filter"`). No match → passes.
+- **Routing** (`selector=>sink` rules, comma-separated): `sinks` is `[sink]`
+  of the most specific matching rule, or `[]`.
+- **Escalations** (`{selector, severity}`): most specific matching entry;
+  promote a diagnostic's severity only if strictly higher
+  (`hint < info < warning < error`). Escalation is applied before the filter.
+- **Suppressions** (`{selector, owner, expires, reason?}`): a matching entry
+  whose `expires` is ≥ `now` (instant comparison) suppresses the message.
+  Expired entries are ignored.
+- **Order of checks:** filter → suppression → sampling; `reason` is the first
+  failing check (`"filter"`, `"suppression"`, `"sampling"`) or `null`.
+- **Sampling** (`rate`): `v` = first 8 hex characters of
+  `SHA-256(canonical JSON of the input message object)` as big-endian uint32;
+  emit iff `v / 4294967296.0 < rate`.
+- **Decision:** `{"emit": bool, "sinks": [...], "severity": <Diagnostic effective severity after escalation, else null>, "reason": <string or null>}`.
+- **apply_policy(policy, messages, now):** one decision per message in order;
+  at most `budget.max` decisions may have `emit: true`; later otherwise-emitting
+  messages get `emit: false, reason: "budget"`.
+
+## Stream helpers (`vectors/stream.json`)
+
+Each case has an `operation` and an `output`.
+
+- **`encode_stream(messages, process: nil, correlation_id: nil, timestamp: nil, start_seq: 0)`**
+  — LF-terminated JSONL, one canonical JSON (RFC 8785) envelope per message:
+  `{"schema_version": "0.3.0", "seq": <start_seq + index>, "timestamp": ..., "correlation_id": ..., "process": ..., "message": <serialized message>}`
+  (options included only when given; `timestamp` defaults to the current UTC
+  time). The decision object of the vectors supplies `options` for these
+  arguments.
+- **`decode_stream(jsonl)`** — array of parsed envelope objects (serialized
+  models; defaults materialised, unknown envelope fields back at top level,
+  message unknown fields back at message top level); blank lines are ignored;
+  invalid lines raise a validation error.
+- **`sink_from_env(env)`** — `PRECONO_ENDPOINT` if set and non-empty, else
+  `PRECONO_SINK` if set and non-empty, else `"jsonl://stdout"`.
+- **`correlation_id_from_env(env)`** — `PRECONO_CORRELATION_ID` if set and
+  non-empty; else the trace-id (field 2) of `TRACEPARENT` when it has the
+  4-field `00-<32 hex trace-id>-<16 hex span-id>-<flags>` form; else `nil`.
 
 ## Running the vectors
 

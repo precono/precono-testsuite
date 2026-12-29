@@ -690,7 +690,7 @@
       "id": "diagnostics/missing-diagnostics",
       "target": "diagnostics",
       "input": {
-        "schema_version": "0.2.0"
+        "schema_version": "0.3.0"
       },
       "errors": [
         {
@@ -1413,6 +1413,1109 @@
         {
           "pointer": "/@type",
           "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/fix-applicability-enum",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "auto",
+          "edits": []
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/fix/applicability",
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/fix-confidence-above-maximum",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "safe",
+          "confidence": 1.5,
+          "edits": []
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/fix/confidence",
+          "keyword": "maximum"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/fix-confidence-below-minimum",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "safe",
+          "confidence": -0.1,
+          "edits": []
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/fix/confidence",
+          "keyword": "minimum"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/fix-missing-applicability",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "edits": []
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/fix/applicability",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/fix-missing-edits",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "safe"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/fix/edits",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/fix-edits-type",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "safe",
+          "edits": {}
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/fix/edits",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/fix-edit-missing-location",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "safe",
+          "edits": [
+            {}
+          ]
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/fix/edits/0/location",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/fix-edit-location-empty",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "safe",
+          "edits": [
+            {
+              "location": {}
+            }
+          ]
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/fix/edits/0/location",
+          "keyword": "minProperties"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/fix-edit-replacement-type",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "safe",
+          "edits": [
+            {
+              "location": {
+                "artifact": "a.adoc"
+              },
+              "replacement": 5
+            }
+          ]
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/fix/edits/0/replacement",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/fix-links-pattern",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "safe",
+          "edits": [],
+          "links": [
+            "not a uri"
+          ]
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/fix/links/0",
+          "keyword": "pattern"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/fix-links-type",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "safe",
+          "edits": [],
+          "links": "https://example.org"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/fix/links",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/fix-type",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": "safe"
+      },
+      "errors": [
+        {
+          "pointer": "/fix",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic/classification-enum",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "classification": "confidential"
+      },
+      "errors": [
+        {
+          "pointer": "/classification",
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "id": "channel/classification-enum",
+      "target": "channel",
+      "input": {
+        "name": "globex.compile",
+        "level": "info",
+        "source": "globex",
+        "classification": "confidential"
+      },
+      "errors": [
+        {
+          "pointer": "/classification",
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "id": "log_event/classification-enum",
+      "target": "log_event",
+      "input": {
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "globex.compile",
+        "level": "info",
+        "classification": "Confidential"
+      },
+      "errors": [
+        {
+          "pointer": "/classification",
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "id": "diagnostics/provenance-missing-tool",
+      "target": "diagnostics",
+      "input": {
+        "diagnostics": [
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Unexpected token",
+            "source": "acme"
+          }
+        ],
+        "provenance": {
+          "schema_version": "0.3.0",
+          "input_digest": {
+            "algorithm": "sha256",
+            "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/provenance/tool",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "diagnostics/provenance-bad-digest-value",
+      "target": "diagnostics",
+      "input": {
+        "diagnostics": [
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Unexpected token",
+            "source": "acme"
+          }
+        ],
+        "provenance": {
+          "tool": {
+            "name": "acme"
+          },
+          "schema_version": "0.3.0",
+          "input_digest": {
+            "algorithm": "sha256",
+            "value": "abc"
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/provenance/input_digest/value",
+          "keyword": "pattern"
+        }
+      ]
+    },
+    {
+      "id": "provenance/missing-tool",
+      "target": "provenance",
+      "input": {
+        "schema_version": "0.3.0",
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/tool",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "provenance/missing-schema-version",
+      "target": "provenance",
+      "input": {
+        "tool": {
+          "name": "acme"
+        },
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/schema_version",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "provenance/missing-input-digest",
+      "target": "provenance",
+      "input": {
+        "tool": {
+          "name": "acme"
+        },
+        "schema_version": "0.3.0"
+      },
+      "errors": [
+        {
+          "pointer": "/input_digest",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "provenance/bad-algorithm",
+      "target": "provenance",
+      "input": {
+        "tool": {
+          "name": "acme"
+        },
+        "schema_version": "0.3.0",
+        "input_digest": {
+          "algorithm": "md5",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/input_digest/algorithm",
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "id": "provenance/bad-value",
+      "target": "provenance",
+      "input": {
+        "tool": {
+          "name": "acme"
+        },
+        "schema_version": "0.3.0",
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/input_digest/value",
+          "keyword": "pattern"
+        }
+      ]
+    },
+    {
+      "id": "provenance/tool-missing-name",
+      "target": "provenance",
+      "input": {
+        "tool": {
+          "version": "1.0"
+        },
+        "schema_version": "0.3.0",
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/tool/name",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "provenance/tool-name-empty",
+      "target": "provenance",
+      "input": {
+        "tool": {
+          "name": ""
+        },
+        "schema_version": "0.3.0",
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/tool/name",
+          "keyword": "minLength"
+        }
+      ]
+    },
+    {
+      "id": "provenance/bad-produced-at",
+      "target": "provenance",
+      "input": {
+        "tool": {
+          "name": "acme"
+        },
+        "schema_version": "0.3.0",
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "produced_at": "yesterday"
+      },
+      "errors": [
+        {
+          "pointer": "/produced_at",
+          "keyword": "format"
+        }
+      ]
+    },
+    {
+      "id": "provenance/extra-digest-field",
+      "target": "provenance",
+      "input": {
+        "tool": {
+          "name": "acme"
+        },
+        "schema_version": "0.3.0",
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "extra": 1
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/input_digest/extra",
+          "keyword": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "id": "provenance/bad-schema-version",
+      "target": "provenance",
+      "input": {
+        "tool": {
+          "name": "acme"
+        },
+        "schema_version": "0.3",
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/schema_version",
+          "keyword": "pattern"
+        }
+      ]
+    },
+    {
+      "id": "provenance/correlation-id-empty",
+      "target": "provenance",
+      "input": {
+        "tool": {
+          "name": "acme"
+        },
+        "schema_version": "0.3.0",
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "correlation_id": ""
+      },
+      "errors": [
+        {
+          "pointer": "/correlation_id",
+          "keyword": "minLength"
+        }
+      ]
+    },
+    {
+      "id": "stream_envelope/missing-message",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0"
+      },
+      "errors": [
+        {
+          "pointer": "/message",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "stream_envelope/bad-seq-negative",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        },
+        "seq": -1
+      },
+      "errors": [
+        {
+          "pointer": "/seq",
+          "keyword": "minimum"
+        }
+      ]
+    },
+    {
+      "id": "stream_envelope/bad-seq-type",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        },
+        "seq": "0"
+      },
+      "errors": [
+        {
+          "pointer": "/seq",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "stream_envelope/bad-timestamp",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        },
+        "timestamp": "2026-12-29"
+      },
+      "errors": [
+        {
+          "pointer": "/timestamp",
+          "keyword": "format"
+        }
+      ]
+    },
+    {
+      "id": "stream_envelope/bad-process-pid-type",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        },
+        "process": {
+          "pid": "42"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/process/pid",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "stream_envelope/bad-process-pid-negative",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        },
+        "process": {
+          "pid": -1
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/process/pid",
+          "keyword": "minimum"
+        }
+      ]
+    },
+    {
+      "id": "stream_envelope/empty-correlation-id",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        },
+        "correlation_id": ""
+      },
+      "errors": [
+        {
+          "pointer": "/correlation_id",
+          "keyword": "minLength"
+        }
+      ]
+    },
+    {
+      "id": "stream_envelope/invalid-diagnostic-message",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "critical",
+          "message": "Unexpected token",
+          "source": "acme"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/message/severity",
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "id": "stream_envelope/invalid-diagnostic-message-missing-code",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/message/code",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "stream_envelope/invalid-log-event-message",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "timestamp": "2026-12-29T02:00:00Z",
+          "channel": "acme.compile",
+          "level": "verbose"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/message/level",
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "id": "stream_envelope/invalid-diagnostics-message",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "diagnostics": "none"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/message/diagnostics",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "stream_envelope/unmatched-message",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "foo": "bar"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/message",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "stream_envelope/message-not-object",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": "hello"
+      },
+      "errors": [
+        {
+          "pointer": "/message",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "policy/unknown-field",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "unknown": 1
+      },
+      "errors": [
+        {
+          "pointer": "/unknown",
+          "keyword": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "id": "policy/filter-empty",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "filter": ""
+      },
+      "errors": [
+        {
+          "pointer": "/filter",
+          "keyword": "minLength"
+        }
+      ]
+    },
+    {
+      "id": "policy/filter-type",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "filter": [
+          "acme=warn"
+        ]
+      },
+      "errors": [
+        {
+          "pointer": "/filter",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "policy/escalation-bad-severity",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "escalations": [
+          {
+            "selector": "acme",
+            "severity": "warn"
+          }
+        ]
+      },
+      "errors": [
+        {
+          "pointer": "/escalations/0/severity",
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "id": "policy/escalation-missing-selector",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "escalations": [
+          {
+            "severity": "error"
+          }
+        ]
+      },
+      "errors": [
+        {
+          "pointer": "/escalations/0/selector",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "policy/escalation-unknown-field",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "escalations": [
+          {
+            "selector": "acme",
+            "severity": "error",
+            "why": "x"
+          }
+        ]
+      },
+      "errors": [
+        {
+          "pointer": "/escalations/0/why",
+          "keyword": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "id": "policy/suppression-missing-owner",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "suppressions": [
+          {
+            "selector": "ACME_X",
+            "expires": "2027-01-01T00:00:00Z"
+          }
+        ]
+      },
+      "errors": [
+        {
+          "pointer": "/suppressions/0/owner",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "policy/suppression-missing-expires",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "suppressions": [
+          {
+            "selector": "ACME_X",
+            "owner": "ronald"
+          }
+        ]
+      },
+      "errors": [
+        {
+          "pointer": "/suppressions/0/expires",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "policy/suppression-bad-expires",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "suppressions": [
+          {
+            "selector": "ACME_X",
+            "owner": "ronald",
+            "expires": "2027-01-01"
+          }
+        ]
+      },
+      "errors": [
+        {
+          "pointer": "/suppressions/0/expires",
+          "keyword": "format"
+        }
+      ]
+    },
+    {
+      "id": "policy/sampling-rate-above-maximum",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "sampling": {
+          "rate": 1.5
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/sampling/rate",
+          "keyword": "maximum"
+        }
+      ]
+    },
+    {
+      "id": "policy/sampling-rate-below-minimum",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "sampling": {
+          "rate": -0.1
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/sampling/rate",
+          "keyword": "minimum"
+        }
+      ]
+    },
+    {
+      "id": "policy/sampling-missing-rate",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "sampling": {}
+      },
+      "errors": [
+        {
+          "pointer": "/sampling/rate",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "policy/budget-max-type",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "budget": {
+          "max": "10"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/budget/max",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "policy/budget-max-negative",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "budget": {
+          "max": -1
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/budget/max",
+          "keyword": "minimum"
+        }
+      ]
+    },
+    {
+      "id": "policy/budget-unknown-field",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "budget": {
+          "max": 1,
+          "min": 0
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/budget/min",
+          "keyword": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "id": "policy/schema-version-pattern",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3"
+      },
+      "errors": [
+        {
+          "pointer": "/schema_version",
+          "keyword": "pattern"
         }
       ]
     }

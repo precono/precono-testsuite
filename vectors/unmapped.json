@@ -22,7 +22,7 @@
         "future_flag": true
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
@@ -49,7 +49,7 @@
         "x_extra": "y"
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
@@ -79,7 +79,7 @@
         ]
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
@@ -101,7 +101,7 @@
       },
       "unmapped": {},
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
@@ -125,7 +125,7 @@
         ]
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "timestamp": "2026-12-29T02:00:00Z",
         "channel": "globex.compile",
         "level": "info",
@@ -147,7 +147,7 @@
         "future": 1
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "name": "globex.compile",
         "level": "info",
         "source": "globex",
@@ -165,7 +165,7 @@
         "extra_container": true
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "diagnostics": [],
         "extra_container": true
       }
@@ -187,10 +187,10 @@
       },
       "unmapped": {},
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "diagnostics": [
           {
-            "schema_version": "0.2.0",
+            "schema_version": "0.3.0",
             "code": "ACME_PARSE_ERROR",
             "severity": "error",
             "message": "Unexpected token at line 1",
@@ -232,7 +232,7 @@
       },
       "unmapped": {},
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Bad record",
@@ -240,6 +240,64 @@
         "location": {
           "artifact": "file:///C:/work/sources/a.adoc",
           "metanorma.element_id": "clause-5"
+        }
+      }
+    },
+    {
+      "id": "stream_envelope/unknown-envelope-field",
+      "target": "stream_envelope",
+      "description": "Unknown envelope fields are captured in the envelope unmapped map and written back at envelope top level.",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        },
+        "future_envelope_field": 1
+      },
+      "unmapped": {
+        "future_envelope_field": 1
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        },
+        "future_envelope_field": 1
+      }
+    },
+    {
+      "id": "stream_envelope/message-unknown-field",
+      "target": "stream_envelope",
+      "description": "Unknown fields inside message belong to the message model, never to the envelope unmapped map.",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme",
+          "future_field": true
+        }
+      },
+      "unmapped": {},
+      "output": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme",
+          "future_field": true
         }
       }
     }

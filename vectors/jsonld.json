@@ -6,7 +6,7 @@
       "id": "jsonld/diagnostic-context-uri",
       "target": "diagnostic",
       "input": {
-        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "@context": "https://precono.org/ns/0.3/context.jsonld",
         "@type": "precono:Diagnostic",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
@@ -14,8 +14,8 @@
         "source": "acme"
       },
       "output": {
-        "schema_version": "0.2.0",
-        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "schema_version": "0.3.0",
+        "@context": "https://precono.org/ns/0.3/context.jsonld",
         "@type": "precono:Diagnostic",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
@@ -28,7 +28,7 @@
       "target": "diagnostic",
       "input": {
         "@context": [
-          "https://precono.org/ns/0.2/context.jsonld",
+          "https://precono.org/ns/0.3/context.jsonld",
           {
             "example.run_id": "https://precono.org/ns/example#run_id"
           }
@@ -43,9 +43,9 @@
         }
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "@context": [
-          "https://precono.org/ns/0.2/context.jsonld",
+          "https://precono.org/ns/0.3/context.jsonld",
           {
             "example.run_id": "https://precono.org/ns/example#run_id"
           }
@@ -65,8 +65,8 @@
       "target": "diagnostic",
       "input": {
         "@context": {
-          "@vocab": "https://precono.org/ns/0.2#",
-          "precono": "https://precono.org/ns/0.2#"
+          "@vocab": "https://precono.org/ns/0.3#",
+          "precono": "https://precono.org/ns/0.3#"
         },
         "@type": "precono:Diagnostic",
         "code": "ACME_PARSE_ERROR",
@@ -75,10 +75,10 @@
         "source": "acme"
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "@context": {
-          "@vocab": "https://precono.org/ns/0.2#",
-          "precono": "https://precono.org/ns/0.2#"
+          "@vocab": "https://precono.org/ns/0.3#",
+          "precono": "https://precono.org/ns/0.3#"
         },
         "@type": "precono:Diagnostic",
         "code": "ACME_PARSE_ERROR",
@@ -93,7 +93,7 @@
       "input": {
         "@type": [
           "precono:Diagnostic",
-          "https://precono.org/ns/0.2#Diagnostic"
+          "https://precono.org/ns/0.3#Diagnostic"
         ],
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
@@ -101,10 +101,10 @@
         "source": "acme"
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "@type": [
           "precono:Diagnostic",
-          "https://precono.org/ns/0.2#Diagnostic"
+          "https://precono.org/ns/0.3#Diagnostic"
         ],
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
@@ -124,7 +124,7 @@
         "source": "acme"
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "@id": "https://example.org/diagnostics/1",
         "@type": "precono:Diagnostic",
         "code": "ACME_PARSE_ERROR",
@@ -137,7 +137,7 @@
       "id": "jsonld/log_event-context-type",
       "target": "log_event",
       "input": {
-        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "@context": "https://precono.org/ns/0.3/context.jsonld",
         "@type": "precono:LogEvent",
         "timestamp": "2026-12-29T02:00:00Z",
         "channel": "globex.compile",
@@ -145,8 +145,8 @@
         "message": "Compiled document"
       },
       "output": {
-        "schema_version": "0.2.0",
-        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "schema_version": "0.3.0",
+        "@context": "https://precono.org/ns/0.3/context.jsonld",
         "@type": "precono:LogEvent",
         "timestamp": "2026-12-29T02:00:00Z",
         "channel": "globex.compile",
@@ -158,15 +158,15 @@
       "id": "jsonld/channel-type",
       "target": "channel",
       "input": {
-        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "@context": "https://precono.org/ns/0.3/context.jsonld",
         "@type": "precono:Channel",
         "name": "globex.compile",
         "level": "info",
         "source": "globex"
       },
       "output": {
-        "schema_version": "0.2.0",
-        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "schema_version": "0.3.0",
+        "@context": "https://precono.org/ns/0.3/context.jsonld",
         "@type": "precono:Channel",
         "name": "globex.compile",
         "level": "info",
@@ -177,7 +177,7 @@
       "id": "jsonld/diagnostics-context-type",
       "target": "diagnostics",
       "input": {
-        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "@context": "https://precono.org/ns/0.3/context.jsonld",
         "@type": "precono:Diagnostics",
         "diagnostics": [
           {
@@ -190,12 +190,12 @@
         ]
       },
       "output": {
-        "schema_version": "0.2.0",
-        "@context": "https://precono.org/ns/0.2/context.jsonld",
+        "schema_version": "0.3.0",
+        "@context": "https://precono.org/ns/0.3/context.jsonld",
         "@type": "precono:Diagnostics",
         "diagnostics": [
           {
-            "schema_version": "0.2.0",
+            "schema_version": "0.3.0",
             "@type": "precono:Diagnostic",
             "code": "ACME_PARSE_ERROR",
             "severity": "error",
@@ -215,6 +215,36 @@
       "output": {
         "@type": "precono:Location",
         "artifact": "sources/a.adoc"
+      }
+    },
+    {
+      "id": "jsonld/stream-envelope-context",
+      "target": "stream_envelope",
+      "description": "StreamEnvelope JSON-LD keywords are first-class envelope attributes.",
+      "input": {
+        "@context": "https://precono.org/ns/0.3/context.jsonld",
+        "@type": "precono:StreamEnvelope",
+        "@id": "urn:precono:stream:1",
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "@context": "https://precono.org/ns/0.3/context.jsonld",
+        "@type": "precono:StreamEnvelope",
+        "@id": "urn:precono:stream:1",
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        }
       }
     }
   ]

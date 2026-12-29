@@ -1,0 +1,153 @@
+{
+  "kind": "stream",
+  "description": "Golden stream helper cases: encode_stream, decode_stream, sink_from_env and correlation_id_from_env.",
+  "cases": [
+    {
+      "id": "stream/encode-two-diagnostics",
+      "operation": "encode_stream",
+      "input": [
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_NOTICE",
+          "severity": "info",
+          "message": "Second",
+          "source": "acme"
+        }
+      ],
+      "options": {
+        "timestamp": "2026-12-29T02:00:00Z",
+        "correlation_id": "corr-1",
+        "process": {
+          "pid": 42,
+          "runtime": "ruby",
+          "command": "acme build"
+        }
+      },
+      "output": "{\"correlation_id\":\"corr-1\",\"message\":{\"code\":\"ACME_PARSE_ERROR\",\"message\":\"Unexpected token\",\"schema_version\":\"0.3.0\",\"severity\":\"error\",\"source\":\"acme\"},\"process\":{\"command\":\"acme build\",\"pid\":42,\"runtime\":\"ruby\"},\"schema_version\":\"0.3.0\",\"seq\":0,\"timestamp\":\"2026-12-29T02:00:00Z\"}\n{\"correlation_id\":\"corr-1\",\"message\":{\"code\":\"ACME_NOTICE\",\"message\":\"Second\",\"schema_version\":\"0.3.0\",\"severity\":\"info\",\"source\":\"acme\"},\"process\":{\"command\":\"acme build\",\"pid\":42,\"runtime\":\"ruby\"},\"schema_version\":\"0.3.0\",\"seq\":1,\"timestamp\":\"2026-12-29T02:00:00Z\"}\n"
+    },
+    {
+      "id": "stream/encode-start-seq",
+      "operation": "encode_stream",
+      "input": [
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_NOTICE",
+          "severity": "info",
+          "message": "Second",
+          "source": "acme"
+        }
+      ],
+      "options": {
+        "timestamp": "2026-12-29T03:00:00Z",
+        "start_seq": 5
+      },
+      "output": "{\"message\":{\"code\":\"ACME_PARSE_ERROR\",\"message\":\"Unexpected token\",\"schema_version\":\"0.3.0\",\"severity\":\"error\",\"source\":\"acme\"},\"schema_version\":\"0.3.0\",\"seq\":5,\"timestamp\":\"2026-12-29T03:00:00Z\"}\n{\"message\":{\"code\":\"ACME_NOTICE\",\"message\":\"Second\",\"schema_version\":\"0.3.0\",\"severity\":\"info\",\"source\":\"acme\"},\"schema_version\":\"0.3.0\",\"seq\":6,\"timestamp\":\"2026-12-29T03:00:00Z\"}\n"
+    },
+    {
+      "id": "stream/decode-defaults-and-blank-lines",
+      "operation": "decode_stream",
+      "input": "{\"message\":{\"code\":\"ACME_PARSE_ERROR\",\"severity\":\"error\",\"message\":\"Unexpected token\",\"source\":\"acme\"}}\n\n{\"message\":{\"code\":\"ACME_NOTICE\",\"message\":\"Second\",\"schema_version\":\"0.3.0\",\"severity\":\"info\",\"source\":\"acme\"},\"schema_version\":\"0.3.0\",\"seq\":1,\"timestamp\":\"2026-12-29T02:00:00Z\"}\n",
+      "output": [
+        {
+          "schema_version": "0.3.0",
+          "message": {
+            "schema_version": "0.3.0",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Unexpected token",
+            "source": "acme"
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "seq": 1,
+          "timestamp": "2026-12-29T02:00:00Z",
+          "message": {
+            "schema_version": "0.3.0",
+            "code": "ACME_NOTICE",
+            "severity": "info",
+            "message": "Second",
+            "source": "acme"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stream/sink-from-env/endpoint",
+      "operation": "sink_from_env",
+      "env": {
+        "PRECONO_ENDPOINT": "unix:///tmp/precono.sock",
+        "PRECONO_SINK": "jsonl:///tmp/out.jsonl"
+      },
+      "output": "unix:///tmp/precono.sock"
+    },
+    {
+      "id": "stream/sink-from-env/sink",
+      "operation": "sink_from_env",
+      "env": {
+        "PRECONO_SINK": "jsonl:///tmp/out.jsonl"
+      },
+      "output": "jsonl:///tmp/out.jsonl"
+    },
+    {
+      "id": "stream/sink-from-env/default",
+      "operation": "sink_from_env",
+      "env": {},
+      "output": "jsonl://stdout"
+    },
+    {
+      "id": "stream/sink-from-env/empty-endpoint-falls-through",
+      "operation": "sink_from_env",
+      "env": {
+        "PRECONO_ENDPOINT": "",
+        "PRECONO_SINK": "text://stderr"
+      },
+      "output": "text://stderr"
+    },
+    {
+      "id": "stream/correlation-id-from-env/explicit",
+      "operation": "correlation_id_from_env",
+      "env": {
+        "PRECONO_CORRELATION_ID": "cid-1",
+        "TRACEPARENT": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+      },
+      "output": "cid-1"
+    },
+    {
+      "id": "stream/correlation-id-from-env/traceparent",
+      "operation": "correlation_id_from_env",
+      "env": {
+        "TRACEPARENT": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+      },
+      "output": "4bf92f3577b34da6a3ce929d0e0e4736"
+    },
+    {
+      "id": "stream/correlation-id-from-env/traceparent-malformed",
+      "operation": "correlation_id_from_env",
+      "env": {
+        "TRACEPARENT": "bad"
+      },
+      "output": null
+    },
+    {
+      "id": "stream/correlation-id-from-env/absent",
+      "operation": "correlation_id_from_env",
+      "env": {},
+      "output": null
+    }
+  ]
+}

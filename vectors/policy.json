@@ -1,0 +1,606 @@
+{
+  "kind": "policy",
+  "description": "Policy evaluation goldens: evaluate_policy(policy, message, now) and apply_policy(policy, messages, now) decisions.",
+  "cases": [
+    {
+      "id": "policy/filter-below-threshold",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "filter": "acme=warn"
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_OTHER",
+        "severity": "info",
+        "message": "Other",
+        "source": "acme"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": false,
+        "sinks": [],
+        "severity": "info",
+        "reason": "filter"
+      }
+    },
+    {
+      "id": "policy/filter-at-threshold",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "filter": "acme=warn"
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_WARN",
+        "severity": "warning",
+        "message": "Warn",
+        "source": "acme"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": true,
+        "sinks": [],
+        "severity": "warning",
+        "reason": null
+      }
+    },
+    {
+      "id": "policy/filter-channel-level-at",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "filter": "acme.compile=debug"
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "acme.compile",
+        "level": "debug",
+        "message": "Compiled"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": true,
+        "sinks": [],
+        "severity": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "policy/filter-channel-level-below",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "filter": "acme.compile=info"
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "acme.compile",
+        "level": "debug",
+        "message": "Compiled"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": false,
+        "sinks": [],
+        "severity": null,
+        "reason": "filter"
+      }
+    },
+    {
+      "id": "policy/escalation-then-filter",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "filter": "acme=warn",
+        "escalations": [
+          {
+            "selector": "acme",
+            "severity": "error"
+          }
+        ]
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_OTHER",
+        "severity": "info",
+        "message": "Other",
+        "source": "acme"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": true,
+        "sinks": [],
+        "severity": "error",
+        "reason": null
+      }
+    },
+    {
+      "id": "policy/escalation-no-demote",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "escalations": [
+          {
+            "selector": "*",
+            "severity": "hint"
+          }
+        ]
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_ERROR",
+        "severity": "error",
+        "message": "Err",
+        "source": "acme"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": true,
+        "sinks": [],
+        "severity": "error",
+        "reason": null
+      }
+    },
+    {
+      "id": "policy/escalation-specific-wins",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "escalations": [
+          {
+            "selector": "acme",
+            "severity": "error"
+          },
+          {
+            "selector": "ACME_OTHER",
+            "severity": "warning"
+          }
+        ]
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_OTHER",
+        "severity": "info",
+        "message": "Other",
+        "source": "acme"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": true,
+        "sinks": [],
+        "severity": "warning",
+        "reason": null
+      }
+    },
+    {
+      "id": "policy/routing-specific-wins",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "routing": "acme.compile=>sarif://,*=>otlp://"
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "acme.compile",
+        "level": "debug",
+        "message": "Compiled"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": true,
+        "sinks": [
+          "sarif://"
+        ],
+        "severity": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "policy/routing-default-wildcard",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "routing": "acme.compile=>sarif://,*=>otlp://"
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_OTHER",
+        "severity": "info",
+        "message": "Other",
+        "source": "acme"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": true,
+        "sinks": [
+          "otlp://"
+        ],
+        "severity": "info",
+        "reason": null
+      }
+    },
+    {
+      "id": "policy/routing-tie-last-wins",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "routing": "acme=>text://,acme=>jsonl://"
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_OTHER",
+        "severity": "info",
+        "message": "Other",
+        "source": "acme"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": true,
+        "sinks": [
+          "jsonl://"
+        ],
+        "severity": "info",
+        "reason": null
+      }
+    },
+    {
+      "id": "policy/routing-more-specific-wins",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "routing": "acme=>text://,acme.compile=>sarif://"
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "acme.compile",
+        "level": "debug",
+        "message": "Compiled"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": true,
+        "sinks": [
+          "sarif://"
+        ],
+        "severity": null,
+        "reason": null
+      }
+    },
+    {
+      "id": "policy/routing-none",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "filter": "acme=warn"
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_WARN",
+        "severity": "warning",
+        "message": "Warn",
+        "source": "acme"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": true,
+        "sinks": [],
+        "severity": "warning",
+        "reason": null
+      }
+    },
+    {
+      "id": "policy/suppression-active",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "suppressions": [
+          {
+            "selector": "ACME_DEPRECATED",
+            "owner": "ronald",
+            "expires": "2027-01-01T00:00:00Z",
+            "reason": "Known issue."
+          }
+        ]
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_DEPRECATED",
+        "severity": "warning",
+        "message": "Deprecated",
+        "source": "acme"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": false,
+        "sinks": [],
+        "severity": "warning",
+        "reason": "suppression"
+      }
+    },
+    {
+      "id": "policy/suppression-expired",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "suppressions": [
+          {
+            "selector": "ACME_DEPRECATED",
+            "owner": "ronald",
+            "expires": "2027-01-01T00:00:00Z",
+            "reason": "Known issue."
+          }
+        ]
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_DEPRECATED",
+        "severity": "warning",
+        "message": "Deprecated",
+        "source": "acme"
+      },
+      "now": "2027-01-02T00:00:00Z",
+      "output": {
+        "emit": true,
+        "sinks": [],
+        "severity": "warning",
+        "reason": null
+      }
+    },
+    {
+      "id": "policy/suppression-timezone-active",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "suppressions": [
+          {
+            "selector": "ACME_DEPRECATED",
+            "owner": "ronald",
+            "expires": "2027-01-01T08:00:00+08:00"
+          }
+        ]
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_DEPRECATED",
+        "severity": "warning",
+        "message": "Deprecated",
+        "source": "acme"
+      },
+      "now": "2026-12-31T23:59:59Z",
+      "output": {
+        "emit": false,
+        "sinks": [],
+        "severity": "warning",
+        "reason": "suppression"
+      }
+    },
+    {
+      "id": "policy/suppression-timezone-expired",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "suppressions": [
+          {
+            "selector": "ACME_DEPRECATED",
+            "owner": "ronald",
+            "expires": "2027-01-01T08:00:00+08:00"
+          }
+        ]
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_DEPRECATED",
+        "severity": "warning",
+        "message": "Deprecated",
+        "source": "acme"
+      },
+      "now": "2027-01-01T00:00:01Z",
+      "output": {
+        "emit": true,
+        "sinks": [],
+        "severity": "warning",
+        "reason": null
+      }
+    },
+    {
+      "id": "policy/filter-before-suppression",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "filter": "*=error",
+        "suppressions": [
+          {
+            "selector": "ACME_DEPRECATED",
+            "owner": "ronald",
+            "expires": "2027-01-01T00:00:00Z",
+            "reason": "Known issue."
+          }
+        ]
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_DEPRECATED",
+        "severity": "warning",
+        "message": "Deprecated",
+        "source": "acme"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": false,
+        "sinks": [],
+        "severity": "warning",
+        "reason": "filter"
+      }
+    },
+    {
+      "id": "policy/sampling-rate-zero",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "sampling": {
+          "rate": 0
+        }
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_WARN",
+        "severity": "warning",
+        "message": "Warn",
+        "source": "acme"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": false,
+        "sinks": [],
+        "severity": "warning",
+        "reason": "sampling"
+      }
+    },
+    {
+      "id": "policy/sampling-rate-one",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "sampling": {
+          "rate": 1
+        }
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_WARN",
+        "severity": "warning",
+        "message": "Warn",
+        "source": "acme"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": true,
+        "sinks": [],
+        "severity": "warning",
+        "reason": null
+      }
+    },
+    {
+      "id": "policy/sampling-rate-half-pass",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "sampling": {
+          "rate": 0.5
+        }
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_SAMPLE",
+        "severity": "warning",
+        "message": "Sample 1",
+        "source": "acme"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": true,
+        "sinks": [],
+        "severity": "warning",
+        "reason": null
+      }
+    },
+    {
+      "id": "policy/sampling-rate-half-fail",
+      "operation": "evaluate_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "sampling": {
+          "rate": 0.5
+        }
+      },
+      "message": {
+        "schema_version": "0.3.0",
+        "code": "ACME_SAMPLE",
+        "severity": "warning",
+        "message": "Sample 0",
+        "source": "acme"
+      },
+      "now": "2026-12-29T00:00:00Z",
+      "output": {
+        "emit": false,
+        "sinks": [],
+        "severity": "warning",
+        "reason": "sampling"
+      }
+    },
+    {
+      "id": "policy/apply-budget",
+      "operation": "apply_policy",
+      "policy": {
+        "schema_version": "0.3.0",
+        "filter": "*=warn",
+        "budget": {
+          "max": 1
+        }
+      },
+      "messages": [
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_OTHER",
+          "severity": "info",
+          "message": "Other",
+          "source": "acme"
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_WARN",
+          "severity": "warning",
+          "message": "Warn",
+          "source": "acme"
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_ERROR",
+          "severity": "error",
+          "message": "Err",
+          "source": "acme"
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_WARN",
+          "severity": "warning",
+          "message": "Warn",
+          "source": "acme"
+        }
+      ],
+      "now": "2026-12-29T00:00:00Z",
+      "output": [
+        {
+          "emit": false,
+          "sinks": [],
+          "severity": "info",
+          "reason": "filter"
+        },
+        {
+          "emit": true,
+          "sinks": [],
+          "severity": "warning",
+          "reason": null
+        },
+        {
+          "emit": false,
+          "sinks": [],
+          "severity": "error",
+          "reason": "budget"
+        },
+        {
+          "emit": false,
+          "sinks": [],
+          "severity": "warning",
+          "reason": "budget"
+        }
+      ]
+    }
+  ]
+}

@@ -73,7 +73,7 @@
     {
       "id": "canonical/diagnostic",
       "input": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
@@ -93,7 +93,7 @@
           "acme.record_id": "REC-1"
         }
       },
-      "output": "{\"code\":\"ACME_PARSE_ERROR\",\"location\":{\"artifact\":\"sources/a.adoc\",\"range\":{\"end\":{\"offset\":12},\"start\":{\"offset\":10}}},\"message\":\"Unexpected token at line 1\",\"metadata\":{\"acme.record_id\":\"REC-1\"},\"schema_version\":\"0.2.0\",\"severity\":\"error\",\"source\":\"acme\"}"
+      "output": "{\"code\":\"ACME_PARSE_ERROR\",\"location\":{\"artifact\":\"sources/a.adoc\",\"range\":{\"end\":{\"offset\":12},\"start\":{\"offset\":10}}},\"message\":\"Unexpected token at line 1\",\"metadata\":{\"acme.record_id\":\"REC-1\"},\"schema_version\":\"0.3.0\",\"severity\":\"error\",\"source\":\"acme\"}"
     },
     {
       "id": "canonical/short-strings",

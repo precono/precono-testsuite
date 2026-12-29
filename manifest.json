@@ -1,8 +1,8 @@
 {
   "suite": "precono-conformance",
-  "suite_version": "0.2.0",
-  "schema_version": "0.2.0",
-  "description": "Shared cross-runtime conformance vectors for Precono schema 0.2.0.",
+  "suite_version": "0.3.0",
+  "schema_version": "0.3.0",
+  "description": "Shared cross-runtime conformance vectors for Precono schema 0.3.0.",
   "files": {
     "valid": "vectors/valid.json",
     "invalid": "vectors/invalid.json",
@@ -11,6 +11,10 @@
     "enums": "vectors/enums.json",
     "profiles": "vectors/profiles.json",
     "jsonld": "vectors/jsonld.json",
-    "canonical": "vectors/canonical.json"
+    "canonical": "vectors/canonical.json",
+    "projections": "vectors/projections.json",
+    "derived": "vectors/derived.json",
+    "policy": "vectors/policy.json",
+    "stream": "vectors/stream.json"
   }
 }
