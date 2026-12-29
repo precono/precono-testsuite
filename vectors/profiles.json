@@ -1,6 +1,6 @@
 {
   "kind": "profiles",
-  "description": "Profile fragment validation and profile-registry validation. `validate: profile` validates one profile fragment (metaschema + namespace lint). `validate: registry` validates a target message against a list of registered profiles (source ownership, code namespace, metadata extension declarations).",
+  "description": "Profile fragment validation and profile-registry validation. `validate: profile` validates one profile fragment (metaschema + namespace lint). `validate: registry` validates a target message against a list of registered profiles (source ownership, code namespace, metadata and Location extension declarations).",
   "profiles": {
     "acme": {
       "profile": "acme",
@@ -125,6 +125,13 @@
             "Diagnostic",
             "LogEvent"
           ]
+        },
+        "example.anchor": {
+          "type": "string",
+          "description": "Element anchor of the location.",
+          "applies_to": [
+            "Location"
+          ]
         }
       },
       "channels": [
@@ -132,6 +139,125 @@
           "name": "example.workflow",
           "level": "info",
           "source": "example"
+        }
+      ]
+    },
+    "metanorma": {
+      "profile": "metanorma",
+      "profile_version": "0.2.0",
+      "schema_version": "0.2.0",
+      "source": "metanorma",
+      "description": "Metanorma document compilation and validation.",
+      "code_prefixes": [
+        "METANORMA_",
+        "STANDOC_",
+        "ISODOC_",
+        "ISO_",
+        "GB_",
+        "IEC_",
+        "IEEE_",
+        "JIS_",
+        "BSI_",
+        "ITU_",
+        "UN_",
+        "OIML_",
+        "NIST_",
+        "RIBOSE_",
+        "GENERIC_",
+        "MODSPEC_",
+        "RELATON_",
+        "RNG_",
+        "MKO_",
+        "JSON_"
+      ],
+      "extensions": {
+        "metanorma.stage": {
+          "type": "string",
+          "description": "Processing stage the diagnostic belongs to.",
+          "applies_to": [
+            "Diagnostic"
+          ]
+        },
+        "metanorma.rule_id": {
+          "type": "string",
+          "description": "Original Metanorma diagnostic rule id.",
+          "applies_to": [
+            "Diagnostic"
+          ]
+        },
+        "metanorma.policy": {
+          "type": "string",
+          "description": "Resolved diagnostic policy.",
+          "applies_to": [
+            "Diagnostic"
+          ]
+        },
+        "metanorma.message_ref": {
+          "type": "string",
+          "description": "Legacy message-table reference of the rule.",
+          "applies_to": [
+            "Diagnostic"
+          ]
+        },
+        "metanorma.channel": {
+          "type": "string",
+          "description": "Rule channel the diagnostic belongs to.",
+          "applies_to": [
+            "Diagnostic"
+          ]
+        },
+        "metanorma.phase": {
+          "type": "string",
+          "description": "Compile phase name.",
+          "applies_to": [
+            "LogEvent"
+          ]
+        },
+        "metanorma.duration_ms": {
+          "type": "number",
+          "description": "Phase duration in milliseconds.",
+          "applies_to": [
+            "LogEvent"
+          ]
+        },
+        "metanorma.completed": {
+          "type": "boolean",
+          "description": "Whether the phase completed without raising.",
+          "applies_to": [
+            "LogEvent"
+          ]
+        },
+        "metanorma.source": {
+          "type": "string",
+          "description": "Source document name.",
+          "applies_to": [
+            "LogEvent"
+          ]
+        }
+      },
+      "context": {
+        "metanorma.stage": "https://precono.org/ns/metanorma#stage",
+        "metanorma.rule_id": "https://precono.org/ns/metanorma#rule_id",
+        "metanorma.policy": "https://precono.org/ns/metanorma#policy",
+        "metanorma.message_ref": "https://precono.org/ns/metanorma#message_ref",
+        "metanorma.channel": "https://precono.org/ns/metanorma#channel",
+        "metanorma.phase": "https://precono.org/ns/metanorma#phase",
+        "metanorma.duration_ms": "https://precono.org/ns/metanorma#duration_ms",
+        "metanorma.completed": "https://precono.org/ns/metanorma#completed",
+        "metanorma.source": "https://precono.org/ns/metanorma#source"
+      },
+      "channels": [
+        {
+          "name": "metanorma.compile",
+          "level": "info",
+          "source": "metanorma",
+          "description": "Document compile pipeline progress and phase timings."
+        },
+        {
+          "name": "metanorma.validate",
+          "level": "info",
+          "source": "metanorma",
+          "description": "Document validation progress and reporting."
         }
       ]
     }
@@ -799,6 +925,153 @@
         {
           "pointer": "/code",
           "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "profile/valid-metanorma",
+      "validate": "profile",
+      "profile": "metanorma",
+      "errors": []
+    },
+    {
+      "id": "registry/valid-metanorma",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": [
+        "metanorma"
+      ],
+      "input": {
+        "code": "STANDOC_38",
+        "severity": "error",
+        "message": "Crossreference target UNDEFINED_REF is undefined",
+        "source": "metanorma",
+        "location": {
+          "artifact": "doc.adoc",
+          "pointer": "_sec1",
+          "pointer_scheme": "element-id"
+        },
+        "metadata": {
+          "metanorma.stage": "validation",
+          "metanorma.rule_id": "STANDOC_38",
+          "metanorma.policy": "error",
+          "metanorma.message_ref": "STANDOC_38",
+          "metanorma.channel": "standoc"
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "registry/metanorma-undeclared-extension",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": [
+        "metanorma"
+      ],
+      "input": {
+        "code": "STANDOC_38",
+        "severity": "error",
+        "message": "Crossreference target UNDEFINED_REF is undefined",
+        "source": "metanorma",
+        "location": {
+          "artifact": "doc.adoc",
+          "pointer": "_sec1",
+          "pointer_scheme": "element-id"
+        },
+        "metadata": {
+          "metanorma.stage": "validation",
+          "metanorma.rule_id": "STANDOC_38",
+          "metanorma.policy": "error",
+          "metanorma.message_ref": "STANDOC_38",
+          "metanorma.channel": "standoc",
+          "metanorma.unknown_ext": "x"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/metadata/metanorma.unknown_ext",
+          "keyword": "undeclared_extension"
+        }
+      ]
+    },
+    {
+      "id": "registry/metanorma-channel-declared",
+      "validate": "registry",
+      "target": "channel",
+      "profile_refs": [
+        "metanorma"
+      ],
+      "input": {
+        "name": "metanorma.compile",
+        "level": "info",
+        "source": "metanorma"
+      },
+      "errors": []
+    },
+    {
+      "id": "registry/location-extension-declared",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": [
+        "example"
+      ],
+      "input": {
+        "code": "EXAMPLE_NOTICE",
+        "severity": "info",
+        "message": "Workflow step completed.",
+        "source": "example",
+        "location": {
+          "artifact": "doc.adoc",
+          "example.anchor": "_sec1"
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "registry/location-extension-undeclared",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": [
+        "example"
+      ],
+      "input": {
+        "code": "EXAMPLE_NOTICE",
+        "severity": "info",
+        "message": "Workflow step completed.",
+        "source": "example",
+        "location": {
+          "artifact": "doc.adoc",
+          "example.unknown_anchor": "_sec1"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/location/example.unknown_anchor",
+          "keyword": "undeclared_extension"
+        }
+      ]
+    },
+    {
+      "id": "registry/location-extension-wrong-type",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": [
+        "example"
+      ],
+      "input": {
+        "code": "EXAMPLE_NOTICE",
+        "severity": "info",
+        "message": "Workflow step completed.",
+        "source": "example",
+        "location": {
+          "artifact": "doc.adoc",
+          "example.anchor": 42
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/location/example.anchor",
+          "keyword": "type"
         }
       ]
     }
