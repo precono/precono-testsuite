@@ -7,17 +7,17 @@
       "target": "diagnostic",
       "description": "schema_version defaults to 0.1.0 and is always serialized.",
       "input": {
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
-        "source": "relaton"
+        "source": "acme"
       },
       "output": {
         "schema_version": "0.1.0",
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
-        "source": "relaton"
+        "source": "acme"
       }
     },
     {
@@ -26,13 +26,13 @@
       "description": "Every declared Diagnostic attribute survives parse and serialize unchanged.",
       "input": {
         "schema_version": "0.1.0",
-        "code": "STANDOC_XREF_UNRESOLVED",
+        "code": "VALIDATE_XREF_UNRESOLVED",
         "severity": "warning",
         "message": "Unresolved cross-reference to '#clause-5'.",
-        "source": "metanorma",
+        "source": "globex",
         "status": "open",
         "location": {
-          "document": "sources/iso-12345.adoc",
+          "document": "sources/doc-12345.adoc",
           "element_id": "clause-5",
           "line": 42,
           "column": 3,
@@ -47,10 +47,10 @@
         ],
         "related": [
           {
-            "code": "ISO_XREF_UNRESOLVED",
+            "code": "DOC_XREF_UNRESOLVED",
             "message": "Same target referenced here.",
             "location": {
-              "document": "sources/iso-12345.adoc",
+              "document": "sources/doc-12345.adoc",
               "line": 17,
               "column": 1
             }
@@ -58,20 +58,20 @@
         ],
         "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001",
         "metadata": {
-          "metanorma.document_type": "article",
-          "metanorma.flavor": "iso",
-          "relaton.bibitem_id": "ISO 12345"
+          "globex.document_type": "article",
+          "globex.profile": "docs",
+          "acme.record_id": "REC-12345"
         }
       },
       "output": {
         "schema_version": "0.1.0",
-        "code": "STANDOC_XREF_UNRESOLVED",
+        "code": "VALIDATE_XREF_UNRESOLVED",
         "severity": "warning",
         "message": "Unresolved cross-reference to '#clause-5'.",
-        "source": "metanorma",
+        "source": "globex",
         "status": "open",
         "location": {
-          "document": "sources/iso-12345.adoc",
+          "document": "sources/doc-12345.adoc",
           "element_id": "clause-5",
           "line": 42,
           "column": 3,
@@ -86,10 +86,10 @@
         ],
         "related": [
           {
-            "code": "ISO_XREF_UNRESOLVED",
+            "code": "DOC_XREF_UNRESOLVED",
             "message": "Same target referenced here.",
             "location": {
-              "document": "sources/iso-12345.adoc",
+              "document": "sources/doc-12345.adoc",
               "line": 17,
               "column": 1
             }
@@ -97,9 +97,9 @@
         ],
         "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001",
         "metadata": {
-          "metanorma.document_type": "article",
-          "metanorma.flavor": "iso",
-          "relaton.bibitem_id": "ISO 12345"
+          "globex.document_type": "article",
+          "globex.profile": "docs",
+          "acme.record_id": "REC-12345"
         }
       }
     },
@@ -108,10 +108,10 @@
       "target": "diagnostic",
       "description": "An unknown top-level field is written back at the top level.",
       "input": {
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
-        "source": "relaton",
+        "source": "acme",
         "future_attr": [
           1,
           2,
@@ -120,10 +120,10 @@
       },
       "output": {
         "schema_version": "0.1.0",
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
-        "source": "relaton",
+        "source": "acme",
         "future_attr": [
           1,
           2,
@@ -135,15 +135,15 @@
       "id": "roundtrip/channel/defaults",
       "target": "channel",
       "input": {
-        "name": "metanorma.compile",
+        "name": "globex.compile",
         "level": "info",
-        "source": "metanorma"
+        "source": "globex"
       },
       "output": {
         "schema_version": "0.1.0",
-        "name": "metanorma.compile",
+        "name": "globex.compile",
         "level": "info",
-        "source": "metanorma"
+        "source": "globex"
       }
     },
     {
@@ -151,16 +151,16 @@
       "target": "channel",
       "input": {
         "schema_version": "0.1.0",
-        "name": "metanorma.compile",
+        "name": "globex.compile",
         "level": "info",
-        "source": "metanorma",
+        "source": "globex",
         "description": "Document compile pipeline progress."
       },
       "output": {
         "schema_version": "0.1.0",
-        "name": "metanorma.compile",
+        "name": "globex.compile",
         "level": "info",
-        "source": "metanorma",
+        "source": "globex",
         "description": "Document compile pipeline progress."
       }
     },
@@ -169,13 +169,13 @@
       "target": "log_event",
       "input": {
         "timestamp": "2026-12-29T02:00:00Z",
-        "channel": "metanorma.compile",
+        "channel": "globex.compile",
         "level": "info"
       },
       "output": {
         "schema_version": "0.1.0",
         "timestamp": "2026-12-29T02:00:00Z",
-        "channel": "metanorma.compile",
+        "channel": "globex.compile",
         "level": "info"
       }
     },
@@ -185,11 +185,11 @@
       "input": {
         "schema_version": "0.1.0",
         "timestamp": "2026-12-29T02:00:00Z",
-        "channel": "metanorma.compile",
+        "channel": "globex.compile",
         "level": "info",
         "message": "Compiled document",
         "attributes": {
-          "document": "sources/iso-12345.adoc",
+          "document": "sources/doc-12345.adoc",
           "duration_ms": 1200
         },
         "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001"
@@ -197,11 +197,11 @@
       "output": {
         "schema_version": "0.1.0",
         "timestamp": "2026-12-29T02:00:00Z",
-        "channel": "metanorma.compile",
+        "channel": "globex.compile",
         "level": "info",
         "message": "Compiled document",
         "attributes": {
-          "document": "sources/iso-12345.adoc",
+          "document": "sources/doc-12345.adoc",
           "duration_ms": 1200
         },
         "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001"
@@ -214,10 +214,10 @@
       "input": {
         "diagnostics": [
           {
-            "code": "RELATON_PARSE_ERROR",
+            "code": "ACME_PARSE_ERROR",
             "severity": "error",
             "message": "Unexpected token at line 1",
-            "source": "relaton"
+            "source": "acme"
           }
         ]
       },
@@ -226,10 +226,10 @@
         "diagnostics": [
           {
             "schema_version": "0.1.0",
-            "code": "RELATON_PARSE_ERROR",
+            "code": "ACME_PARSE_ERROR",
             "severity": "error",
             "message": "Unexpected token at line 1",
-            "source": "relaton"
+            "source": "acme"
           }
         ]
       }
@@ -242,12 +242,12 @@
         "diagnostics": [
           {
             "schema_version": "0.1.0",
-            "code": "STANDOC_XREF_UNRESOLVED",
+            "code": "VALIDATE_XREF_UNRESOLVED",
             "severity": "warning",
             "message": "Unresolved cross-reference to '#clause-5'.",
-            "source": "metanorma",
+            "source": "globex",
             "location": {
-              "document": "sources/iso-12345.adoc",
+              "document": "sources/doc-12345.adoc",
               "line": 42,
               "column": 3
             }
@@ -259,12 +259,12 @@
         "diagnostics": [
           {
             "schema_version": "0.1.0",
-            "code": "STANDOC_XREF_UNRESOLVED",
+            "code": "VALIDATE_XREF_UNRESOLVED",
             "severity": "warning",
             "message": "Unresolved cross-reference to '#clause-5'.",
-            "source": "metanorma",
+            "source": "globex",
             "location": {
-              "document": "sources/iso-12345.adoc",
+              "document": "sources/doc-12345.adoc",
               "line": 42,
               "column": 3
             }

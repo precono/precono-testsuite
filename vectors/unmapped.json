@@ -6,20 +6,20 @@
       "id": "diagnostic/unknown-top-level",
       "target": "diagnostic",
       "input": {
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
-        "source": "relaton",
+        "source": "acme",
         "future_field": { "a": 1 },
         "future_flag": true
       },
       "unmapped": { "future_field": { "a": 1 }, "future_flag": true },
       "output": {
         "schema_version": "0.1.0",
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
-        "source": "relaton",
+        "source": "acme",
         "future_field": { "a": 1 },
         "future_flag": true
       }
@@ -28,19 +28,19 @@
       "id": "diagnostic/explicit-unmapped-object",
       "target": "diagnostic",
       "input": {
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
-        "source": "relaton",
+        "source": "acme",
         "unmapped": { "x_extra": "y" }
       },
       "unmapped": { "x_extra": "y" },
       "output": {
         "schema_version": "0.1.0",
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
-        "source": "relaton",
+        "source": "acme",
         "x_extra": "y"
       }
     },
@@ -48,20 +48,20 @@
       "id": "diagnostic/mixed",
       "target": "diagnostic",
       "input": {
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
-        "source": "relaton",
+        "source": "acme",
         "unmapped": { "alpha": 1 },
         "beta": [2]
       },
       "unmapped": { "alpha": 1, "beta": [2] },
       "output": {
         "schema_version": "0.1.0",
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
-        "source": "relaton",
+        "source": "acme",
         "alpha": 1,
         "beta": [2]
       }
@@ -70,18 +70,18 @@
       "id": "diagnostic/none",
       "target": "diagnostic",
       "input": {
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
-        "source": "relaton"
+        "source": "acme"
       },
       "unmapped": {},
       "output": {
         "schema_version": "0.1.0",
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
-        "source": "relaton"
+        "source": "acme"
       }
     },
     {
@@ -89,7 +89,7 @@
       "target": "log_event",
       "input": {
         "timestamp": "2026-12-29T02:00:00Z",
-        "channel": "metanorma.compile",
+        "channel": "globex.compile",
         "level": "info",
         "trace_flags": ["sampled"]
       },
@@ -97,7 +97,7 @@
       "output": {
         "schema_version": "0.1.0",
         "timestamp": "2026-12-29T02:00:00Z",
-        "channel": "metanorma.compile",
+        "channel": "globex.compile",
         "level": "info",
         "trace_flags": ["sampled"]
       }
@@ -106,17 +106,17 @@
       "id": "channel/unknown-top-level",
       "target": "channel",
       "input": {
-        "name": "metanorma.compile",
+        "name": "globex.compile",
         "level": "info",
-        "source": "metanorma",
+        "source": "globex",
         "future": 1
       },
       "unmapped": { "future": 1 },
       "output": {
         "schema_version": "0.1.0",
-        "name": "metanorma.compile",
+        "name": "globex.compile",
         "level": "info",
-        "source": "metanorma",
+        "source": "globex",
         "future": 1
       }
     },
@@ -141,10 +141,10 @@
       "input": {
         "diagnostics": [
           {
-            "code": "RELATON_PARSE_ERROR",
+            "code": "ACME_PARSE_ERROR",
             "severity": "error",
             "message": "Unexpected token at line 1",
-            "source": "relaton",
+            "source": "acme",
             "item_future": 7
           }
         ]
@@ -155,10 +155,10 @@
         "diagnostics": [
           {
             "schema_version": "0.1.0",
-            "code": "RELATON_PARSE_ERROR",
+            "code": "ACME_PARSE_ERROR",
             "severity": "error",
             "message": "Unexpected token at line 1",
-            "source": "relaton",
+            "source": "acme",
             "item_future": 7
           }
         ]

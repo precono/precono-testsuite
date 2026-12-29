@@ -2,27 +2,27 @@
   "kind": "profiles",
   "description": "Profile fragment validation and profile-registry validation. `validate: profile` validates one profile fragment (metaschema + namespace lint). `validate: registry` validates a target message against a list of registered profiles (source ownership, code namespace, metadata extension declarations).",
   "profiles": {
-    "relaton": {
-      "profile": "relaton",
+    "acme": {
+      "profile": "acme",
       "profile_version": "0.1.0",
       "schema_version": "0.1.0",
-      "source": "relaton",
-      "description": "Minimal relaton profile for conformance vectors.",
-      "code_prefixes": ["RELATON_"],
+      "source": "acme",
+      "description": "Minimal acme profile for conformance vectors.",
+      "code_prefixes": ["ACME_"],
       "codes": {
-        "RELATON_PARSE_ERROR": {
-          "source": "relaton",
+        "ACME_PARSE_ERROR": {
+          "source": "acme",
           "default_severity": "error",
-          "summary": "Relaton could not parse the input."
+          "summary": "Acme could not parse the input."
         },
-        "RELATON_ITEM_NOT_FOUND": {
-          "source": "relaton",
+        "ACME_ITEM_NOT_FOUND": {
+          "source": "acme",
           "default_severity": "warning",
           "summary": "The requested item was not found."
         }
       },
       "extensions": {
-        "relaton.bibitem_id": {
+        "acme.record_id": {
           "type": "string",
           "description": "Bibliographic item identifier.",
           "applies_to": ["Diagnostic", "LogEvent"]
@@ -30,54 +30,54 @@
       },
       "channels": [
         {
-          "name": "relaton.parse",
+          "name": "acme.parse",
           "level": "info",
-          "source": "relaton",
+          "source": "acme",
           "description": "Parsing of bibliographic records."
         }
       ]
     },
-    "metanorma": {
-      "profile": "metanorma",
+    "globex": {
+      "profile": "globex",
       "profile_version": "0.1.0",
       "schema_version": "0.1.0",
-      "source": "metanorma",
-      "description": "Minimal metanorma profile for conformance vectors.",
-      "code_prefixes": ["METANORMA_", "ISO_", "STANDOC_", "GB_"],
+      "source": "globex",
+      "description": "Minimal globex profile for conformance vectors.",
+      "code_prefixes": ["GLOBEX_", "DOC_", "VALIDATE_", "TEMPLATE_"],
       "codes": {
-        "METANORMA_COMPILE_ERROR": {
-          "source": "metanorma",
+        "GLOBEX_COMPILE_ERROR": {
+          "source": "globex",
           "default_severity": "error",
           "summary": "The document failed to compile."
         },
-        "ISO_XREF_UNRESOLVED": {
-          "source": "metanorma",
+        "DOC_XREF_UNRESOLVED": {
+          "source": "globex",
           "default_severity": "warning",
           "summary": "A cross-reference target could not be resolved."
         },
-        "GB_HEADER_INVALID": {
-          "source": "metanorma",
+        "TEMPLATE_HEADER_INVALID": {
+          "source": "globex",
           "default_severity": "error",
           "summary": "The GB standard header block is malformed."
         }
       },
       "extensions": {
-        "metanorma.document_type": {
+        "globex.document_type": {
           "type": "string",
-          "description": "Metanorma document type.",
+          "description": "Globex document type.",
           "applies_to": ["Diagnostic", "LogEvent"]
         },
-        "metanorma.flavor": {
+        "globex.profile": {
           "type": "string",
-          "description": "Metanorma flavor name.",
+          "description": "Document profile name.",
           "applies_to": ["Diagnostic"]
         }
       },
       "channels": [
         {
-          "name": "metanorma.compile",
+          "name": "globex.compile",
           "level": "info",
-          "source": "metanorma",
+          "source": "globex",
           "description": "Document compile pipeline progress."
         }
       ]
@@ -118,15 +118,15 @@
   },
   "cases": [
     {
-      "id": "profile/valid-relaton",
+      "id": "profile/valid-acme",
       "validate": "profile",
-      "profile": "relaton",
+      "profile": "acme",
       "errors": []
     },
     {
-      "id": "profile/valid-metanorma",
+      "id": "profile/valid-globex",
       "validate": "profile",
-      "profile": "metanorma",
+      "profile": "globex",
       "errors": []
     },
     {
@@ -376,43 +376,43 @@
       "errors": [{ "pointer": "/codes/ACME_FAILURE/default_severity", "keyword": "enum" }]
     },
     {
-      "id": "registry/valid-relaton",
+      "id": "registry/valid-acme",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["relaton", "metanorma"],
+      "profile_refs": ["acme", "globex"],
       "input": {
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
-        "source": "relaton",
-        "metadata": { "relaton.bibitem_id": "ISO 12345" }
+        "source": "acme",
+        "metadata": { "acme.record_id": "REC-12345" }
       },
       "errors": []
     },
     {
-      "id": "registry/valid-metanorma-iso-prefix",
+      "id": "registry/valid-globex-iso-prefix",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["relaton", "metanorma"],
+      "profile_refs": ["acme", "globex"],
       "input": {
-        "code": "ISO_XREF_UNRESOLVED",
+        "code": "DOC_XREF_UNRESOLVED",
         "severity": "warning",
         "message": "Unresolved cross-reference.",
-        "source": "metanorma",
-        "metadata": { "metanorma.document_type": "article", "metanorma.flavor": "iso" }
+        "source": "globex",
+        "metadata": { "globex.document_type": "article", "globex.profile": "docs" }
       },
       "errors": []
     },
     {
-      "id": "registry/valid-metanorma-gb-prefix",
+      "id": "registry/valid-globex-gb-prefix",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["relaton", "metanorma"],
+      "profile_refs": ["acme", "globex"],
       "input": {
-        "code": "GB_HEADER_INVALID",
+        "code": "TEMPLATE_HEADER_INVALID",
         "severity": "error",
         "message": "The GB standard header block is malformed.",
-        "source": "metanorma"
+        "source": "globex"
       },
       "errors": []
     },
@@ -420,7 +420,7 @@
       "id": "registry/valid-example-implicit-prefix",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["example", "relaton"],
+      "profile_refs": ["example", "acme"],
       "input": {
         "code": "EXAMPLE_NOTICE",
         "severity": "info",
@@ -434,12 +434,12 @@
       "id": "registry/unregistered-source",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["relaton", "metanorma"],
+      "profile_refs": ["acme", "globex"],
       "input": {
-        "code": "GLOSSARIST_TERM_NOT_FOUND",
+        "code": "UNREGISTERED_NOTICE",
         "severity": "warning",
         "message": "Term not found.",
-        "source": "glossarist"
+        "source": "unregistered"
       },
       "errors": [{ "pointer": "/source", "keyword": "unregistered_source" }]
     },
@@ -447,25 +447,25 @@
       "id": "registry/code-wrong-namespace",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["relaton", "metanorma"],
+      "profile_refs": ["acme", "globex"],
       "input": {
-        "code": "METANORMA_COMPILE_ERROR",
+        "code": "GLOBEX_COMPILE_ERROR",
         "severity": "error",
         "message": "Compile failed.",
-        "source": "relaton"
+        "source": "acme"
       },
       "errors": [{ "pointer": "/code", "keyword": "namespace" }]
     },
     {
-      "id": "registry/code-wrong-namespace-metanorma",
+      "id": "registry/code-wrong-namespace-globex",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["relaton", "metanorma"],
+      "profile_refs": ["acme", "globex"],
       "input": {
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Parse failed.",
-        "source": "metanorma"
+        "source": "globex"
       },
       "errors": [{ "pointer": "/code", "keyword": "namespace" }]
     },
@@ -473,41 +473,41 @@
       "id": "registry/extension-undeclared",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["relaton", "metanorma"],
+      "profile_refs": ["acme", "globex"],
       "input": {
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Parse failed.",
-        "source": "relaton",
-        "metadata": { "relaton.unknown_extension": "x" }
+        "source": "acme",
+        "metadata": { "acme.unknown_extension": "x" }
       },
-      "errors": [{ "pointer": "/metadata/relaton.unknown_extension", "keyword": "undeclared_extension" }]
+      "errors": [{ "pointer": "/metadata/acme.unknown_extension", "keyword": "undeclared_extension" }]
     },
     {
       "id": "registry/extension-wrong-type",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["relaton", "metanorma"],
+      "profile_refs": ["acme", "globex"],
       "input": {
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Parse failed.",
-        "source": "relaton",
-        "metadata": { "relaton.bibitem_id": 42 }
+        "source": "acme",
+        "metadata": { "acme.record_id": 42 }
       },
-      "errors": [{ "pointer": "/metadata/relaton.bibitem_id", "keyword": "type" }]
+      "errors": [{ "pointer": "/metadata/acme.record_id", "keyword": "type" }]
     },
     {
       "id": "registry/extension-cross-profile",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["relaton", "metanorma"],
+      "profile_refs": ["acme", "globex"],
       "input": {
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Parse failed.",
-        "source": "relaton",
-        "metadata": { "metanorma.document_type": "article" }
+        "source": "acme",
+        "metadata": { "globex.document_type": "article" }
       },
       "errors": []
     },
@@ -515,12 +515,12 @@
       "id": "registry/unknown-plain-metadata",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["relaton", "metanorma"],
+      "profile_refs": ["acme", "globex"],
       "input": {
-        "code": "RELATON_PARSE_ERROR",
+        "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Parse failed.",
-        "source": "relaton",
+        "source": "acme",
         "metadata": { "note": "free-form", "step": 3 }
       },
       "errors": []
@@ -529,7 +529,7 @@
       "id": "registry/extension-integer-wrong-type",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["example", "relaton"],
+      "profile_refs": ["example", "acme"],
       "input": {
         "code": "EXAMPLE_NOTICE",
         "severity": "info",
@@ -543,11 +543,11 @@
       "id": "registry/schema-invalid-input-first",
       "validate": "registry",
       "target": "diagnostic",
-      "profile_refs": ["relaton"],
+      "profile_refs": ["acme"],
       "input": {
         "severity": "error",
         "message": "Missing code.",
-        "source": "relaton"
+        "source": "acme"
       },
       "errors": [{ "pointer": "/code", "keyword": "required" }]
     }
