@@ -9,6 +9,42 @@ require "json"
 
 ROOT = File.expand_path("..", __dir__)
 
+def check_extra_kind(kind, kase, id, failures)
+  fail!(failures, "#{id}: missing output") unless kase.key?("output")
+  case kind
+  when "projections"
+    target = kase["target"]
+    allowed = %w[sarif lsp lsp_code_actions otlp]
+    fail!(failures, "#{id}: target must be one of #{allowed.join(', ')}") unless allowed.include?(target)
+    fail!(failures, "#{id}: input must be an object") unless kase["input"].is_a?(Hash)
+    if kase.key?("documents") && !kase["documents"].is_a?(Hash)
+      fail!(failures, "#{id}: documents must be an object")
+    end
+    fail!(failures, "#{id}: output must be an object or array") unless kase["output"].is_a?(Hash) || kase["output"].is_a?(Array)
+  when "derived"
+    ops = %w[content_key filter_by_artifacts baseline_diff baseline_update escalate_multiplicity profile_digest
+             attestation resolve_code describe_profile]
+    fail!(failures, "#{id}: operation must be one of #{ops.join(', ')}") unless ops.include?(kase["operation"])
+  when "policy"
+    ops = %w[evaluate_policy apply_policy]
+    fail!(failures, "#{id}: operation must be one of #{ops.join(', ')}") unless ops.include?(kase["operation"])
+    fail!(failures, "#{id}: policy must be an object") unless kase["policy"].is_a?(Hash)
+    fail!(failures, "#{id}: now must be a string") unless kase["now"].is_a?(String)
+    if kase["operation"] == "apply_policy"
+      fail!(failures, "#{id}: messages must be an array") unless kase["messages"].is_a?(Array)
+    else
+      fail!(failures, "#{id}: message must be an object") unless kase["message"].is_a?(Hash)
+    end
+  when "stream"
+    ops = %w[encode_stream decode_stream sink_from_env correlation_id_from_env]
+    fail!(failures, "#{id}: operation must be one of #{ops.join(', ')}") unless ops.include?(kase["operation"])
+    if %w[sink_from_env correlation_id_from_env].include?(kase["operation"])
+      fail!(failures, "#{id}: env must be an object") unless kase["env"].is_a?(Hash)
+    end
+  end
+end
+
+
 def fail!(failures, message)
   failures << message
 end
@@ -73,8 +109,12 @@ files.each do |kind, rel_path|
         end
         next
       end
+      if %w[projections derived policy stream].include?(kind)
+        check_extra_kind(kind, kase, id, failures)
+        next
+      end
       fail!(failures, "#{id}: input must be an object") unless kase["input"].is_a?(Hash)
-      targets = %w[diagnostic location channel log_event diagnostics]
+      targets = %w[diagnostic location channel log_event diagnostics provenance stream_envelope policy]
       unless targets.include?(kase["target"])
         fail!(failures, "#{id}: target must be one of #{targets.join(', ')}")
       end
@@ -117,8 +157,9 @@ files.each do |kind, rel_path|
   end
 end
 
+
 enums = JSON.parse(File.read(File.join(ROOT, files["enums"].to_s)))["enums"] || {}
-%w[severity level status].each do |enum_name|
+%w[severity level status classification applicability].each do |enum_name|
   entry = enums[enum_name]
   unless entry.is_a?(Hash) && entry["accepted"].is_a?(Array) && !entry["accepted"].empty? &&
          entry["rejected"].is_a?(Array) && !entry["rejected"].empty?

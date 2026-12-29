@@ -18,7 +18,7 @@
       "target": "diagnostic",
       "description": "schema_version is accepted when explicit.",
       "input": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
@@ -30,7 +30,7 @@
       "target": "diagnostic",
       "description": "Every declared Diagnostic attribute at once.",
       "input": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code": "VALIDATE_XREF_UNRESOLVED",
         "severity": "warning",
         "message": "Unresolved cross-reference to '#clause-5'.",
@@ -454,7 +454,7 @@
       "id": "channel/full",
       "target": "channel",
       "input": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "name": "globex.compile",
         "level": "info",
         "source": "globex",
@@ -484,7 +484,7 @@
       "id": "log_event/full",
       "target": "log_event",
       "input": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "timestamp": "2026-12-29T02:00:00Z",
         "channel": "globex.compile",
         "level": "info",
@@ -531,7 +531,7 @@
       "id": "diagnostics/full",
       "target": "diagnostics",
       "input": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "diagnostics": [
           {
             "code": "ACME_PARSE_ERROR",
@@ -540,7 +540,7 @@
             "source": "acme"
           },
           {
-            "schema_version": "0.2.0",
+            "schema_version": "0.3.0",
             "code": "VALIDATE_XREF_UNRESOLVED",
             "severity": "warning",
             "message": "Unresolved cross-reference to '#clause-5'.",
@@ -630,6 +630,330 @@
           "metanorma.policy": "error",
           "metanorma.message_ref": "STANDOC_38",
           "metanorma.channel": "standoc"
+        }
+      }
+    },
+    {
+      "id": "diagnostic/fix",
+      "target": "diagnostic",
+      "description": "A machine-applicable fix with all optional fields.",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "location": {
+          "artifact": "file:///work/doc.adoc",
+          "range": {
+            "start": {
+              "offset": 0,
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "offset": 3,
+              "line": 1,
+              "column": 4
+            }
+          }
+        },
+        "fix": {
+          "applicability": "safe",
+          "confidence": 0.9,
+          "rationale": "Replace the stray token.",
+          "edits": [
+            {
+              "location": {
+                "artifact": "file:///work/doc.adoc",
+                "range": {
+                  "start": {
+                    "line": 1,
+                    "column": 1
+                  },
+                  "end": {
+                    "line": 1,
+                    "column": 4
+                  }
+                }
+              },
+              "replacement": "<<"
+            }
+          ],
+          "links": [
+            "https://www.precono.org/docs/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "diagnostic/fix-deletion",
+      "target": "diagnostic",
+      "description": "A fix edit without a replacement deletes the range.",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "manual",
+          "edits": [
+            {
+              "location": {
+                "artifact": "doc.adoc",
+                "range": {
+                  "start": {
+                    "offset": 0
+                  },
+                  "end": {
+                    "offset": 1
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "diagnostic/fix-confidence-bounds",
+      "target": "diagnostic",
+      "description": "confidence at the inclusive boundaries 0 and 1.",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "unsafe",
+          "confidence": 1,
+          "edits": []
+        }
+      }
+    },
+    {
+      "id": "diagnostic/fix-confidence-zero",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "unsafe",
+          "confidence": 0,
+          "edits": []
+        }
+      }
+    },
+    {
+      "id": "diagnostic/classification",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "classification": "internal"
+      }
+    },
+    {
+      "id": "channel/classification",
+      "target": "channel",
+      "input": {
+        "name": "globex.compile",
+        "level": "info",
+        "source": "globex",
+        "classification": "public"
+      }
+    },
+    {
+      "id": "log_event/classification",
+      "target": "log_event",
+      "input": {
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "globex.compile",
+        "level": "info",
+        "classification": "private"
+      }
+    },
+    {
+      "id": "diagnostics/provenance",
+      "target": "diagnostics",
+      "input": {
+        "diagnostics": [
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Unexpected token",
+            "source": "acme"
+          }
+        ],
+        "provenance": {
+          "tool": {
+            "name": "acme",
+            "version": "1.2.3"
+          },
+          "schema_version": "0.3.0",
+          "input_digest": {
+            "algorithm": "sha256",
+            "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "correlation_id": "corr-1",
+          "produced_at": "2026-12-29T02:00:00Z"
+        }
+      }
+    },
+    {
+      "id": "provenance/minimal",
+      "target": "provenance",
+      "input": {
+        "tool": {
+          "name": "acme"
+        },
+        "schema_version": "0.3.0",
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+      }
+    },
+    {
+      "id": "provenance/full",
+      "target": "provenance",
+      "input": {
+        "tool": {
+          "name": "acme",
+          "version": "1.2.3"
+        },
+        "schema_version": "0.3.0",
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "correlation_id": "corr-1",
+        "produced_at": "2026-12-29T10:00:00+08:00"
+      }
+    },
+    {
+      "id": "stream_envelope/diagnostic",
+      "target": "stream_envelope",
+      "description": "An envelope wrapping a Diagnostic message.",
+      "input": {
+        "schema_version": "0.3.0",
+        "seq": 0,
+        "timestamp": "2026-12-29T02:00:00Z",
+        "correlation_id": "corr-1",
+        "process": {
+          "pid": 42,
+          "runtime": "ruby",
+          "command": "acme build doc.adoc"
+        },
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        }
+      }
+    },
+    {
+      "id": "stream_envelope/minimal",
+      "target": "stream_envelope",
+      "description": "schema_version defaults; only message is required.",
+      "input": {
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        }
+      }
+    },
+    {
+      "id": "stream_envelope/log-event",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "seq": 1,
+        "message": {
+          "timestamp": "2026-12-29T02:00:00Z",
+          "channel": "acme.compile",
+          "level": "info"
+        }
+      }
+    },
+    {
+      "id": "stream_envelope/channel",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "name": "acme.compile",
+          "level": "info",
+          "source": "acme"
+        }
+      }
+    },
+    {
+      "id": "stream_envelope/diagnostics",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "diagnostics": [
+            {
+              "schema_version": "0.3.0",
+              "code": "ACME_PARSE_ERROR",
+              "severity": "error",
+              "message": "Unexpected token",
+              "source": "acme"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "policy/minimal",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0"
+      }
+    },
+    {
+      "id": "policy/full",
+      "target": "policy",
+      "input": {
+        "schema_version": "0.3.0",
+        "filter": "relaton.*=warn,metanorma.compile=debug",
+        "routing": "metanorma.validate=>sarif://,*=otlp://",
+        "escalations": [
+          {
+            "selector": "metanorma.validate",
+            "severity": "error"
+          }
+        ],
+        "suppressions": [
+          {
+            "selector": "STANDOC_38",
+            "owner": "ronald",
+            "expires": "2027-01-01T00:00:00Z",
+            "reason": "Known issue."
+          }
+        ],
+        "sampling": {
+          "rate": 0.5
+        },
+        "budget": {
+          "max": 1000
         }
       }
     }

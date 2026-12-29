@@ -5,7 +5,7 @@
     {
       "id": "roundtrip/diagnostic/defaults",
       "target": "diagnostic",
-      "description": "schema_version defaults to 0.2.0 and is always serialized.",
+      "description": "schema_version defaults to 0.3.0 and is always serialized.",
       "input": {
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
@@ -13,7 +13,7 @@
         "source": "acme"
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
@@ -25,7 +25,7 @@
       "target": "diagnostic",
       "description": "Every declared Diagnostic attribute survives parse and serialize unchanged.",
       "input": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code": "VALIDATE_XREF_UNRESOLVED",
         "severity": "warning",
         "message": "Unresolved cross-reference to '#clause-5'.",
@@ -80,7 +80,7 @@
         }
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code": "VALIDATE_XREF_UNRESOLVED",
         "severity": "warning",
         "message": "Unresolved cross-reference to '#clause-5'.",
@@ -151,7 +151,7 @@
         ]
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Unexpected token at line 1",
@@ -172,7 +172,7 @@
         "source": "globex"
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "name": "globex.compile",
         "level": "info",
         "source": "globex"
@@ -182,14 +182,14 @@
       "id": "roundtrip/channel/full",
       "target": "channel",
       "input": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "name": "globex.compile",
         "level": "info",
         "source": "globex",
         "description": "Document compile pipeline progress."
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "name": "globex.compile",
         "level": "info",
         "source": "globex",
@@ -205,7 +205,7 @@
         "level": "info"
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "timestamp": "2026-12-29T02:00:00Z",
         "channel": "globex.compile",
         "level": "info"
@@ -215,7 +215,7 @@
       "id": "roundtrip/log_event/full",
       "target": "log_event",
       "input": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "timestamp": "2026-12-29T02:00:00Z",
         "channel": "globex.compile",
         "level": "info",
@@ -227,7 +227,7 @@
         "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001"
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "timestamp": "2026-12-29T02:00:00Z",
         "channel": "globex.compile",
         "level": "info",
@@ -254,10 +254,10 @@
         ]
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "diagnostics": [
           {
-            "schema_version": "0.2.0",
+            "schema_version": "0.3.0",
             "code": "ACME_PARSE_ERROR",
             "severity": "error",
             "message": "Unexpected token at line 1",
@@ -270,10 +270,10 @@
       "id": "roundtrip/diagnostics/full",
       "target": "diagnostics",
       "input": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "diagnostics": [
           {
-            "schema_version": "0.2.0",
+            "schema_version": "0.3.0",
             "code": "VALIDATE_XREF_UNRESOLVED",
             "severity": "warning",
             "message": "Unresolved cross-reference to '#clause-5'.",
@@ -295,10 +295,10 @@
         ]
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "diagnostics": [
           {
-            "schema_version": "0.2.0",
+            "schema_version": "0.3.0",
             "code": "VALIDATE_XREF_UNRESOLVED",
             "severity": "warning",
             "message": "Unresolved cross-reference to '#clause-5'.",
@@ -382,7 +382,7 @@
         }
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code": "ACME_PARSE_ERROR",
         "severity": "error",
         "message": "Bad record",
@@ -468,7 +468,7 @@
     {
       "id": "roundtrip/diagnostic/metanorma-profile",
       "target": "diagnostic",
-      "description": "Metanorma diagnostic with profile extensions round-trips; schema_version defaults to 0.2.0.",
+      "description": "Metanorma diagnostic with profile extensions round-trips; schema_version defaults to 0.3.0.",
       "input": {
         "code": "STANDOC_38",
         "severity": "error",
@@ -488,7 +488,7 @@
         }
       },
       "output": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code": "STANDOC_38",
         "severity": "error",
         "message": "Crossreference target UNDEFINED_REF is undefined",
@@ -504,6 +504,341 @@
           "metanorma.policy": "error",
           "metanorma.message_ref": "STANDOC_38",
           "metanorma.channel": "standoc"
+        }
+      }
+    },
+    {
+      "id": "roundtrip/diagnostic/fix",
+      "target": "diagnostic",
+      "description": "fix is a first-class attribute; schema_version defaults to 0.3.0.",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "safe",
+          "confidence": 0.9,
+          "rationale": "Replace the stray token.",
+          "edits": [
+            {
+              "location": {
+                "artifact": "file:///work/doc.adoc",
+                "range": {
+                  "start": {
+                    "line": 1,
+                    "column": 1
+                  },
+                  "end": {
+                    "line": 1,
+                    "column": 4
+                  }
+                }
+              },
+              "replacement": "<<"
+            }
+          ],
+          "links": [
+            "https://www.precono.org/docs/"
+          ]
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "safe",
+          "confidence": 0.9,
+          "rationale": "Replace the stray token.",
+          "edits": [
+            {
+              "location": {
+                "artifact": "file:///work/doc.adoc",
+                "range": {
+                  "start": {
+                    "line": 1,
+                    "column": 1
+                  },
+                  "end": {
+                    "line": 1,
+                    "column": 4
+                  }
+                }
+              },
+              "replacement": "<<"
+            }
+          ],
+          "links": [
+            "https://www.precono.org/docs/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "roundtrip/diagnostic/fix-unknown-subfield",
+      "target": "diagnostic",
+      "description": "Unknown fields inside fix stay inside fix; they are not promoted to unmapped.",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "safe",
+          "confidence": 0.9,
+          "rationale": "Replace the stray token.",
+          "edits": [
+            {
+              "location": {
+                "artifact": "file:///work/doc.adoc",
+                "range": {
+                  "start": {
+                    "line": 1,
+                    "column": 1
+                  },
+                  "end": {
+                    "line": 1,
+                    "column": 4
+                  }
+                }
+              },
+              "replacement": "<<"
+            }
+          ],
+          "links": [
+            "https://www.precono.org/docs/"
+          ],
+          "future_subfield": {
+            "a": 1
+          }
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "fix": {
+          "applicability": "safe",
+          "confidence": 0.9,
+          "rationale": "Replace the stray token.",
+          "edits": [
+            {
+              "location": {
+                "artifact": "file:///work/doc.adoc",
+                "range": {
+                  "start": {
+                    "line": 1,
+                    "column": 1
+                  },
+                  "end": {
+                    "line": 1,
+                    "column": 4
+                  }
+                }
+              },
+              "replacement": "<<"
+            }
+          ],
+          "links": [
+            "https://www.precono.org/docs/"
+          ],
+          "future_subfield": {
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "roundtrip/diagnostic/classification",
+      "target": "diagnostic",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "classification": "private"
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unexpected token",
+        "source": "acme",
+        "classification": "private"
+      }
+    },
+    {
+      "id": "roundtrip/channel/classification",
+      "target": "channel",
+      "input": {
+        "name": "globex.compile",
+        "level": "info",
+        "source": "globex",
+        "classification": "internal"
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "name": "globex.compile",
+        "level": "info",
+        "source": "globex",
+        "classification": "internal"
+      }
+    },
+    {
+      "id": "roundtrip/log_event/classification",
+      "target": "log_event",
+      "input": {
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "globex.compile",
+        "level": "info",
+        "classification": "secret"
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "timestamp": "2026-12-29T02:00:00Z",
+        "channel": "globex.compile",
+        "level": "info",
+        "classification": "secret"
+      }
+    },
+    {
+      "id": "roundtrip/diagnostics/provenance",
+      "target": "diagnostics",
+      "description": "provenance is a first-class attribute of the Diagnostics payload.",
+      "input": {
+        "diagnostics": [
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Unexpected token",
+            "source": "acme"
+          }
+        ],
+        "provenance": {
+          "tool": {
+            "name": "acme",
+            "version": "1.2.3"
+          },
+          "schema_version": "0.3.0",
+          "input_digest": {
+            "algorithm": "sha256",
+            "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Unexpected token",
+            "source": "acme"
+          }
+        ],
+        "provenance": {
+          "tool": {
+            "name": "acme",
+            "version": "1.2.3"
+          },
+          "schema_version": "0.3.0",
+          "input_digest": {
+            "algorithm": "sha256",
+            "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      }
+    },
+    {
+      "id": "roundtrip/stream_envelope/defaults",
+      "target": "stream_envelope",
+      "description": "Envelope schema_version defaults to 0.3.0, and the parsed message defaults too.",
+      "input": {
+        "message": {
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        }
+      }
+    },
+    {
+      "id": "roundtrip/stream_envelope/full",
+      "target": "stream_envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "seq": 3,
+        "timestamp": "2026-12-29T02:00:00Z",
+        "correlation_id": "corr-1",
+        "process": {
+          "pid": 42,
+          "runtime": "ruby",
+          "command": "acme build doc.adoc"
+        },
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "seq": 3,
+        "timestamp": "2026-12-29T02:00:00Z",
+        "correlation_id": "corr-1",
+        "process": {
+          "pid": 42,
+          "runtime": "ruby",
+          "command": "acme build doc.adoc"
+        },
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Unexpected token",
+          "source": "acme"
+        }
+      }
+    },
+    {
+      "id": "roundtrip/stream_envelope/log-event",
+      "target": "stream_envelope",
+      "input": {
+        "message": {
+          "timestamp": "2026-12-29T02:00:00Z",
+          "channel": "acme.compile",
+          "level": "info"
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "message": {
+          "schema_version": "0.3.0",
+          "timestamp": "2026-12-29T02:00:00Z",
+          "channel": "acme.compile",
+          "level": "info"
         }
       }
     }

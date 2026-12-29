@@ -4,8 +4,8 @@
   "profiles": {
     "acme": {
       "profile": "acme",
-      "profile_version": "0.2.0",
-      "schema_version": "0.2.0",
+      "profile_version": "0.3.0",
+      "schema_version": "0.3.0",
       "source": "acme",
       "description": "Minimal acme profile for conformance vectors.",
       "code_prefixes": [
@@ -44,8 +44,8 @@
     },
     "globex": {
       "profile": "globex",
-      "profile_version": "0.2.0",
-      "schema_version": "0.2.0",
+      "profile_version": "0.3.0",
+      "schema_version": "0.3.0",
       "source": "globex",
       "description": "Minimal globex profile for conformance vectors.",
       "code_prefixes": [
@@ -99,8 +99,8 @@
     },
     "example": {
       "profile": "example",
-      "profile_version": "0.2.0",
-      "schema_version": "0.2.0",
+      "profile_version": "0.3.0",
+      "schema_version": "0.3.0",
       "source": "example",
       "description": "Example profile using the implicit source prefix and an integer extension.",
       "codes": {
@@ -116,7 +116,8 @@
           "description": "1-based step number.",
           "applies_to": [
             "Diagnostic"
-          ]
+          ],
+          "classification": "internal"
         },
         "example.run_id": {
           "type": "string",
@@ -124,28 +125,36 @@
           "applies_to": [
             "Diagnostic",
             "LogEvent"
-          ]
+          ],
+          "classification": "internal"
         },
         "example.anchor": {
           "type": "string",
           "description": "Element anchor of the location.",
           "applies_to": [
             "Location"
-          ]
+          ],
+          "classification": "internal"
         }
       },
       "channels": [
         {
           "name": "example.workflow",
           "level": "info",
-          "source": "example"
+          "source": "example",
+          "classification": "public"
         }
-      ]
+      ],
+      "signature": {
+        "algorithm": "ed25519",
+        "keyid": "example-2026",
+        "value": "c2lnbmF0dXJl"
+      }
     },
     "metanorma": {
       "profile": "metanorma",
-      "profile_version": "0.2.0",
-      "schema_version": "0.2.0",
+      "profile_version": "0.3.0",
+      "schema_version": "0.3.0",
       "source": "metanorma",
       "description": "Metanorma document compilation and validation.",
       "code_prefixes": [
@@ -260,6 +269,30 @@
           "description": "Document validation progress and reporting."
         }
       ]
+    },
+    "lifecycle": {
+      "profile": "lifecycle",
+      "profile_version": "0.3.0",
+      "schema_version": "0.3.0",
+      "source": "lifecycle",
+      "description": "Lifecycle fixture: deprecated codes, replacements and aliases.",
+      "codes": {
+        "LIFECYCLE_NEW": {
+          "source": "lifecycle",
+          "default_severity": "warning",
+          "summary": "Current code.",
+          "aliases": [
+            "LIFECYCLE_LEGACY"
+          ]
+        },
+        "LIFECYCLE_OLD": {
+          "source": "lifecycle",
+          "default_severity": "warning",
+          "summary": "Deprecated code.",
+          "deprecated": true,
+          "replacement": "LIFECYCLE_NEW"
+        }
+      }
     }
   },
   "cases": [
@@ -287,7 +320,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.2.0"
+        "schema_version": "0.3.0"
       },
       "errors": []
     },
@@ -296,8 +329,8 @@
       "validate": "profile",
       "profile": {
         "profile": "example",
-        "profile_version": "0.2.0",
-        "schema_version": "0.2.0",
+        "profile_version": "0.3.0",
+        "schema_version": "0.3.0",
         "source": "example",
         "description": "Inline example profile.",
         "code_prefixes": [
@@ -337,7 +370,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "codes": {
           "ACME_FAILURE": {
             "source": "acme",
@@ -352,7 +385,7 @@
       "validate": "profile",
       "profile": {
         "profile": "acme",
-        "schema_version": "0.2.0"
+        "schema_version": "0.3.0"
       },
       "errors": [
         {
@@ -366,7 +399,7 @@
       "validate": "profile",
       "profile": {
         "source": "acme",
-        "schema_version": "0.2.0"
+        "schema_version": "0.3.0"
       },
       "errors": [
         {
@@ -395,7 +428,7 @@
       "profile": {
         "profile": "Acme",
         "source": "acme",
-        "schema_version": "0.2.0"
+        "schema_version": "0.3.0"
       },
       "errors": [
         {
@@ -425,7 +458,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "codes": {
           "OTHER_FAILURE": {
             "source": "acme",
@@ -446,7 +479,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "code_prefixes": [
           "ACM-"
         ]
@@ -464,7 +497,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "extensions": {
           "other.run_id": {
             "type": "string"
@@ -484,7 +517,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "extensions": {
           "run_id": {
             "type": "string"
@@ -504,7 +537,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "extensions": {
           "acme.run_id": {
             "type": "uuid"
@@ -524,7 +557,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "extensions": {
           "acme.run_id": {}
         }
@@ -542,7 +575,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "channels": [
           {
             "name": "other.workflow",
@@ -564,7 +597,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "channels": [
           {
             "name": "acme.workflow",
@@ -586,7 +619,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "channels": [
           {
             "name": "acme.workflow",
@@ -608,7 +641,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "extra": true
       },
       "errors": [
@@ -624,7 +657,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "codes": {
           "ACME_FAILURE": {
             "source": "acme"
@@ -644,7 +677,7 @@
       "profile": {
         "profile": "acme",
         "source": "acme",
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "codes": {
           "ACME_FAILURE": {
             "source": "acme",
@@ -1074,6 +1107,361 @@
           "keyword": "type"
         }
       ]
+    },
+    {
+      "id": "profile/valid-lifecycle",
+      "validate": "profile",
+      "profile": "lifecycle",
+      "errors": []
+    },
+    {
+      "id": "profile/signature-bad-algorithm",
+      "validate": "profile",
+      "profile": {
+        "profile": "x",
+        "schema_version": "0.3.0",
+        "source": "x",
+        "signature": {
+          "algorithm": "rsa",
+          "keyid": "k",
+          "value": "v"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/signature/algorithm",
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "id": "profile/signature-missing-keyid",
+      "validate": "profile",
+      "profile": {
+        "profile": "x",
+        "schema_version": "0.3.0",
+        "source": "x",
+        "signature": {
+          "algorithm": "ed25519",
+          "value": "v"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/signature/keyid",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "profile/signature-missing-value",
+      "validate": "profile",
+      "profile": {
+        "profile": "x",
+        "schema_version": "0.3.0",
+        "source": "x",
+        "signature": {
+          "algorithm": "ed25519",
+          "keyid": "k"
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/signature/value",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "id": "profile/signature-extra-field",
+      "validate": "profile",
+      "profile": {
+        "profile": "x",
+        "schema_version": "0.3.0",
+        "source": "x",
+        "signature": {
+          "algorithm": "ed25519",
+          "keyid": "k",
+          "value": "v",
+          "extra": 1
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/signature/extra",
+          "keyword": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "id": "profile/code-deprecated-type",
+      "validate": "profile",
+      "profile": {
+        "profile": "x",
+        "schema_version": "0.3.0",
+        "source": "x",
+        "codes": {
+          "X_OLD": {
+            "source": "x",
+            "summary": "Old.",
+            "deprecated": "yes"
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/codes/X_OLD/deprecated",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "id": "profile/code-replacement-pattern",
+      "validate": "profile",
+      "profile": {
+        "profile": "x",
+        "schema_version": "0.3.0",
+        "source": "x",
+        "codes": {
+          "X_OLD": {
+            "source": "x",
+            "summary": "Old.",
+            "deprecated": true,
+            "replacement": "x-new"
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/codes/X_OLD/replacement",
+          "keyword": "pattern"
+        }
+      ]
+    },
+    {
+      "id": "profile/code-aliases-pattern",
+      "validate": "profile",
+      "profile": {
+        "profile": "x",
+        "schema_version": "0.3.0",
+        "source": "x",
+        "codes": {
+          "X_NEW": {
+            "source": "x",
+            "summary": "New.",
+            "aliases": [
+              "lower_case"
+            ]
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/codes/X_NEW/aliases/0",
+          "keyword": "pattern"
+        }
+      ]
+    },
+    {
+      "id": "profile/extension-bad-classification",
+      "validate": "profile",
+      "profile": {
+        "profile": "x",
+        "schema_version": "0.3.0",
+        "source": "x",
+        "extensions": {
+          "x.trace": {
+            "type": "string",
+            "classification": "top-secret"
+          }
+        }
+      },
+      "errors": [
+        {
+          "pointer": "/extensions/x.trace/classification",
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "id": "profile/channel-bad-classification",
+      "validate": "profile",
+      "profile": {
+        "profile": "x",
+        "schema_version": "0.3.0",
+        "source": "x",
+        "channels": [
+          {
+            "name": "x.output",
+            "level": "info",
+            "source": "x",
+            "classification": "top-secret"
+          }
+        ]
+      },
+      "errors": [
+        {
+          "pointer": "/channels/0/classification",
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "id": "registry/strict-declared-code",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": [
+        "lifecycle"
+      ],
+      "input": {
+        "code": "LIFECYCLE_NEW",
+        "severity": "warning",
+        "message": "m",
+        "source": "lifecycle"
+      },
+      "strict": true,
+      "errors": []
+    },
+    {
+      "id": "registry/strict-alias-accepted",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": [
+        "lifecycle"
+      ],
+      "input": {
+        "code": "LIFECYCLE_LEGACY",
+        "severity": "warning",
+        "message": "m",
+        "source": "lifecycle"
+      },
+      "strict": true,
+      "errors": []
+    },
+    {
+      "id": "registry/strict-deprecated-code",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": [
+        "lifecycle"
+      ],
+      "input": {
+        "code": "LIFECYCLE_OLD",
+        "severity": "warning",
+        "message": "m",
+        "source": "lifecycle"
+      },
+      "strict": true,
+      "errors": [
+        {
+          "pointer": "/code",
+          "keyword": "deprecated_code"
+        }
+      ]
+    },
+    {
+      "id": "registry/strict-unknown-code",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": [
+        "lifecycle"
+      ],
+      "input": {
+        "code": "LIFECYCLE_OTHER",
+        "severity": "warning",
+        "message": "m",
+        "source": "lifecycle"
+      },
+      "strict": true,
+      "errors": [
+        {
+          "pointer": "/code",
+          "keyword": "unknown_code"
+        }
+      ]
+    },
+    {
+      "id": "registry/non-strict-unknown-code",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": [
+        "lifecycle"
+      ],
+      "input": {
+        "code": "LIFECYCLE_OTHER",
+        "severity": "warning",
+        "message": "m",
+        "source": "lifecycle"
+      },
+      "errors": []
+    },
+    {
+      "id": "registry/non-strict-deprecated-code",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": [
+        "lifecycle"
+      ],
+      "input": {
+        "code": "LIFECYCLE_OLD",
+        "severity": "warning",
+        "message": "m",
+        "source": "lifecycle"
+      },
+      "errors": []
+    },
+    {
+      "id": "registry/strict-example-unknown-code",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": [
+        "example"
+      ],
+      "input": {
+        "code": "EXAMPLE_OTHER",
+        "severity": "info",
+        "message": "m",
+        "source": "example"
+      },
+      "strict": true,
+      "errors": [
+        {
+          "pointer": "/code",
+          "keyword": "unknown_code"
+        }
+      ]
+    },
+    {
+      "id": "registry/strict-example-declared-code",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": [
+        "example"
+      ],
+      "input": {
+        "code": "EXAMPLE_NOTICE",
+        "severity": "info",
+        "message": "m",
+        "source": "example"
+      },
+      "strict": true,
+      "errors": []
+    },
+    {
+      "id": "registry/strict-profile-without-codes",
+      "validate": "registry",
+      "target": "diagnostic",
+      "profile_refs": [
+        "metanorma"
+      ],
+      "input": {
+        "code": "METANORMA_ANYTHING",
+        "severity": "error",
+        "message": "m",
+        "source": "metanorma"
+      },
+      "strict": true,
+      "errors": []
     }
   ]
 }

@@ -1,0 +1,756 @@
+{
+  "kind": "derived",
+  "description": "Golden derived computations: content keys, baselines, multiplicity, profile digests, attestations and profile discovery.",
+  "cases": [
+    {
+      "id": "derived/content-key/location-and-digest",
+      "operation": "content_key",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad token",
+        "source": "acme",
+        "location": {
+          "artifact": "file:///work/a.adoc",
+          "range": {
+            "start": {
+              "offset": 10,
+              "line": 1,
+              "column": 11
+            },
+            "end": {
+              "offset": 12,
+              "line": 1,
+              "column": 13
+            }
+          }
+        }
+      },
+      "input_digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "output": "f9d00e1eebfa863514e3985e7b9eb0dc95be25da2c3c47c3edb0ff1c7c9c91c9"
+    },
+    {
+      "id": "derived/content-key/location-only",
+      "operation": "content_key",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Other token",
+        "source": "acme",
+        "location": {
+          "artifact": "file:///work/b.adoc",
+          "pointer": "/clause-2",
+          "pointer_scheme": "element-id"
+        }
+      },
+      "output": "0db8e6589ecb60e5ae68f985401dee6844185a26108c4ccd9b1a77ff8dc534cf"
+    },
+    {
+      "id": "derived/content-key/no-location",
+      "operation": "content_key",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_NOTICE",
+        "severity": "info",
+        "message": "No location",
+        "source": "acme"
+      },
+      "output": "95c05b824ab8e6eb6e6efcf62967ba029bdf9fc48f700be2383e654d439aebcd"
+    },
+    {
+      "id": "derived/content-key/digest-only",
+      "operation": "content_key",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_NOTICE",
+        "severity": "info",
+        "message": "No location",
+        "source": "acme"
+      },
+      "input_digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "output": "5d7063abb4e400348da18654542ff7bdb0e9e90631076f511c2ac3019d34126f"
+    },
+    {
+      "id": "derived/filter-by-artifacts",
+      "operation": "filter_by_artifacts",
+      "input": [
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Bad token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/a.adoc",
+            "range": {
+              "start": {
+                "offset": 10,
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "offset": 12,
+                "line": 1,
+                "column": 13
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Other token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/b.adoc",
+            "pointer": "/clause-2",
+            "pointer_scheme": "element-id"
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_NOTICE",
+          "severity": "info",
+          "message": "No location",
+          "source": "acme"
+        }
+      ],
+      "artifacts": [
+        "file:///work/a.adoc",
+        "file:///work/b.adoc"
+      ],
+      "output": [
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Bad token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/a.adoc",
+            "range": {
+              "start": {
+                "offset": 10,
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "offset": 12,
+                "line": 1,
+                "column": 13
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Other token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/b.adoc",
+            "pointer": "/clause-2",
+            "pointer_scheme": "element-id"
+          }
+        }
+      ]
+    },
+    {
+      "id": "derived/baseline-diff",
+      "operation": "baseline_diff",
+      "baseline": {
+        "schema_version": "0.3.0",
+        "keys": {
+          "124e7106bfb0aa413e131434e64778921895ba2bcd5d142d9fb5fb28718fc50a": 1,
+          "0000000000000000000000000000000000000000000000000000000000000000": 1
+        }
+      },
+      "input": [
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Bad token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/a.adoc",
+            "range": {
+              "start": {
+                "offset": 10,
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "offset": 12,
+                "line": 1,
+                "column": 13
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Other token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/b.adoc",
+            "pointer": "/clause-2",
+            "pointer_scheme": "element-id"
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Bad token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/a.adoc",
+            "range": {
+              "start": {
+                "offset": 10,
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "offset": 12,
+                "line": 1,
+                "column": 13
+              }
+            }
+          }
+        }
+      ],
+      "input_digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "output": {
+        "new": [
+          "c6f4c130222b9f3f99947611cab1e617684b6a15509c091474921b85a4285599",
+          "f9d00e1eebfa863514e3985e7b9eb0dc95be25da2c3c47c3edb0ff1c7c9c91c9"
+        ],
+        "resolved": [
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "124e7106bfb0aa413e131434e64778921895ba2bcd5d142d9fb5fb28718fc50a"
+        ],
+        "unchanged": [],
+        "counts": {
+          "c6f4c130222b9f3f99947611cab1e617684b6a15509c091474921b85a4285599": 1,
+          "f9d00e1eebfa863514e3985e7b9eb0dc95be25da2c3c47c3edb0ff1c7c9c91c9": 2
+        }
+      }
+    },
+    {
+      "id": "derived/baseline-update",
+      "operation": "baseline_update",
+      "input": [
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Bad token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/a.adoc",
+            "range": {
+              "start": {
+                "offset": 10,
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "offset": 12,
+                "line": 1,
+                "column": 13
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Other token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/b.adoc",
+            "pointer": "/clause-2",
+            "pointer_scheme": "element-id"
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Bad token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/a.adoc",
+            "range": {
+              "start": {
+                "offset": 10,
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "offset": 12,
+                "line": 1,
+                "column": 13
+              }
+            }
+          }
+        }
+      ],
+      "output": {
+        "schema_version": "0.3.0",
+        "keys": {
+          "0db8e6589ecb60e5ae68f985401dee6844185a26108c4ccd9b1a77ff8dc534cf": 1,
+          "124e7106bfb0aa413e131434e64778921895ba2bcd5d142d9fb5fb28718fc50a": 2
+        }
+      }
+    },
+    {
+      "id": "derived/escalate-multiplicity",
+      "operation": "escalate_multiplicity",
+      "input": [
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Bad token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/a.adoc",
+            "range": {
+              "start": {
+                "offset": 10,
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "offset": 12,
+                "line": 1,
+                "column": 13
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Other token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/b.adoc",
+            "pointer": "/clause-2",
+            "pointer_scheme": "element-id"
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Bad token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/a.adoc",
+            "range": {
+              "start": {
+                "offset": 10,
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "offset": 12,
+                "line": 1,
+                "column": 13
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_NOTICE",
+          "severity": "info",
+          "message": "No location",
+          "source": "acme"
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_NOTICE",
+          "severity": "info",
+          "message": "No location",
+          "source": "acme"
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_NOTICE",
+          "severity": "info",
+          "message": "No location",
+          "source": "acme"
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_NOTICE",
+          "severity": "info",
+          "message": "No location",
+          "source": "acme"
+        }
+      ],
+      "output": [
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Bad token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/a.adoc",
+            "range": {
+              "start": {
+                "offset": 10,
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "offset": 12,
+                "line": 1,
+                "column": 13
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Other token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/b.adoc",
+            "pointer": "/clause-2",
+            "pointer_scheme": "element-id"
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Bad token",
+          "source": "acme",
+          "location": {
+            "artifact": "file:///work/a.adoc",
+            "range": {
+              "start": {
+                "offset": 10,
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "offset": 12,
+                "line": 1,
+                "column": 13
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_NOTICE",
+          "severity": "error",
+          "message": "No location",
+          "source": "acme"
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_NOTICE",
+          "severity": "error",
+          "message": "No location",
+          "source": "acme"
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_NOTICE",
+          "severity": "error",
+          "message": "No location",
+          "source": "acme"
+        },
+        {
+          "schema_version": "0.3.0",
+          "code": "ACME_NOTICE",
+          "severity": "error",
+          "message": "No location",
+          "source": "acme"
+        }
+      ]
+    },
+    {
+      "id": "derived/profile-digest/unsigned",
+      "operation": "profile_digest",
+      "input": {
+        "profile": "digest",
+        "profile_version": "0.3.0",
+        "schema_version": "0.3.0",
+        "source": "digest",
+        "codes": {
+          "DIGEST_CODE": {
+            "source": "digest",
+            "summary": "A digest fixture code."
+          }
+        },
+        "extensions": {
+          "digest.trace": {
+            "type": "string",
+            "applies_to": [
+              "Diagnostic"
+            ]
+          }
+        }
+      },
+      "output": "d32254c140c2adff433d12286a5e0261c20dbf2c5da7f55a47a8418cc865c452"
+    },
+    {
+      "id": "derived/profile-digest/signed",
+      "operation": "profile_digest",
+      "input": {
+        "profile": "digest",
+        "profile_version": "0.3.0",
+        "schema_version": "0.3.0",
+        "source": "digest",
+        "codes": {
+          "DIGEST_CODE": {
+            "source": "digest",
+            "summary": "A digest fixture code."
+          }
+        },
+        "extensions": {
+          "digest.trace": {
+            "type": "string",
+            "applies_to": [
+              "Diagnostic"
+            ]
+          }
+        },
+        "signature": {
+          "algorithm": "ed25519",
+          "keyid": "k1",
+          "value": "c2ln"
+        }
+      },
+      "output": "d32254c140c2adff433d12286a5e0261c20dbf2c5da7f55a47a8418cc865c452"
+    },
+    {
+      "id": "derived/attestation",
+      "operation": "attestation",
+      "input": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Bad token",
+            "source": "acme",
+            "location": {
+              "artifact": "file:///work/a.adoc",
+              "range": {
+                "start": {
+                  "offset": 10,
+                  "line": 1,
+                  "column": 11
+                },
+                "end": {
+                  "offset": 12,
+                  "line": 1,
+                  "column": 13
+                }
+              }
+            }
+          },
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_NOTICE",
+            "severity": "info",
+            "message": "No location",
+            "source": "acme"
+          }
+        ]
+      },
+      "tool": {
+        "name": "acme",
+        "version": "1.2.3"
+      },
+      "input_digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "output": {
+        "_type": "https://in-toto.io/Statement/v1",
+        "subject": [
+          {
+            "name": "precono-diagnostics",
+            "digest": {
+              "sha256": "61526f30d222d3efa510510f13d44b9ae0d94baee6ce2d6c3aa50019031c6825"
+            }
+          }
+        ],
+        "predicateType": "https://precono.org/attestation/v1",
+        "predicate": {
+          "tool": {
+            "name": "acme",
+            "version": "1.2.3"
+          },
+          "schema_version": "0.3.0",
+          "input_digest": {
+            "algorithm": "sha256",
+            "value": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+          },
+          "diagnostic_count": 2,
+          "content_keys": [
+            "124e7106bfb0aa413e131434e64778921895ba2bcd5d142d9fb5fb28718fc50a",
+            "95c05b824ab8e6eb6e6efcf62967ba029bdf9fc48f700be2383e654d439aebcd"
+          ]
+        }
+      }
+    },
+    {
+      "id": "derived/resolve-code/declared",
+      "operation": "resolve_code",
+      "profiles": [
+        {
+          "profile": "lifecycle",
+          "profile_version": "0.3.0",
+          "schema_version": "0.3.0",
+          "source": "lifecycle",
+          "description": "Lifecycle fixture: deprecated codes, replacements and aliases.",
+          "codes": {
+            "LIFECYCLE_NEW": {
+              "source": "lifecycle",
+              "default_severity": "warning",
+              "summary": "Current code.",
+              "aliases": [
+                "LIFECYCLE_LEGACY"
+              ]
+            },
+            "LIFECYCLE_OLD": {
+              "source": "lifecycle",
+              "default_severity": "warning",
+              "summary": "Deprecated code.",
+              "deprecated": true,
+              "replacement": "LIFECYCLE_NEW"
+            }
+          }
+        }
+      ],
+      "code": "LIFECYCLE_NEW",
+      "output": "LIFECYCLE_NEW"
+    },
+    {
+      "id": "derived/resolve-code/alias",
+      "operation": "resolve_code",
+      "profiles": [
+        {
+          "profile": "lifecycle",
+          "profile_version": "0.3.0",
+          "schema_version": "0.3.0",
+          "source": "lifecycle",
+          "description": "Lifecycle fixture: deprecated codes, replacements and aliases.",
+          "codes": {
+            "LIFECYCLE_NEW": {
+              "source": "lifecycle",
+              "default_severity": "warning",
+              "summary": "Current code.",
+              "aliases": [
+                "LIFECYCLE_LEGACY"
+              ]
+            },
+            "LIFECYCLE_OLD": {
+              "source": "lifecycle",
+              "default_severity": "warning",
+              "summary": "Deprecated code.",
+              "deprecated": true,
+              "replacement": "LIFECYCLE_NEW"
+            }
+          }
+        }
+      ],
+      "code": "LIFECYCLE_LEGACY",
+      "output": "LIFECYCLE_NEW"
+    },
+    {
+      "id": "derived/resolve-code/unknown",
+      "operation": "resolve_code",
+      "profiles": [
+        {
+          "profile": "lifecycle",
+          "profile_version": "0.3.0",
+          "schema_version": "0.3.0",
+          "source": "lifecycle",
+          "description": "Lifecycle fixture: deprecated codes, replacements and aliases.",
+          "codes": {
+            "LIFECYCLE_NEW": {
+              "source": "lifecycle",
+              "default_severity": "warning",
+              "summary": "Current code.",
+              "aliases": [
+                "LIFECYCLE_LEGACY"
+              ]
+            },
+            "LIFECYCLE_OLD": {
+              "source": "lifecycle",
+              "default_severity": "warning",
+              "summary": "Deprecated code.",
+              "deprecated": true,
+              "replacement": "LIFECYCLE_NEW"
+            }
+          }
+        }
+      ],
+      "code": "LIFECYCLE_OTHER",
+      "output": null
+    },
+    {
+      "id": "derived/describe-profile",
+      "operation": "describe_profile",
+      "input": {
+        "profile": "lifecycle",
+        "profile_version": "0.3.0",
+        "schema_version": "0.3.0",
+        "source": "lifecycle",
+        "description": "Lifecycle fixture: deprecated codes, replacements and aliases.",
+        "codes": {
+          "LIFECYCLE_NEW": {
+            "source": "lifecycle",
+            "default_severity": "warning",
+            "summary": "Current code.",
+            "aliases": [
+              "LIFECYCLE_LEGACY"
+            ]
+          },
+          "LIFECYCLE_OLD": {
+            "source": "lifecycle",
+            "default_severity": "warning",
+            "summary": "Deprecated code.",
+            "deprecated": true,
+            "replacement": "LIFECYCLE_NEW"
+          }
+        }
+      },
+      "output": {
+        "profile": "lifecycle",
+        "profile_version": "0.3.0",
+        "source": "lifecycle",
+        "schema_version": "0.3.0",
+        "codes": [
+          "LIFECYCLE_NEW",
+          "LIFECYCLE_OLD"
+        ],
+        "channels": [],
+        "extensions": [],
+        "code_prefixes": []
+      }
+    }
+  ]
+}
