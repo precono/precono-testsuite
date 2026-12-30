@@ -1,0 +1,600 @@
+{
+  "kind": "agent",
+  "description": "Agent context projection goldens: deterministic blocks, location/fix lines, and token-budget truncation.",
+  "cases": [
+    {
+      "id": "agent/empty",
+      "diagnostics": [],
+      "budget": null,
+      "output": "precono diagnostics: 0 of 0\n"
+    },
+    {
+      "id": "agent/unbounded",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "Unexpected token at line 1",
+          "source": "acme",
+          "code": "ACME_PARSE_ERROR",
+          "location": {
+            "artifact": "sources/a.adoc",
+            "range": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 2
+              }
+            }
+          },
+          "fix": {
+            "applicability": "safe",
+            "edits": [],
+            "rationale": "Remove the token"
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Line one\nLine two",
+          "source": "globex",
+          "code": "GLOBEX_UNUSED",
+          "location": {
+            "artifact": "sources/b.adoc",
+            "range": {
+              "start": {
+                "offset": 12
+              },
+              "end": {
+                "offset": 14
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "info",
+          "message": "Manual check",
+          "source": "acme",
+          "code": "ACME_MANUAL",
+          "location": {
+            "artifact": "sources/c.adoc",
+            "range": {
+              "start": {
+                "line": 7,
+                "column": 2
+              },
+              "end": {
+                "line": 7,
+                "column": 3
+              }
+            }
+          },
+          "fix": {
+            "applicability": "manual",
+            "edits": []
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "hint",
+          "message": "No location here",
+          "source": "acme",
+          "code": "ACME_HINT"
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Offset only",
+          "source": "acme",
+          "code": "ACME_UNKNOWN_ART",
+          "location": {
+            "range": {
+              "start": {
+                "offset": 5
+              },
+              "end": {
+                "offset": 6
+              }
+            }
+          }
+        }
+      ],
+      "budget": null,
+      "output": "precono diagnostics: 5 of 5\n- [error] ACME_PARSE_ERROR: Unexpected token at line 1\n  at sources/a.adoc:1:1\n  fix(safe): Remove the token\n- [warning] GLOBEX_UNUSED: Line one Line two\n  at sources/b.adoc+12\n- [info] ACME_MANUAL: Manual check\n  at sources/c.adoc:7:2\n  fix(manual)\n- [hint] ACME_HINT: No location here\n- [warning] ACME_UNKNOWN_ART: Offset only\n  at <unknown>+5\n"
+    },
+    {
+      "id": "agent/budget-1",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "Unexpected token at line 1",
+          "source": "acme",
+          "code": "ACME_PARSE_ERROR",
+          "location": {
+            "artifact": "sources/a.adoc",
+            "range": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 2
+              }
+            }
+          },
+          "fix": {
+            "applicability": "safe",
+            "edits": [],
+            "rationale": "Remove the token"
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Line one\nLine two",
+          "source": "globex",
+          "code": "GLOBEX_UNUSED",
+          "location": {
+            "artifact": "sources/b.adoc",
+            "range": {
+              "start": {
+                "offset": 12
+              },
+              "end": {
+                "offset": 14
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "info",
+          "message": "Manual check",
+          "source": "acme",
+          "code": "ACME_MANUAL",
+          "location": {
+            "artifact": "sources/c.adoc",
+            "range": {
+              "start": {
+                "line": 7,
+                "column": 2
+              },
+              "end": {
+                "line": 7,
+                "column": 3
+              }
+            }
+          },
+          "fix": {
+            "applicability": "manual",
+            "edits": []
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "hint",
+          "message": "No location here",
+          "source": "acme",
+          "code": "ACME_HINT"
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Offset only",
+          "source": "acme",
+          "code": "ACME_UNKNOWN_ART",
+          "location": {
+            "range": {
+              "start": {
+                "offset": 5
+              },
+              "end": {
+                "offset": 6
+              }
+            }
+          }
+        }
+      ],
+      "budget": 35,
+      "output": "precono diagnostics: 1 of 5\n- [error] ACME_PARSE_ERROR: Unexpected token at line 1\n  at sources/a.adoc:1:1\n  fix(safe): Remove the token\n"
+    },
+    {
+      "id": "agent/budget-2",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "Unexpected token at line 1",
+          "source": "acme",
+          "code": "ACME_PARSE_ERROR",
+          "location": {
+            "artifact": "sources/a.adoc",
+            "range": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 2
+              }
+            }
+          },
+          "fix": {
+            "applicability": "safe",
+            "edits": [],
+            "rationale": "Remove the token"
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Line one\nLine two",
+          "source": "globex",
+          "code": "GLOBEX_UNUSED",
+          "location": {
+            "artifact": "sources/b.adoc",
+            "range": {
+              "start": {
+                "offset": 12
+              },
+              "end": {
+                "offset": 14
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "info",
+          "message": "Manual check",
+          "source": "acme",
+          "code": "ACME_MANUAL",
+          "location": {
+            "artifact": "sources/c.adoc",
+            "range": {
+              "start": {
+                "line": 7,
+                "column": 2
+              },
+              "end": {
+                "line": 7,
+                "column": 3
+              }
+            }
+          },
+          "fix": {
+            "applicability": "manual",
+            "edits": []
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "hint",
+          "message": "No location here",
+          "source": "acme",
+          "code": "ACME_HINT"
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Offset only",
+          "source": "acme",
+          "code": "ACME_UNKNOWN_ART",
+          "location": {
+            "range": {
+              "start": {
+                "offset": 5
+              },
+              "end": {
+                "offset": 6
+              }
+            }
+          }
+        }
+      ],
+      "budget": 52,
+      "output": "precono diagnostics: 2 of 5\n- [error] ACME_PARSE_ERROR: Unexpected token at line 1\n  at sources/a.adoc:1:1\n  fix(safe): Remove the token\n- [warning] GLOBEX_UNUSED: Line one Line two\n  at sources/b.adoc+12\n"
+    },
+    {
+      "id": "agent/budget-3",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "Unexpected token at line 1",
+          "source": "acme",
+          "code": "ACME_PARSE_ERROR",
+          "location": {
+            "artifact": "sources/a.adoc",
+            "range": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 2
+              }
+            }
+          },
+          "fix": {
+            "applicability": "safe",
+            "edits": [],
+            "rationale": "Remove the token"
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Line one\nLine two",
+          "source": "globex",
+          "code": "GLOBEX_UNUSED",
+          "location": {
+            "artifact": "sources/b.adoc",
+            "range": {
+              "start": {
+                "offset": 12
+              },
+              "end": {
+                "offset": 14
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "info",
+          "message": "Manual check",
+          "source": "acme",
+          "code": "ACME_MANUAL",
+          "location": {
+            "artifact": "sources/c.adoc",
+            "range": {
+              "start": {
+                "line": 7,
+                "column": 2
+              },
+              "end": {
+                "line": 7,
+                "column": 3
+              }
+            }
+          },
+          "fix": {
+            "applicability": "manual",
+            "edits": []
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "hint",
+          "message": "No location here",
+          "source": "acme",
+          "code": "ACME_HINT"
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Offset only",
+          "source": "acme",
+          "code": "ACME_UNKNOWN_ART",
+          "location": {
+            "range": {
+              "start": {
+                "offset": 5
+              },
+              "end": {
+                "offset": 6
+              }
+            }
+          }
+        }
+      ],
+      "budget": 70,
+      "output": "precono diagnostics: 3 of 5\n- [error] ACME_PARSE_ERROR: Unexpected token at line 1\n  at sources/a.adoc:1:1\n  fix(safe): Remove the token\n- [warning] GLOBEX_UNUSED: Line one Line two\n  at sources/b.adoc+12\n- [info] ACME_MANUAL: Manual check\n  at sources/c.adoc:7:2\n  fix(manual)\n"
+    },
+    {
+      "id": "agent/budget-header-only",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "Unexpected token at line 1",
+          "source": "acme",
+          "code": "ACME_PARSE_ERROR",
+          "location": {
+            "artifact": "sources/a.adoc",
+            "range": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 2
+              }
+            }
+          },
+          "fix": {
+            "applicability": "safe",
+            "edits": [],
+            "rationale": "Remove the token"
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Line one\nLine two",
+          "source": "globex",
+          "code": "GLOBEX_UNUSED",
+          "location": {
+            "artifact": "sources/b.adoc",
+            "range": {
+              "start": {
+                "offset": 12
+              },
+              "end": {
+                "offset": 14
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "info",
+          "message": "Manual check",
+          "source": "acme",
+          "code": "ACME_MANUAL",
+          "location": {
+            "artifact": "sources/c.adoc",
+            "range": {
+              "start": {
+                "line": 7,
+                "column": 2
+              },
+              "end": {
+                "line": 7,
+                "column": 3
+              }
+            }
+          },
+          "fix": {
+            "applicability": "manual",
+            "edits": []
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "hint",
+          "message": "No location here",
+          "source": "acme",
+          "code": "ACME_HINT"
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Offset only",
+          "source": "acme",
+          "code": "ACME_UNKNOWN_ART",
+          "location": {
+            "range": {
+              "start": {
+                "offset": 5
+              },
+              "end": {
+                "offset": 6
+              }
+            }
+          }
+        }
+      ],
+      "budget": 7,
+      "output": "precono diagnostics: 0 of 5\n"
+    },
+    {
+      "id": "agent/budget-tiny",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "Unexpected token at line 1",
+          "source": "acme",
+          "code": "ACME_PARSE_ERROR",
+          "location": {
+            "artifact": "sources/a.adoc",
+            "range": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 2
+              }
+            }
+          },
+          "fix": {
+            "applicability": "safe",
+            "edits": [],
+            "rationale": "Remove the token"
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Line one\nLine two",
+          "source": "globex",
+          "code": "GLOBEX_UNUSED",
+          "location": {
+            "artifact": "sources/b.adoc",
+            "range": {
+              "start": {
+                "offset": 12
+              },
+              "end": {
+                "offset": 14
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "info",
+          "message": "Manual check",
+          "source": "acme",
+          "code": "ACME_MANUAL",
+          "location": {
+            "artifact": "sources/c.adoc",
+            "range": {
+              "start": {
+                "line": 7,
+                "column": 2
+              },
+              "end": {
+                "line": 7,
+                "column": 3
+              }
+            }
+          },
+          "fix": {
+            "applicability": "manual",
+            "edits": []
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "hint",
+          "message": "No location here",
+          "source": "acme",
+          "code": "ACME_HINT"
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Offset only",
+          "source": "acme",
+          "code": "ACME_UNKNOWN_ART",
+          "location": {
+            "range": {
+              "start": {
+                "offset": 5
+              },
+              "end": {
+                "offset": 6
+              }
+            }
+          }
+        }
+      ],
+      "budget": 1,
+      "output": "precono diagnostics: 0 of 5\n"
+    }
+  ]
+}

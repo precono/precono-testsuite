@@ -24,6 +24,11 @@ runtime.
 | `vectors/derived.json` | Golden derived computations: content keys, baselines, multiplicity, profile digests, attestations, code resolution, profile descriptions. |
 | `vectors/policy.json` | Policy evaluation goldens (`evaluate_policy` / `apply_policy`). |
 | `vectors/stream.json` | Stream helper goldens (`encode_stream`, `decode_stream`, env discovery). |
+| `vectors/federation.json` | Federation helpers: schema-version negotiation and signed-profile trust status. |
+| `vectors/fixes.json` | Machine-applicable fix applier goldens (`apply_fixes`). |
+| `vectors/agent.json` | Agent context projection goldens (`to_agent_context`). |
+| `vectors/migrate.json` | Schema migration goldens (`migrate`). |
+| `vectors/ci_outputs.json` | CI-native projections: GitHub Actions annotations, JUnit XML, Checkstyle XML, Code Climate JSON. |
 | `scripts/check_vectors.rb` | Structural sanity check of the vector files. |
 
 ## Runtime contract
@@ -371,6 +376,137 @@ Each case has an `operation` and an `output`.
 - **`correlation_id_from_env(env)`** — `PRECONO_CORRELATION_ID` if set and
   non-empty; else the trace-id (field 2) of `TRACEPARENT` when it has the
   4-field `00-<32 hex trace-id>-<16 hex span-id>-<flags>` form; else `nil`.
+
+## Federation helpers (`vectors/federation.json`)
+
+Each case has an `operation` and an `output`.
+
+- **`negotiate_schema(offered, supported)`** — `offered` and `supported` are
+  arrays of schema-version strings. Entries that do not match
+  `^[0-9]+\.[0-9]+\.[0-9]+$` are ignored. Compatibility is by
+  `<major>.<minor>`; the result is the highest common `<major>.<minor>` compared
+  numerically (`0.10` > `0.9`), formatted `"<major>.<minor>"`, or `null` when
+  no version overlaps.
+- **`profile_trust(profile, trusted_keys, revoked_keyids)`** — returns one of:
+  `unsigned` (profile has no `signature` object), `revoked` (signature `keyid`
+  is listed in `revoked_keyids`), `unknown_key` (keyid absent from
+  `trusted_keys`), `digest_mismatch` (`profile_digest(profile)` differs from
+  `trusted_keys[keyid]`, compared case-insensitively), or `trusted`. The
+  precedence is exactly that order. `trusted_keys` maps keyid to an expected
+  hex `profile_digest`; `revoked_keyids` is an array of keyids. Cryptographic
+  signature verification is out of scope of the data model: the pinned digest
+  is the trust anchor.
+
+## Fix applier (`vectors/fixes.json`)
+
+Each case has `sources` (artifact string -> text), `diagnostics` (array of
+Diagnostic values), an optional boolean `unsafe` (default `false`), and an
+`output` object.
+
+- **`apply_fixes(sources, diagnostics, unsafe = false)`** — returns
+  `{"sources": {<every input artifact>: <resulting text>}, "applied": n, "skipped": n}`.
+  Diagnostics are processed in array order and each `fix.edits` entry in order.
+  An edit is applied only when `fix.applicability` is `safe`, or `unsafe` when
+  the `unsafe` flag is true (`manual` is never applied); its `location` has an
+  `artifact` present in `sources`; and its `range` uses offsets (`start.offset`,
+  `end.offset`, integers counting Unicode scalar values, `0 <= start <= end <= text length`).
+  Line/column-only ranges are skipped. An absent or empty `replacement` deletes
+  the half-open range. An edit that overlaps an already accepted edit on the
+  same artifact (`start < other.end && other.start < end`, or `start == other.start`)
+  is skipped. `applied` counts accepted edits; `skipped` counts rejected edits
+  (manual, unsafe-when-not-enabled, unknown artifact, unsupported range,
+  out-of-range and conflicting edits). Diagnostics without `fix` or with empty
+  `edits` count towards neither. Accepted edits are applied to the Unicode
+  scalar sequence of the source text.
+- **CLI (`precono fix`)** — `precono fix [--unsafe] [--in-place] DIAGNOSTICS_FILE ARTIFACT_FILE...`.
+  `DIAGNOSTICS_FILE` is either a Diagnostics payload or a JSON array of
+  diagnostics; each `ARTIFACT_FILE` is read as UTF-8 and keyed by its path as
+  given on the command line. The command prints the canonical JSON of the
+  result plus a newline; with `--in-place` it also rewrites each changed
+  artifact file. Exit codes: `0` success, `1` parse error, `2` usage/IO error.
+
+## Agent context (`vectors/agent.json`)
+
+Each case has `diagnostics` (array of Diagnostic values), `budget` (integer or
+`null`) and `output` (string).
+
+- **`to_agent_context(diagnostics, budget = null)`** — deterministic text:
+  - header line `precono diagnostics: <shown> of <total>\n`;
+  - one block per shown diagnostic, in input order:
+    `- [<severity>] <code>: <message>\n` (CR and LF in `message` are replaced by a space);
+    optional `  at <artifact><position>\n` line when `location` is present
+    (`artifact`, or `<unknown>` when absent/empty; `<position>` is `:<line>:<column>`
+    when `range.start.line` is present, appending `:<column>` only when
+    `range.start.column` is present, else `+<offset>` when
+    `range.start.offset` is present, else empty);
+    optional `  fix(<applicability>): <rationale>\n` line when `fix` is present
+    with a string `applicability` (without `: <rationale>` when `rationale` is
+    absent or empty).
+  - `budget`: when `null`, all diagnostics are shown. Otherwise tokens are
+    `ceil(length_in_Unicode_scalar_values / 4)` = `(chars + 3) / 4` integer
+    division; the shown count is the largest `k` in `0..total` such that the
+    rendered text for `k` shown diagnostics fits `budget`; if none fits,
+    `k = 0` (the header is always rendered).
+
+## Schema migration (`vectors/migrate.json`)
+
+Each case has an `input` document and its migrated `output`.
+
+- **`migrate(document)`** — returns a deep-copied migrated document:
+  - every object whose `schema_version` is a string matching `^0\.[12]\.[0-9]+$`
+    gets `"schema_version": "0.3.0"`;
+  - a Location object is migrated when it is the value of a `location` member
+    (at any depth: diagnostics, related diagnostics, `fix.edits`, stream
+    envelope messages) or when the document root is a location object (it has
+    at least one of `document`, `element_id`, `line`, `column`, `span` and its
+    keys are location attributes, JSON-LD keywords, `unmapped` or
+    dot-namespaced extension keys):
+    - `document` -> `artifact` (kept unchanged if `artifact` is already present);
+    - `element_id` -> `pointer` plus `pointer_scheme: "element-id"` (kept unchanged if `pointer` is already present);
+    - `span` `{"start": <int>, "end": <int>}` -> `range: {"start": {"offset": <start>}, "end": {"offset": <end>}}`;
+    - `line`/`column` (integers) -> `range` whose `start` and `end` are the same position object holding the present coordinates;
+    - the legacy keys `document`, `element_id`, `line`, `column`, `span` are removed;
+      if both `span` and `line`/`column` are present, `span` wins; other
+      attributes are preserved.
+  - objects that are not locations (for example a `metadata` map containing a
+    `document` key) are traversed but their keys are never rewritten.
+- **CLI (`precono migrate`)** — `precono migrate FILE` prints the canonical
+  JSON of the migrated document plus a newline. Exit codes: `0` success, `1`
+  parse error, `2` usage/IO error.
+
+## CI-native outputs (`vectors/ci_outputs.json`)
+
+Each case has an `operation`, `diagnostics` (array of Diagnostic values) and an
+`output` string. All formats iterate diagnostics in input order and emit LF
+line endings.
+
+- **`to_github_annotations(diagnostics)`** — one line per diagnostic:
+  `::<command> <props>::<message>\n`, command `error` (severity `error`),
+  `warning` (`warning`) or `notice` (`info`/`hint`); props are comma-separated
+  `key=value` in the order `file` (`location.artifact`), `line` and `col`
+  (`location.range.start.line`/`.column`, when integers), `title` (`code`);
+  message escapes `%`, CR, LF as `%25`, `%0D`, `%0A`; property values also
+  escape `:` as `%3A` and `,` as `%2C`. Empty input -> empty string.
+- **`to_junit(diagnostics)`** — XML:
+  `<testsuite name="precono" tests="<N>" failures="<errors>" skipped="<non-errors>">`
+  then per diagnostic `  <testcase classname="<artifact or precono>" name="<code>">`,
+  error diagnostics containing
+  `    <failure message="<message>" type="<severity>"><location></failure>`,
+  non-error diagnostics `    <skipped message="<message>"/>`, `  </testcase>`,
+  and `</testsuite>`; `<location>` is `artifact[:line[:col]]` using
+  `location.artifact` and `location.range.start`, otherwise empty; escape
+  `& < > " '` as `&amp; &lt; &gt; &quot; &apos;`. Empty input is
+  `<testsuite name="precono" tests="0" failures="0" skipped="0">\n</testsuite>\n`.
+- **`to_checkstyle(diagnostics)`** — XML:
+  `<?xml version="1.0" encoding="utf-8"?>` then `<checkstyle version="4.3">`,
+  one `  <file name="<artifact or empty>">` per diagnostic containing
+  `    <error line=".." column=".." severity="<severity>" message="<message>" source="precono.<code>" />`
+  (line/column attributes only when `location.range.start.line`/`.column` are
+  integers), then `  </file>`, then `</checkstyle>`; XML escaping as above.
+- **`to_codeclimate(diagnostics)`** — RFC 8785 canonical JSON of an array of
+  Code Climate issues plus a trailing newline: each issue
+  `{"type": "issue", "check_name": <code>, "description": <message>, "categories": ["Bug"] for error else ["Style"], "severity": error->"major", warning->"minor", else "info", "location": {"path": <artifact or "">, "lines": {"begin": <line or 1>, "end": <line or 1>}}, "fingerprint": content_key(diagnostic)}`;
+  empty input -> `[]\n`.
 
 ## Running the vectors
 

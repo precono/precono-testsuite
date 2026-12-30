@@ -1,0 +1,430 @@
+{
+  "kind": "migrate",
+  "description": "Schema migration goldens: 0.1/0.2 documents migrated to 0.3.0, including Location document/element_id/line/column/span mapping.",
+  "cases": [
+    {
+      "id": "migrate/diagnostic-line-column",
+      "input": {
+        "schema_version": "0.1.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad token",
+        "source": "acme",
+        "location": {
+          "document": "sources/a.adoc",
+          "line": 42,
+          "column": 3
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad token",
+        "source": "acme",
+        "location": {
+          "artifact": "sources/a.adoc",
+          "range": {
+            "start": {
+              "line": 42,
+              "column": 3
+            },
+            "end": {
+              "line": 42,
+              "column": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "migrate/diagnostic-span",
+      "input": {
+        "schema_version": "0.1.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad token",
+        "source": "acme",
+        "location": {
+          "document": "sources/a.adoc",
+          "span": {
+            "start": 1200,
+            "end": 1240
+          }
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad token",
+        "source": "acme",
+        "location": {
+          "artifact": "sources/a.adoc",
+          "range": {
+            "start": {
+              "offset": 1200
+            },
+            "end": {
+              "offset": 1240
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "migrate/element-id",
+      "input": {
+        "schema_version": "0.1.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unresolved reference",
+        "source": "acme",
+        "location": {
+          "document": "sources/a.adoc",
+          "element_id": "clause-5"
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Unresolved reference",
+        "source": "acme",
+        "location": {
+          "artifact": "sources/a.adoc",
+          "pointer": "clause-5",
+          "pointer_scheme": "element-id"
+        }
+      }
+    },
+    {
+      "id": "migrate/diagnostics-nested",
+      "input": {
+        "schema_version": "0.1.0",
+        "diagnostics": [
+          {
+            "schema_version": "0.1.0",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Bad token",
+            "source": "acme",
+            "location": {
+              "document": "sources/a.adoc",
+              "line": 1,
+              "column": 2
+            },
+            "related": [
+              {
+                "code": "GLOBEX_XREF",
+                "severity": "warning",
+                "message": "related",
+                "source": "globex",
+                "location": {
+                  "document": "sources/b.adoc",
+                  "span": {
+                    "start": 0,
+                    "end": 4
+                  }
+                }
+              }
+            ],
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "location": {
+                    "document": "sources/a.adoc",
+                    "line": 1,
+                    "column": 2
+                  },
+                  "replacement": "x"
+                }
+              ]
+            },
+            "metadata": {
+              "document": "keep",
+              "line": 9
+            }
+          }
+        ]
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "schema_version": "0.3.0",
+            "code": "ACME_PARSE_ERROR",
+            "severity": "error",
+            "message": "Bad token",
+            "source": "acme",
+            "location": {
+              "artifact": "sources/a.adoc",
+              "range": {
+                "start": {
+                  "line": 1,
+                  "column": 2
+                },
+                "end": {
+                  "line": 1,
+                  "column": 2
+                }
+              }
+            },
+            "related": [
+              {
+                "code": "GLOBEX_XREF",
+                "severity": "warning",
+                "message": "related",
+                "source": "globex",
+                "location": {
+                  "artifact": "sources/b.adoc",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 4
+                    }
+                  }
+                }
+              }
+            ],
+            "fix": {
+              "applicability": "safe",
+              "edits": [
+                {
+                  "location": {
+                    "artifact": "sources/a.adoc",
+                    "range": {
+                      "start": {
+                        "line": 1,
+                        "column": 2
+                      },
+                      "end": {
+                        "line": 1,
+                        "column": 2
+                      }
+                    }
+                  },
+                  "replacement": "x"
+                }
+              ]
+            },
+            "metadata": {
+              "document": "keep",
+              "line": 9
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "migrate/stream-envelope",
+      "input": {
+        "schema_version": "0.3.0",
+        "seq": 0,
+        "message": {
+          "schema_version": "0.1.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Bad token",
+          "source": "acme",
+          "location": {
+            "document": "sources/a.adoc",
+            "line": 3
+          }
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "seq": 0,
+        "message": {
+          "schema_version": "0.3.0",
+          "code": "ACME_PARSE_ERROR",
+          "severity": "error",
+          "message": "Bad token",
+          "source": "acme",
+          "location": {
+            "artifact": "sources/a.adoc",
+            "range": {
+              "start": {
+                "line": 3
+              },
+              "end": {
+                "line": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "migrate/root-location",
+      "input": {
+        "document": "sources/a.adoc",
+        "line": 7,
+        "column": 2,
+        "acme.flag": true
+      },
+      "output": {
+        "acme.flag": true,
+        "artifact": "sources/a.adoc",
+        "range": {
+          "start": {
+            "line": 7,
+            "column": 2
+          },
+          "end": {
+            "line": 7,
+            "column": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "migrate/schema-0.2-noop-location",
+      "input": {
+        "schema_version": "0.2.0",
+        "code": "ACME_NOTICE",
+        "severity": "info",
+        "message": "ok",
+        "source": "acme",
+        "location": {
+          "artifact": "sources/a.adoc",
+          "range": {
+            "start": {
+              "offset": 1
+            },
+            "end": {
+              "offset": 2
+            }
+          }
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "code": "ACME_NOTICE",
+        "severity": "info",
+        "message": "ok",
+        "source": "acme",
+        "location": {
+          "artifact": "sources/a.adoc",
+          "range": {
+            "start": {
+              "offset": 1
+            },
+            "end": {
+              "offset": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "migrate/schema-0.3-noop",
+      "input": {
+        "schema_version": "0.3.0",
+        "code": "ACME_NOTICE",
+        "severity": "info",
+        "message": "ok",
+        "source": "acme",
+        "classification": "internal",
+        "location": {
+          "artifact": "sources/a.adoc",
+          "range": {
+            "start": {
+              "line": 1
+            },
+            "end": {
+              "line": 1
+            }
+          }
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "code": "ACME_NOTICE",
+        "severity": "info",
+        "message": "ok",
+        "source": "acme",
+        "classification": "internal",
+        "location": {
+          "artifact": "sources/a.adoc",
+          "range": {
+            "start": {
+              "line": 1
+            },
+            "end": {
+              "line": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "migrate/column-only",
+      "input": {
+        "schema_version": "0.1.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad token",
+        "source": "acme",
+        "location": {
+          "document": "sources/a.adoc",
+          "column": 4
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad token",
+        "source": "acme",
+        "location": {
+          "artifact": "sources/a.adoc",
+          "range": {
+            "start": {
+              "column": 4
+            },
+            "end": {
+              "column": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "migrate/line-only-with-artifact",
+      "input": {
+        "schema_version": "0.1.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad token",
+        "source": "acme",
+        "location": {
+          "artifact": "sources/a.adoc",
+          "line": 5
+        }
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "code": "ACME_PARSE_ERROR",
+        "severity": "error",
+        "message": "Bad token",
+        "source": "acme",
+        "location": {
+          "artifact": "sources/a.adoc",
+          "range": {
+            "start": {
+              "line": 5
+            },
+            "end": {
+              "line": 5
+            }
+          }
+        }
+      }
+    }
+  ]
+}

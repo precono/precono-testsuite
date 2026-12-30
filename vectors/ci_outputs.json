@@ -1,0 +1,278 @@
+{
+  "kind": "ci_outputs",
+  "description": "CI-native projection goldens: GitHub Actions annotations, JUnit XML, Checkstyle XML and Code Climate JSON.",
+  "cases": [
+    {
+      "id": "ci/github-annotations",
+      "operation": "github_annotations",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "100% bad: a,b<c>&\"q\"\nnext line",
+          "source": "acme",
+          "code": "ACME_PCT",
+          "location": {
+            "artifact": "sources/a,b:c.adoc",
+            "range": {
+              "start": {
+                "line": 42,
+                "column": 3
+              },
+              "end": {
+                "line": 42,
+                "column": 8
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Heads up",
+          "source": "globex",
+          "code": "GLOBEX_WARN",
+          "location": {
+            "artifact": "sources/b.adoc",
+            "range": {
+              "start": {
+                "offset": 12
+              },
+              "end": {
+                "offset": 14
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "info",
+          "message": "FYI",
+          "source": "acme",
+          "code": "ACME_INFO"
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "hint",
+          "message": "Did you know?",
+          "source": "acme",
+          "code": "ACME_HINT",
+          "location": {
+            "artifact": "sources/c.adoc"
+          }
+        }
+      ],
+      "output": "::error file=sources/a%2Cb%3Ac.adoc,line=42,col=3,title=ACME_PCT::100%25 bad: a,b<c>&\"q\"%0Anext line\n::warning file=sources/b.adoc,title=GLOBEX_WARN::Heads up\n::notice title=ACME_INFO::FYI\n::notice file=sources/c.adoc,title=ACME_HINT::Did you know?\n"
+    },
+    {
+      "id": "ci/github-annotations-empty",
+      "operation": "github_annotations",
+      "diagnostics": [],
+      "output": ""
+    },
+    {
+      "id": "ci/junit",
+      "operation": "junit",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "100% bad: a,b<c>&\"q\"\nnext line",
+          "source": "acme",
+          "code": "ACME_PCT",
+          "location": {
+            "artifact": "sources/a,b:c.adoc",
+            "range": {
+              "start": {
+                "line": 42,
+                "column": 3
+              },
+              "end": {
+                "line": 42,
+                "column": 8
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Heads up",
+          "source": "globex",
+          "code": "GLOBEX_WARN",
+          "location": {
+            "artifact": "sources/b.adoc",
+            "range": {
+              "start": {
+                "offset": 12
+              },
+              "end": {
+                "offset": 14
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "info",
+          "message": "FYI",
+          "source": "acme",
+          "code": "ACME_INFO"
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "hint",
+          "message": "Did you know?",
+          "source": "acme",
+          "code": "ACME_HINT",
+          "location": {
+            "artifact": "sources/c.adoc"
+          }
+        }
+      ],
+      "output": "<testsuite name=\"precono\" tests=\"4\" failures=\"1\" skipped=\"3\">\n  <testcase classname=\"sources/a,b:c.adoc\" name=\"ACME_PCT\">\n    <failure message=\"100% bad: a,b&lt;c&gt;&amp;&quot;q&quot;\nnext line\" type=\"error\">sources/a,b:c.adoc:42:3</failure>\n  </testcase>\n  <testcase classname=\"sources/b.adoc\" name=\"GLOBEX_WARN\">\n    <skipped message=\"Heads up\"/>\n  </testcase>\n  <testcase classname=\"precono\" name=\"ACME_INFO\">\n    <skipped message=\"FYI\"/>\n  </testcase>\n  <testcase classname=\"sources/c.adoc\" name=\"ACME_HINT\">\n    <skipped message=\"Did you know?\"/>\n  </testcase>\n</testsuite>\n"
+    },
+    {
+      "id": "ci/junit-empty",
+      "operation": "junit",
+      "diagnostics": [],
+      "output": "<testsuite name=\"precono\" tests=\"0\" failures=\"0\" skipped=\"0\">\n</testsuite>\n"
+    },
+    {
+      "id": "ci/checkstyle",
+      "operation": "checkstyle",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "100% bad: a,b<c>&\"q\"\nnext line",
+          "source": "acme",
+          "code": "ACME_PCT",
+          "location": {
+            "artifact": "sources/a,b:c.adoc",
+            "range": {
+              "start": {
+                "line": 42,
+                "column": 3
+              },
+              "end": {
+                "line": 42,
+                "column": 8
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Heads up",
+          "source": "globex",
+          "code": "GLOBEX_WARN",
+          "location": {
+            "artifact": "sources/b.adoc",
+            "range": {
+              "start": {
+                "offset": 12
+              },
+              "end": {
+                "offset": 14
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "info",
+          "message": "FYI",
+          "source": "acme",
+          "code": "ACME_INFO"
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "hint",
+          "message": "Did you know?",
+          "source": "acme",
+          "code": "ACME_HINT",
+          "location": {
+            "artifact": "sources/c.adoc"
+          }
+        }
+      ],
+      "output": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<checkstyle version=\"4.3\">\n  <file name=\"sources/a,b:c.adoc\">\n    <error line=\"42\" column=\"3\" severity=\"error\" message=\"100% bad: a,b&lt;c&gt;&amp;&quot;q&quot;\nnext line\" source=\"precono.ACME_PCT\" />\n  </file>\n  <file name=\"sources/b.adoc\">\n    <error severity=\"warning\" message=\"Heads up\" source=\"precono.GLOBEX_WARN\" />\n  </file>\n  <file name=\"\">\n    <error severity=\"info\" message=\"FYI\" source=\"precono.ACME_INFO\" />\n  </file>\n  <file name=\"sources/c.adoc\">\n    <error severity=\"hint\" message=\"Did you know?\" source=\"precono.ACME_HINT\" />\n  </file>\n</checkstyle>\n"
+    },
+    {
+      "id": "ci/checkstyle-empty",
+      "operation": "checkstyle",
+      "diagnostics": [],
+      "output": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<checkstyle version=\"4.3\">\n</checkstyle>\n"
+    },
+    {
+      "id": "ci/codeclimate",
+      "operation": "codeclimate",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "100% bad: a,b<c>&\"q\"\nnext line",
+          "source": "acme",
+          "code": "ACME_PCT",
+          "location": {
+            "artifact": "sources/a,b:c.adoc",
+            "range": {
+              "start": {
+                "line": 42,
+                "column": 3
+              },
+              "end": {
+                "line": 42,
+                "column": 8
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "warning",
+          "message": "Heads up",
+          "source": "globex",
+          "code": "GLOBEX_WARN",
+          "location": {
+            "artifact": "sources/b.adoc",
+            "range": {
+              "start": {
+                "offset": 12
+              },
+              "end": {
+                "offset": 14
+              }
+            }
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "info",
+          "message": "FYI",
+          "source": "acme",
+          "code": "ACME_INFO"
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "hint",
+          "message": "Did you know?",
+          "source": "acme",
+          "code": "ACME_HINT",
+          "location": {
+            "artifact": "sources/c.adoc"
+          }
+        }
+      ],
+      "output": "[{\"categories\":[\"Bug\"],\"check_name\":\"ACME_PCT\",\"description\":\"100% bad: a,b<c>&\\\"q\\\"\\nnext line\",\"fingerprint\":\"0a31e8c02a787edfaafcf8289af4a5303a0a744698fe130af04d0e9508529b07\",\"location\":{\"lines\":{\"begin\":42,\"end\":42},\"path\":\"sources/a,b:c.adoc\"},\"severity\":\"major\",\"type\":\"issue\"},{\"categories\":[\"Style\"],\"check_name\":\"GLOBEX_WARN\",\"description\":\"Heads up\",\"fingerprint\":\"6d8888534056433d83805533758ac2094e56f7aabef96b07eb20b28c20dbbfc2\",\"location\":{\"lines\":{\"begin\":1,\"end\":1},\"path\":\"sources/b.adoc\"},\"severity\":\"minor\",\"type\":\"issue\"},{\"categories\":[\"Style\"],\"check_name\":\"ACME_INFO\",\"description\":\"FYI\",\"fingerprint\":\"e60e999bf990fa46c7aa93326f8fb89b874fd63ca86bad9416026af191ceeba9\",\"location\":{\"lines\":{\"begin\":1,\"end\":1},\"path\":\"\"},\"severity\":\"info\",\"type\":\"issue\"},{\"categories\":[\"Style\"],\"check_name\":\"ACME_HINT\",\"description\":\"Did you know?\",\"fingerprint\":\"46170b0bd5c036b4749733f17a30edc8f94cbdc9356f80091426e5809277520a\",\"location\":{\"lines\":{\"begin\":1,\"end\":1},\"path\":\"sources/c.adoc\"},\"severity\":\"info\",\"type\":\"issue\"}]\n"
+    },
+    {
+      "id": "ci/codeclimate-empty",
+      "operation": "codeclimate",
+      "diagnostics": [],
+      "output": "[]\n"
+    }
+  ]
+}

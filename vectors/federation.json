@@ -1,0 +1,253 @@
+{
+  "kind": "federation",
+  "description": "Federation helper goldens: schema-version negotiation and signed-profile trust status.",
+  "cases": [
+    {
+      "id": "federation/negotiate-common-highest",
+      "operation": "negotiate_schema",
+      "offered": [
+        "0.2.0",
+        "0.3.0"
+      ],
+      "supported": [
+        "0.3.0",
+        "0.4.0"
+      ],
+      "output": "0.3"
+    },
+    {
+      "id": "federation/negotiate-numeric-order",
+      "operation": "negotiate_schema",
+      "offered": [
+        "0.9.0",
+        "0.10.0"
+      ],
+      "supported": [
+        "0.10.0",
+        "0.9.0"
+      ],
+      "output": "0.10"
+    },
+    {
+      "id": "federation/negotiate-no-overlap",
+      "operation": "negotiate_schema",
+      "offered": [
+        "0.2.0"
+      ],
+      "supported": [
+        "0.3.0"
+      ],
+      "output": null
+    },
+    {
+      "id": "federation/negotiate-patch-ignored",
+      "operation": "negotiate_schema",
+      "offered": [
+        "0.3.1"
+      ],
+      "supported": [
+        "0.3.0"
+      ],
+      "output": "0.3"
+    },
+    {
+      "id": "federation/negotiate-major-mismatch",
+      "operation": "negotiate_schema",
+      "offered": [
+        "1.0.0"
+      ],
+      "supported": [
+        "0.3.0"
+      ],
+      "output": null
+    },
+    {
+      "id": "federation/negotiate-ignores-malformed",
+      "operation": "negotiate_schema",
+      "offered": [
+        "0.3.0",
+        "bad",
+        "0.3"
+      ],
+      "supported": [
+        "0.3.0"
+      ],
+      "output": "0.3"
+    },
+    {
+      "id": "federation/negotiate-empty",
+      "operation": "negotiate_schema",
+      "offered": [],
+      "supported": [
+        "0.3.0"
+      ],
+      "output": null
+    },
+    {
+      "id": "federation/negotiate-exact",
+      "operation": "negotiate_schema",
+      "offered": [
+        "0.3.0"
+      ],
+      "supported": [
+        "0.3.0"
+      ],
+      "output": "0.3"
+    },
+    {
+      "id": "federation/trust-unsigned",
+      "operation": "profile_trust",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.3.0",
+        "code_prefixes": [
+          "ACME_"
+        ]
+      },
+      "trusted_keys": {
+        "key-1": "4bdfa2b421a28ef5a7de1857ac90dbb41a1fb7cd9185248ec40b28e7f84a0193"
+      },
+      "revoked_keyids": [
+        "key-1"
+      ],
+      "output": "unsigned"
+    },
+    {
+      "id": "federation/trust-trusted",
+      "operation": "profile_trust",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.3.0",
+        "code_prefixes": [
+          "ACME_"
+        ],
+        "signature": {
+          "algorithm": "ed25519",
+          "keyid": "key-1",
+          "value": "c2lnbmF0dXJl"
+        }
+      },
+      "trusted_keys": {
+        "key-1": "4bdfa2b421a28ef5a7de1857ac90dbb41a1fb7cd9185248ec40b28e7f84a0193"
+      },
+      "revoked_keyids": [
+        "key-2"
+      ],
+      "output": "trusted"
+    },
+    {
+      "id": "federation/trust-revoked",
+      "operation": "profile_trust",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.3.0",
+        "code_prefixes": [
+          "ACME_"
+        ],
+        "signature": {
+          "algorithm": "ed25519",
+          "keyid": "key-1",
+          "value": "c2lnbmF0dXJl"
+        }
+      },
+      "trusted_keys": {
+        "key-1": "4bdfa2b421a28ef5a7de1857ac90dbb41a1fb7cd9185248ec40b28e7f84a0193"
+      },
+      "revoked_keyids": [
+        "key-1"
+      ],
+      "output": "revoked"
+    },
+    {
+      "id": "federation/trust-revoked-precedence",
+      "operation": "profile_trust",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.3.0",
+        "code_prefixes": [
+          "ACME_"
+        ],
+        "signature": {
+          "algorithm": "ed25519",
+          "keyid": "key-9",
+          "value": "c2lnbmF0dXJl"
+        }
+      },
+      "trusted_keys": {},
+      "revoked_keyids": [
+        "key-9"
+      ],
+      "output": "revoked"
+    },
+    {
+      "id": "federation/trust-unknown-key",
+      "operation": "profile_trust",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.3.0",
+        "code_prefixes": [
+          "ACME_"
+        ],
+        "signature": {
+          "algorithm": "ed25519",
+          "keyid": "key-2",
+          "value": "c2lnbmF0dXJl"
+        }
+      },
+      "trusted_keys": {
+        "key-1": "4bdfa2b421a28ef5a7de1857ac90dbb41a1fb7cd9185248ec40b28e7f84a0193"
+      },
+      "revoked_keyids": [],
+      "output": "unknown_key"
+    },
+    {
+      "id": "federation/trust-digest-mismatch",
+      "operation": "profile_trust",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.3.0",
+        "code_prefixes": [
+          "ACME_"
+        ],
+        "signature": {
+          "algorithm": "ed25519",
+          "keyid": "key-1",
+          "value": "c2lnbmF0dXJl"
+        }
+      },
+      "trusted_keys": {
+        "key-1": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "revoked_keyids": [],
+      "output": "digest_mismatch"
+    },
+    {
+      "id": "federation/trust-uppercase-pin",
+      "operation": "profile_trust",
+      "profile": {
+        "profile": "acme",
+        "source": "acme",
+        "schema_version": "0.3.0",
+        "code_prefixes": [
+          "ACME_"
+        ],
+        "signature": {
+          "algorithm": "ed25519",
+          "keyid": "key-1",
+          "value": "c2lnbmF0dXJl"
+        }
+      },
+      "trusted_keys": {
+        "key-1": "4BDFA2B421A28EF5A7DE1857AC90DBB41A1FB7CD9185248EC40B28E7F84A0193"
+      },
+      "revoked_keyids": [],
+      "output": "trusted"
+    }
+  ]
+}
