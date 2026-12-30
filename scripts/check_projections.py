@@ -8,10 +8,17 @@ Usage: python3 scripts/check_projections.py [--vectors-dir vectors]
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
 import sys
+import urllib.request
+
+SARIF_SCHEMA_URL = "https://json.schemastore.org/sarif-2.1.0.json"
+SARIF_SCHEMA_SHA256 = (
+    "c96eb2d311c37b0a38cbd18c52d79a68f778bbd2d831abed7412d9850740f785"
+)
 
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 SARIF_LEVELS = {"error", "warning", "note"}
@@ -244,9 +251,51 @@ CHECKERS = {
 }
 
 
+def load_official_sarif_schema(path):
+    if path:
+        with open(path, "rb") as handle:
+            data = handle.read()
+    else:
+        with urllib.request.urlopen(SARIF_SCHEMA_URL, timeout=30) as response:
+            data = response.read()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != SARIF_SCHEMA_SHA256:
+        raise RuntimeError(f"official SARIF schema checksum mismatch: {digest}")
+    return json.loads(data.decode("utf-8"))
+
+
+def check_sarif_official(failures, cases, sarif_schema_path, require_official):
+    sarif_cases = [case for case in cases if case.get("target") == "sarif"]
+    if not sarif_cases:
+        return 0
+    try:
+        from jsonschema.validators import validator_for
+
+        schema = load_official_sarif_schema(sarif_schema_path)
+        validator = validator_for(schema)(schema)
+    except Exception as error:  # noqa: BLE001 - missing package or network
+        if require_official:
+            fail(failures, "sarif-schema", f"cannot validate against the official SARIF 2.1.0 schema: {error}")
+        else:
+            print(f"check_projections.py: notice: official SARIF schema check skipped: {error}")
+        return 0
+    for case in sarif_cases:
+        errors = list(validator.iter_errors(case["output"]))
+        for error in errors[:5]:
+            path = "/".join(str(part) for part in error.absolute_path) or "/"
+            fail(failures, case["id"], f"official SARIF schema: {path}: {error.message}")
+    return len(sarif_cases)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--vectors-dir", default="vectors")
+    parser.add_argument("--sarif-schema", default=None, help="local copy of the official SARIF 2.1.0 schema")
+    parser.add_argument(
+        "--require-official-sarif",
+        action="store_true",
+        help="fail when the official SARIF 2.1.0 schema cannot be loaded",
+    )
     args = parser.parse_args()
     with open(os.path.join(args.vectors_dir, "projections.json"), encoding="utf-8") as handle:
         doc = json.load(handle)
@@ -258,12 +307,18 @@ def main():
             fail(failures, case.get("id", "?"), f"unknown projection target {case.get('target')!r}")
             continue
         checker(failures, case["id"], case["output"])
+    sarif_validated = check_sarif_official(
+        failures, cases, args.sarif_schema, args.require_official_sarif
+    )
     if failures:
         print(f"check_projections.py: {len(failures)} failure(s)")
         for failure in failures[:50]:
             print("  -", failure)
         return 1
-    print(f"check_projections.py: OK ({len(cases)} projection goldens checked)")
+    print(
+        f"check_projections.py: OK ({len(cases)} projection goldens checked, "
+        f"{sarif_validated} SARIF output(s) validated against the official SARIF 2.1.0 schema)"
+    )
     return 0
 
 
