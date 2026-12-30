@@ -41,6 +41,41 @@ def check_extra_kind(kind, kase, id, failures)
     if %w[sink_from_env correlation_id_from_env].include?(kase["operation"])
       fail!(failures, "#{id}: env must be an object") unless kase["env"].is_a?(Hash)
     end
+  when "federation"
+    op = kase["operation"]
+    fail!(failures, "#{id}: operation must be negotiate_schema or profile_trust") unless %w[negotiate_schema profile_trust].include?(op)
+    if op == "negotiate_schema"
+      fail!(failures, "#{id}: offered must be an array") unless kase["offered"].is_a?(Array)
+      fail!(failures, "#{id}: supported must be an array") unless kase["supported"].is_a?(Array)
+      fail!(failures, "#{id}: output must be a string or null") unless kase["output"].nil? || kase["output"].is_a?(String)
+    else
+      fail!(failures, "#{id}: profile must be an object") unless kase["profile"].is_a?(Hash)
+      fail!(failures, "#{id}: trusted_keys must be an object") unless kase["trusted_keys"].is_a?(Hash)
+      fail!(failures, "#{id}: revoked_keyids must be an array") unless kase["revoked_keyids"].is_a?(Array)
+      statuses = %w[unsigned revoked unknown_key digest_mismatch trusted]
+      fail!(failures, "#{id}: output must be one of #{statuses.join(', ')}") unless statuses.include?(kase["output"])
+    end
+  when "fixes"
+    fail!(failures, "#{id}: sources must be an object") unless kase["sources"].is_a?(Hash)
+    fail!(failures, "#{id}: diagnostics must be an array") unless kase["diagnostics"].is_a?(Array)
+    out = kase["output"]
+    unless out.is_a?(Hash) && out["sources"].is_a?(Hash) && out["applied"].is_a?(Integer) && out["skipped"].is_a?(Integer)
+      fail!(failures, "#{id}: output must have sources, applied and skipped")
+    end
+  when "agent"
+    fail!(failures, "#{id}: diagnostics must be an array") unless kase["diagnostics"].is_a?(Array)
+    unless kase["budget"].nil? || kase["budget"].is_a?(Integer)
+      fail!(failures, "#{id}: budget must be an integer or null")
+    end
+    fail!(failures, "#{id}: output must be a string") unless kase["output"].is_a?(String)
+  when "migrate"
+    fail!(failures, "#{id}: input must be an object") unless kase["input"].is_a?(Hash)
+    fail!(failures, "#{id}: output must be an object") unless kase["output"].is_a?(Hash)
+  when "ci_outputs"
+    ops = %w[github_annotations junit checkstyle codeclimate]
+    fail!(failures, "#{id}: operation must be one of #{ops.join(', ')}") unless ops.include?(kase["operation"])
+    fail!(failures, "#{id}: diagnostics must be an array") unless kase["diagnostics"].is_a?(Array)
+    fail!(failures, "#{id}: output must be a string") unless kase["output"].is_a?(String)
   end
 end
 
@@ -109,7 +144,7 @@ files.each do |kind, rel_path|
         end
         next
       end
-      if %w[projections derived policy stream].include?(kind)
+      if %w[projections derived policy stream federation fixes agent migrate ci_outputs].include?(kind)
         check_extra_kind(kind, kase, id, failures)
         next
       end

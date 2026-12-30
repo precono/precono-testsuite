@@ -1,0 +1,767 @@
+{
+  "kind": "fixes",
+  "description": "Fix applier goldens: safe/unsafe/manual applicability, offset ranges in Unicode scalar values, deletion, insertion, conflicts and skips.",
+  "cases": [
+    {
+      "id": "fixes/replace-safe",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 5
+                    }
+                  }
+                },
+                "replacement": "goodbye"
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "goodbye world"
+        },
+        "applied": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "fixes/delete-range",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 5
+                    },
+                    "end": {
+                      "offset": 11
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "hello"
+        },
+        "applied": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "fixes/insert-at-point",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 5
+                    },
+                    "end": {
+                      "offset": 5
+                    }
+                  }
+                },
+                "replacement": ","
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "hello, world"
+        },
+        "applied": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "fixes/unicode-scalar-offsets",
+      "sources": {
+        "a.txt": "héllo 😀 world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 8
+                    },
+                    "end": {
+                      "offset": 13
+                    }
+                  }
+                },
+                "replacement": "Precono"
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "héllo 😀 Precono"
+        },
+        "applied": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "fixes/unsafe-skipped",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "unsafe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 5
+                    }
+                  }
+                },
+                "replacement": "X"
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "hello world"
+        },
+        "applied": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "id": "fixes/unsafe-applied",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "unsafe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 5
+                    }
+                  }
+                },
+                "replacement": "X"
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "X world"
+        },
+        "applied": 1,
+        "skipped": 0
+      },
+      "unsafe": true
+    },
+    {
+      "id": "fixes/manual-never",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "manual",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 5
+                    }
+                  }
+                },
+                "replacement": "X"
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "hello world"
+        },
+        "applied": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "id": "fixes/overlap-conflict",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 5
+                    }
+                  }
+                },
+                "replacement": "X"
+              }
+            ]
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX2",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 3
+                    },
+                    "end": {
+                      "offset": 7
+                    }
+                  }
+                },
+                "replacement": "Y"
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "X world"
+        },
+        "applied": 1,
+        "skipped": 1
+      }
+    },
+    {
+      "id": "fixes/same-start-conflict",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 5
+                    }
+                  }
+                },
+                "replacement": "X"
+              }
+            ]
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX2",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 0
+                    }
+                  }
+                },
+                "replacement": "Z"
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "X world"
+        },
+        "applied": 1,
+        "skipped": 1
+      }
+    },
+    {
+      "id": "fixes/adjacent-no-conflict",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 5
+                    }
+                  }
+                },
+                "replacement": "A"
+              },
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 5
+                    },
+                    "end": {
+                      "offset": 11
+                    }
+                  }
+                },
+                "replacement": "B"
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "AB"
+        },
+        "applied": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "fixes/line-column-unsupported",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "line": 1,
+                      "column": 1
+                    },
+                    "end": {
+                      "line": 1,
+                      "column": 2
+                    }
+                  }
+                },
+                "replacement": "X"
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "hello world"
+        },
+        "applied": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "id": "fixes/unknown-artifact",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "b.txt",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 1
+                    }
+                  }
+                },
+                "replacement": "X"
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "hello world"
+        },
+        "applied": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "id": "fixes/out-of-range",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 12
+                    }
+                  }
+                },
+                "replacement": "X"
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "hello world"
+        },
+        "applied": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "id": "fixes/intra-fix-conflict",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 5
+                    }
+                  }
+                },
+                "replacement": "X"
+              },
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 3
+                    }
+                  }
+                },
+                "replacement": "Y"
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "X world"
+        },
+        "applied": 1,
+        "skipped": 1
+      }
+    },
+    {
+      "id": "fixes/ignores-diagnostics-without-fix",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "info",
+          "message": "no fix",
+          "source": "acme",
+          "code": "ACME_NOTICE"
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "hello world"
+        },
+        "applied": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "fixes/empty-diagnostics",
+      "sources": {
+        "a.txt": "hello world"
+      },
+      "diagnostics": [],
+      "output": {
+        "sources": {
+          "a.txt": "hello world"
+        },
+        "applied": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "fixes/multiple-artifacts",
+      "sources": {
+        "a.txt": "one",
+        "b.txt": "two"
+      },
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "a.txt",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 3
+                    }
+                  }
+                },
+                "replacement": "ONE"
+              }
+            ]
+          }
+        },
+        {
+          "schema_version": "0.3.0",
+          "severity": "error",
+          "message": "m",
+          "source": "acme",
+          "code": "ACME_FIX2",
+          "fix": {
+            "applicability": "safe",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "b.txt",
+                  "range": {
+                    "start": {
+                      "offset": 0
+                    },
+                    "end": {
+                      "offset": 3
+                    }
+                  }
+                },
+                "replacement": "TWO"
+              }
+            ]
+          }
+        }
+      ],
+      "output": {
+        "sources": {
+          "a.txt": "ONE",
+          "b.txt": "TWO"
+        },
+        "applied": 2,
+        "skipped": 0
+      }
+    }
+  ]
+}

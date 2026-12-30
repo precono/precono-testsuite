@@ -15,6 +15,11 @@
     "projections": "vectors/projections.json",
     "derived": "vectors/derived.json",
     "policy": "vectors/policy.json",
-    "stream": "vectors/stream.json"
+    "stream": "vectors/stream.json",
+    "federation": "vectors/federation.json",
+    "fixes": "vectors/fixes.json",
+    "agent": "vectors/agent.json",
+    "migrate": "vectors/migrate.json",
+    "ci_outputs": "vectors/ci_outputs.json"
   }
 }
