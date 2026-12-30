@@ -3,9 +3,9 @@
 Shared cross-runtime test vectors for **Precono** schema 0.3.0.
 
 Every Precono runtime (`precono-rs`, `precono-ruby`, `precono-python`,
-`precono-ts`) consumes this repository as a `testsuite/` submodule and runs the
-same vectors against its public API. A new vector added here must pass in every
-runtime.
+`precono-ts`, `precono-go`) consumes this repository as a `testsuite/` submodule
+and runs the same vectors against its public API. A new vector added here must
+pass in every runtime.
 
 ## Layout
 
@@ -29,6 +29,7 @@ runtime.
 | `vectors/agent.json` | Agent context projection goldens (`to_agent_context`). |
 | `vectors/migrate.json` | Schema migration goldens (`migrate`). |
 | `vectors/ci_outputs.json` | CI-native projections: GitHub Actions annotations, JUnit XML, Checkstyle XML, Code Climate JSON. |
+| `vectors/sarif_import.json` | SARIF 2.1.0 ingestion goldens (`from_sarif`). |
 | `scripts/check_vectors.rb` | Structural sanity check of the vector files. |
 
 ## Runtime contract
@@ -507,6 +508,53 @@ line endings.
   Code Climate issues plus a trailing newline: each issue
   `{"type": "issue", "check_name": <code>, "description": <message>, "categories": ["Bug"] for error else ["Style"], "severity": error->"major", warning->"minor", else "info", "location": {"path": <artifact or "">, "lines": {"begin": <line or 1>, "end": <line or 1>}}, "fingerprint": content_key(diagnostic)}`;
   empty input -> `[]\n`.
+
+## SARIF 2.1.0 ingestion (`vectors/sarif_import.json`)
+
+Each case has an `input` (a SARIF 2.1.0 log object, or an array of logs) and an
+`output` Diagnostics payload
+`{"schema_version": "0.3.0", "diagnostics": [...]}`.
+
+- **`from_sarif(sarif)`** — ingest SARIF 2.1.0 logs into Precono diagnostics.
+  An array input is processed in order as concatenated logs; non-object entries
+  and logs without a `runs` array contribute nothing. Each run is processed in
+  order, each result in order.
+- **Source** — normalized from `run.tool.driver.name` (fallback `sarif`):
+  lowercase ASCII alphanumerics, each run of other characters collapsed to
+  `_`, leading/trailing `_` trimmed; if empty or not starting with `a-z`,
+  prefix `sarif_` (or use `sarif` when empty).
+- **Code** — from `result.ruleId`, else the `rules[result.ruleIndex].id`, else
+  `SARIF_UNKNOWN`: uppercase ASCII alphanumerics, each run of other characters
+  collapsed to `_`, trimmed; if empty use `SARIF_UNKNOWN`; if not starting with
+  `A-Z`, prefix `SARIF_`. When the raw rule id differs from the normalized
+  code, the diagnostic carries `metadata.sarif_rule_id` with the raw value.
+- **Kind** — results with `kind` equal to `pass` or `notApplicable` are
+  skipped; all other kinds are included.
+- **Severity** — from `result.level`, else
+  `rules[ruleIndex].defaultConfiguration.level`, else `warning`:
+  `error` -> `error`, `warning` -> `warning`, `note` -> `info`,
+  `none` -> `hint`; unknown levels become `warning`.
+- **Message** — first non-empty string among `result.message.text`,
+  `result.message.markdown`, `rule.shortDescription.text`,
+  `rule.shortDescription.markdown`, and the normalized `code`.
+- **Location** — from the first `result.locations[].physicalLocation`:
+  non-empty `artifactLocation.uri` becomes `artifact`; a region with integer
+  `startLine` (and optional `startColumn`) becomes a
+  `range` (`start` line/column, `end` line = `endLine` or `startLine`, end
+  column = `endColumn`, or `startColumn` when the end line is the same as the
+  start line and `endColumn` is absent). Empty locations are omitted.
+- **Status** — a non-empty `result.suppressions` array sets
+  `status: "suppressed"`.
+- **Related** — each `relatedLocations` entry with a message and/or
+  physical location becomes `{code: <outer code>, message?, location?}` using
+  the same message and location rules.
+- **Fix** — the first `result.fixes` entry is mapped to
+  `fix: {applicability: "unsafe", rationale?, edits: [...]}`: each replacement
+  with a non-empty artifact URI and a valid `deletedRegion` range becomes an
+  edit `{location: {artifact, range}, replacement?}`; `replacement` is included
+  only when `insertedContent.text` is a non-empty string. `rationale` comes
+  from the fix `description.text`/`markdown`. Fixes with no valid edits are
+  omitted.
 
 ## Running the vectors
 

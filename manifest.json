@@ -20,6 +20,7 @@
     "fixes": "vectors/fixes.json",
     "agent": "vectors/agent.json",
     "migrate": "vectors/migrate.json",
-    "ci_outputs": "vectors/ci_outputs.json"
+    "ci_outputs": "vectors/ci_outputs.json",
+    "sarif_import": "vectors/sarif_import.json"
   }
 }

@@ -1,0 +1,1043 @@
+{
+  "kind": "sarif_import",
+  "description": "SARIF 2.1.0 ingestion goldens for from_sarif(sarif): Diagnostic fields, severity/kind mapping, locations, fixes, related locations, suppressions and metadata.",
+  "cases": [
+    {
+      "id": "sarif/basic-error",
+      "input": {
+        "version": "2.1.0",
+        "runs": [
+          {
+            "tool": {
+              "driver": {
+                "name": "ESLint",
+                "version": "9.0.0"
+              }
+            },
+            "results": [
+              {
+                "ruleId": "no-unused-vars",
+                "level": "error",
+                "message": {
+                  "text": "Unused variable \"x\"."
+                },
+                "locations": [
+                  {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "src/a.js"
+                      },
+                      "region": {
+                        "startLine": 3,
+                        "startColumn": 5,
+                        "endLine": 3,
+                        "endColumn": 12
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "code": "NO_UNUSED_VARS",
+            "severity": "error",
+            "message": "Unused variable \"x\".",
+            "source": "eslint",
+            "location": {
+              "artifact": "src/a.js",
+              "range": {
+                "start": {
+                  "line": 3,
+                  "column": 5
+                },
+                "end": {
+                  "line": 3,
+                  "column": 12
+                }
+              }
+            },
+            "metadata": {
+              "sarif_rule_id": "no-unused-vars"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarif/levels-and-defaults",
+      "input": {
+        "runs": [
+          {
+            "tool": {
+              "driver": {
+                "name": "linter",
+                "rules": [
+                  {
+                    "id": "E1",
+                    "defaultConfiguration": {
+                      "level": "error"
+                    }
+                  }
+                ]
+              }
+            },
+            "results": [
+              {
+                "ruleId": "E1",
+                "message": {
+                  "text": "inherits error"
+                }
+              },
+              {
+                "ruleId": "W1",
+                "level": "warning",
+                "message": {
+                  "text": "warn"
+                }
+              },
+              {
+                "ruleId": "N1",
+                "level": "note",
+                "message": {
+                  "text": "note"
+                }
+              },
+              {
+                "ruleId": "X1",
+                "level": "none",
+                "message": {
+                  "text": "none"
+                }
+              },
+              {
+                "ruleId": "D1",
+                "message": {
+                  "text": "default warning"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "code": "E1",
+            "severity": "error",
+            "message": "inherits error",
+            "source": "linter"
+          },
+          {
+            "code": "W1",
+            "severity": "warning",
+            "message": "warn",
+            "source": "linter"
+          },
+          {
+            "code": "N1",
+            "severity": "info",
+            "message": "note",
+            "source": "linter"
+          },
+          {
+            "code": "X1",
+            "severity": "hint",
+            "message": "none",
+            "source": "linter"
+          },
+          {
+            "code": "D1",
+            "severity": "warning",
+            "message": "default warning",
+            "source": "linter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarif/rule-and-source-normalization",
+      "input": {
+        "runs": [
+          {
+            "tool": {
+              "driver": {
+                "name": "C/C++ Tidy",
+                "rules": [
+                  {
+                    "id": "My.Rule",
+                    "shortDescription": {
+                      "text": "Use a safer call."
+                    }
+                  }
+                ]
+              }
+            },
+            "results": [
+              {
+                "ruleId": "C/C++ Rule-1",
+                "level": "warning",
+                "message": {
+                  "text": "rule id needing normalization"
+                }
+              },
+              {
+                "ruleIndex": 0,
+                "level": "error",
+                "message": {
+                  "text": "resolved by index"
+                }
+              },
+              {},
+              {
+                "ruleId": "123check",
+                "level": "note",
+                "message": {
+                  "text": "leading digit"
+                }
+              }
+            ]
+          },
+          {
+            "tool": {
+              "driver": {
+                "name": "acme"
+              }
+            },
+            "results": [
+              {
+                "ruleId": "ACME_ERROR",
+                "level": "error",
+                "message": {
+                  "text": "already canonical"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "code": "C_C_RULE_1",
+            "severity": "warning",
+            "message": "rule id needing normalization",
+            "source": "c_c_tidy",
+            "metadata": {
+              "sarif_rule_id": "C/C++ Rule-1"
+            }
+          },
+          {
+            "code": "MY_RULE",
+            "severity": "error",
+            "message": "resolved by index",
+            "source": "c_c_tidy",
+            "metadata": {
+              "sarif_rule_id": "My.Rule"
+            }
+          },
+          {
+            "code": "SARIF_UNKNOWN",
+            "severity": "warning",
+            "message": "SARIF_UNKNOWN",
+            "source": "c_c_tidy"
+          },
+          {
+            "code": "SARIF_123CHECK",
+            "severity": "info",
+            "message": "leading digit",
+            "source": "c_c_tidy",
+            "metadata": {
+              "sarif_rule_id": "123check"
+            }
+          },
+          {
+            "code": "ACME_ERROR",
+            "severity": "error",
+            "message": "already canonical",
+            "source": "acme"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarif/driver-name-fallback",
+      "input": {
+        "runs": [
+          {
+            "tool": {
+              "driver": {
+                "name": ""
+              }
+            },
+            "results": [
+              {
+                "ruleId": "r1",
+                "level": "warning",
+                "message": {
+                  "text": "idle"
+                }
+              }
+            ]
+          },
+          {
+            "tool": {
+              "driver": {
+                "name": "2to3"
+              }
+            },
+            "results": [
+              {
+                "ruleId": "r2",
+                "level": "warning",
+                "message": {
+                  "text": "digit tool"
+                }
+              }
+            ]
+          },
+          {
+            "tool": {},
+            "results": [
+              {
+                "ruleId": "r3",
+                "level": "warning",
+                "message": {
+                  "text": "no tool"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "code": "R1",
+            "severity": "warning",
+            "message": "idle",
+            "source": "sarif",
+            "metadata": {
+              "sarif_rule_id": "r1"
+            }
+          },
+          {
+            "code": "R2",
+            "severity": "warning",
+            "message": "digit tool",
+            "source": "sarif_2to3",
+            "metadata": {
+              "sarif_rule_id": "r2"
+            }
+          },
+          {
+            "code": "R3",
+            "severity": "warning",
+            "message": "no tool",
+            "source": "sarif",
+            "metadata": {
+              "sarif_rule_id": "r3"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarif/locations",
+      "input": {
+        "runs": [
+          {
+            "tool": {
+              "driver": {
+                "name": "linter"
+              }
+            },
+            "results": [
+              {
+                "ruleId": "R1",
+                "level": "warning",
+                "message": {
+                  "text": "artifact only"
+                },
+                "locations": [
+                  {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "docs/a.adoc"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "ruleId": "R2",
+                "level": "warning",
+                "message": {
+                  "text": "line only"
+                },
+                "locations": [
+                  {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "src/b.rs"
+                      },
+                      "region": {
+                        "startLine": 10
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "ruleId": "R3",
+                "level": "warning",
+                "message": {
+                  "text": "line and column"
+                },
+                "locations": [
+                  {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "src/c.rs"
+                      },
+                      "region": {
+                        "startLine": 7,
+                        "startColumn": 4
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "ruleId": "R4",
+                "level": "warning",
+                "message": {
+                  "text": "no physical location"
+                },
+                "locations": [
+                  {
+                    "logicalLocations": [
+                      {
+                        "name": "main"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "ruleId": "R5",
+                "level": "warning",
+                "message": {
+                  "text": "end line extension"
+                },
+                "locations": [
+                  {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "src/d.rs"
+                      },
+                      "region": {
+                        "startLine": 2,
+                        "startColumn": 3,
+                        "endLine": 4
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "code": "R1",
+            "severity": "warning",
+            "message": "artifact only",
+            "source": "linter",
+            "location": {
+              "artifact": "docs/a.adoc"
+            }
+          },
+          {
+            "code": "R2",
+            "severity": "warning",
+            "message": "line only",
+            "source": "linter",
+            "location": {
+              "artifact": "src/b.rs",
+              "range": {
+                "start": {
+                  "line": 10
+                },
+                "end": {
+                  "line": 10
+                }
+              }
+            }
+          },
+          {
+            "code": "R3",
+            "severity": "warning",
+            "message": "line and column",
+            "source": "linter",
+            "location": {
+              "artifact": "src/c.rs",
+              "range": {
+                "start": {
+                  "line": 7,
+                  "column": 4
+                },
+                "end": {
+                  "line": 7,
+                  "column": 4
+                }
+              }
+            }
+          },
+          {
+            "code": "R4",
+            "severity": "warning",
+            "message": "no physical location",
+            "source": "linter"
+          },
+          {
+            "code": "R5",
+            "severity": "warning",
+            "message": "end line extension",
+            "source": "linter",
+            "location": {
+              "artifact": "src/d.rs",
+              "range": {
+                "start": {
+                  "line": 2,
+                  "column": 3
+                },
+                "end": {
+                  "line": 4
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarif/kind-filter",
+      "input": {
+        "runs": [
+          {
+            "tool": {
+              "driver": {
+                "name": "linter"
+              }
+            },
+            "results": [
+              {
+                "ruleId": "R1",
+                "kind": "fail",
+                "level": "error",
+                "message": {
+                  "text": "fails"
+                }
+              },
+              {
+                "ruleId": "R2",
+                "kind": "pass",
+                "level": "error",
+                "message": {
+                  "text": "passes"
+                }
+              },
+              {
+                "ruleId": "R3",
+                "kind": "notApplicable",
+                "level": "warning",
+                "message": {
+                  "text": "n/a"
+                }
+              },
+              {
+                "ruleId": "R4",
+                "kind": "informational",
+                "level": "note",
+                "message": {
+                  "text": "info"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "code": "R1",
+            "severity": "error",
+            "message": "fails",
+            "source": "linter"
+          },
+          {
+            "code": "R4",
+            "severity": "info",
+            "message": "info",
+            "source": "linter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarif/suppressions",
+      "input": {
+        "runs": [
+          {
+            "tool": {
+              "driver": {
+                "name": "linter"
+              }
+            },
+            "results": [
+              {
+                "ruleId": "R1",
+                "level": "error",
+                "message": {
+                  "text": "suppressed"
+                },
+                "suppressions": [
+                  {
+                    "kind": "inSource",
+                    "justification": "known issue"
+                  }
+                ]
+              },
+              {
+                "ruleId": "R2",
+                "level": "error",
+                "message": {
+                  "text": "not suppressed"
+                },
+                "suppressions": []
+              }
+            ]
+          }
+        ]
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "code": "R1",
+            "severity": "error",
+            "message": "suppressed",
+            "source": "linter",
+            "status": "suppressed"
+          },
+          {
+            "code": "R2",
+            "severity": "error",
+            "message": "not suppressed",
+            "source": "linter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarif/fixes",
+      "input": {
+        "runs": [
+          {
+            "tool": {
+              "driver": {
+                "name": "linter"
+              }
+            },
+            "results": [
+              {
+                "ruleId": "R1",
+                "level": "error",
+                "message": {
+                  "text": "has fix"
+                },
+                "fixes": [
+                  {
+                    "description": {
+                      "text": "Replace var with let"
+                    },
+                    "artifactChanges": [
+                      {
+                        "artifactLocation": {
+                          "uri": "src/a.js"
+                        },
+                        "replacements": [
+                          {
+                            "deletedRegion": {
+                              "startLine": 1,
+                              "startColumn": 1,
+                              "endLine": 1,
+                              "endColumn": 4
+                            },
+                            "insertedContent": {
+                              "text": "let"
+                            }
+                          },
+                          {
+                            "deletedRegion": {
+                              "startLine": 5,
+                              "startColumn": 1,
+                              "endLine": 5,
+                              "endColumn": 9
+                            }
+                          },
+                          {
+                            "insertedContent": {
+                              "text": "missing deletedRegion"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "description": {
+                      "text": "second fix ignored"
+                    }
+                  }
+                ]
+              },
+              {
+                "ruleId": "R2",
+                "level": "warning",
+                "message": {
+                  "text": "fix without valid edits"
+                },
+                "fixes": [
+                  {
+                    "description": {
+                      "text": "useless"
+                    },
+                    "artifactChanges": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "code": "R1",
+            "severity": "error",
+            "message": "has fix",
+            "source": "linter",
+            "fix": {
+              "applicability": "unsafe",
+              "edits": [
+                {
+                  "location": {
+                    "artifact": "src/a.js",
+                    "range": {
+                      "start": {
+                        "line": 1,
+                        "column": 1
+                      },
+                      "end": {
+                        "line": 1,
+                        "column": 4
+                      }
+                    }
+                  },
+                  "replacement": "let"
+                },
+                {
+                  "location": {
+                    "artifact": "src/a.js",
+                    "range": {
+                      "start": {
+                        "line": 5,
+                        "column": 1
+                      },
+                      "end": {
+                        "line": 5,
+                        "column": 9
+                      }
+                    }
+                  }
+                }
+              ],
+              "rationale": "Replace var with let"
+            }
+          },
+          {
+            "code": "R2",
+            "severity": "warning",
+            "message": "fix without valid edits",
+            "source": "linter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarif/related-locations",
+      "input": {
+        "runs": [
+          {
+            "tool": {
+              "driver": {
+                "name": "linter"
+              }
+            },
+            "results": [
+              {
+                "ruleId": "R1",
+                "level": "error",
+                "message": {
+                  "text": "primary"
+                },
+                "relatedLocations": [
+                  {
+                    "message": {
+                      "text": "defined here"
+                    },
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "src/b.js"
+                      },
+                      "region": {
+                        "startLine": 2,
+                        "startColumn": 1,
+                        "endLine": 2,
+                        "endColumn": 4
+                      }
+                    }
+                  },
+                  {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "src/c.js"
+                      }
+                    }
+                  },
+                  {
+                    "message": {
+                      "text": "message only"
+                    }
+                  },
+                  {}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "code": "R1",
+            "severity": "error",
+            "message": "primary",
+            "source": "linter",
+            "related": [
+              {
+                "code": "R1",
+                "message": "defined here",
+                "location": {
+                  "artifact": "src/b.js",
+                  "range": {
+                    "start": {
+                      "line": 2,
+                      "column": 1
+                    },
+                    "end": {
+                      "line": 2,
+                      "column": 4
+                    }
+                  }
+                }
+              },
+              {
+                "code": "R1",
+                "location": {
+                  "artifact": "src/c.js"
+                }
+              },
+              {
+                "code": "R1",
+                "message": "message only"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarif/message-fallback",
+      "input": {
+        "runs": [
+          {
+            "tool": {
+              "driver": {
+                "name": "linter",
+                "rules": [
+                  {
+                    "id": "R1",
+                    "shortDescription": {
+                      "text": "rule description"
+                    }
+                  },
+                  {
+                    "id": "R2",
+                    "shortDescription": {
+                      "markdown": "**markdown rule**"
+                    }
+                  },
+                  {
+                    "id": "R3"
+                  }
+                ]
+              }
+            },
+            "results": [
+              {
+                "ruleId": "R1",
+                "message": {
+                  "markdown": "markdown message"
+                }
+              },
+              {
+                "ruleId": "R2"
+              },
+              {
+                "ruleId": "R3",
+                "message": {
+                  "text": ""
+                }
+              },
+              {
+                "ruleId": "R1",
+                "message": {
+                  "text": "explicit text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "output": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "code": "R1",
+            "severity": "warning",
+            "message": "markdown message",
+            "source": "linter"
+          },
+          {
+            "code": "R2",
+            "severity": "warning",
+            "message": "**markdown rule**",
+            "source": "linter"
+          },
+          {
+            "code": "R3",
+            "severity": "warning",
+            "message": "R3",
+            "source": "linter"
+          },
+          {
+            "code": "R1",
+            "severity": "warning",
+            "message": "explicit text",
+            "source": "linter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarif/multiple-runs-and-array-of-logs",
+      "input": [
+        {
+          "runs": [
+            {
+              "tool": {
+                "driver": {
+                  "name": "first_tool"
+                }
+              },
+              "results": [
+                {
+                  "ruleId": "FIRST_RULE",
+                  "level": "error",
+                  "message": {
+                    "text": "from first log"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "tool": {
+                "driver": {
+                  "name": "second-tool"
+                }
+              },
+              "results": [
+                {
+                  "ruleId": "second-rule",
+                  "level": "warning",
+                  "message": {
+                    "text": "from second log"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "schema_version": "0.3.0",
+        "diagnostics": [
+          {
+            "code": "FIRST_RULE",
+            "severity": "error",
+            "message": "from first log",
+            "source": "first_tool"
+          },
+          {
+            "code": "SECOND_RULE",
+            "severity": "warning",
+            "message": "from second log",
+            "source": "second_tool",
+            "metadata": {
+              "sarif_rule_id": "second-rule"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarif/empty-log",
+      "input": {},
+      "output": {
+        "schema_version": "0.3.0",
+        "diagnostics": []
+      }
+    }
+  ]
+}
