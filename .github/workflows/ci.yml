@@ -27,7 +27,7 @@ jobs:
         with:
           repository: precono/precono-schema
           path: precono-schema
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v4
