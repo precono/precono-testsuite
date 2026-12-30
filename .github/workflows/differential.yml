@@ -13,27 +13,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout testsuite
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Checkout precono-ruby
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: precono/precono-ruby
           path: rt-ruby
           submodules: recursive
       - name: Checkout precono-rs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: precono/precono-rs
           path: rt-rs
           submodules: recursive
       - name: Checkout precono-py
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: precono/precono-py
           path: rt-py
           submodules: recursive
       - name: Checkout precono-ts
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: precono/precono-ts
           path: rt-ts
