@@ -516,3 +516,24 @@ check the vectors themselves:
 ```sh
 ruby scripts/check_vectors.rb
 ```
+
+For third-party or CLI-only runtimes, `scripts/conformance_cli.py` drives any
+Precono-compatible CLI (`validate FILE` exiting 0/1 and printing
+`/pointer [keyword]` violations, and `canonicalize FILE`):
+
+```sh
+python3 scripts/conformance_cli.py --command "my-precono" --cwd path/to/runtime
+```
+
+Independent checks and performance:
+
+```sh
+# projection goldens, including validation of SARIF outputs against the
+# official OASIS SARIF 2.1.0 schema (checksum-pinned; --require-official-sarif
+# makes an unavailable schema a failure)
+python3 scripts/check_projections.py --require-official-sarif
+# cross-runtime differential fuzzing (validate + canonicalize)
+python3 scripts/differential_fuzz.py --cases 60 --ruby "..." --rs "..." --py "..." --ts "..."
+# cross-runtime benchmarks with a generous per-invocation time budget
+python3 scripts/benchmark.py --cases 20 --ruby "..." --rs "..." --py "..." --ts "..."
+```

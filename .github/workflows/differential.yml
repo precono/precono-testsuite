@@ -59,3 +59,10 @@ jobs:
             --rs "rt-rs::./target/debug/precono" \
             --py "rt-py::env PYTHONPATH=src python -m precono" \
             --ts "rt-ts::node dist/cli.js"
+      - name: Run cross-runtime benchmarks
+        run: |
+          python3 scripts/benchmark.py --cases 20 \
+            --ruby "rt-ruby::ruby -Ilib bin/precono" \
+            --rs "rt-rs::./target/debug/precono" \
+            --py "rt-py::env PYTHONPATH=src python -m precono" \
+            --ts "rt-ts::node dist/cli.js"

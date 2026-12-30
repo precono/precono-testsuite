@@ -42,6 +42,6 @@ jobs:
       - name: Independent schema validation (Node ajv)
         run: node scripts/independent_check.mjs --schema-dir precono-schema
       - name: Projection golden checks
-        run: python3 scripts/check_projections.py
+        run: python3 scripts/check_projections.py --require-official-sarif
       - name: JSON-LD expansion check
         run: python3 scripts/check_jsonld.py --schema-dir precono-schema
