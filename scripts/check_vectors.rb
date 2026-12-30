@@ -76,6 +76,12 @@ def check_extra_kind(kind, kase, id, failures)
     fail!(failures, "#{id}: operation must be one of #{ops.join(', ')}") unless ops.include?(kase["operation"])
     fail!(failures, "#{id}: diagnostics must be an array") unless kase["diagnostics"].is_a?(Array)
     fail!(failures, "#{id}: output must be a string") unless kase["output"].is_a?(String)
+  when "sarif_import"
+    fail!(failures, "#{id}: input must be an object or array") unless kase["input"].is_a?(Hash) || kase["input"].is_a?(Array)
+    out = kase["output"]
+    unless out.is_a?(Hash) && out["schema_version"] == "0.3.0" && out["diagnostics"].is_a?(Array)
+      fail!(failures, "#{id}: output must have schema_version 0.3.0 and a diagnostics array")
+    end
   end
 end
 
@@ -144,7 +150,7 @@ files.each do |kind, rel_path|
         end
         next
       end
-      if %w[projections derived policy stream federation fixes agent migrate ci_outputs].include?(kind)
+      if %w[projections derived policy stream federation fixes agent migrate ci_outputs sarif_import].include?(kind)
         check_extra_kind(kind, kase, id, failures)
         next
       end
