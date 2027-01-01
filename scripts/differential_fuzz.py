@@ -23,8 +23,10 @@ Usage:
 
 import argparse
 import json
+import math
 import os
 import random
+import struct
 import shlex
 import subprocess
 import sys
@@ -355,10 +357,19 @@ def gen_policy(r, valid=True):
 GENERATORS = [gen_diagnostic, gen_log_event, gen_channel, gen_diagnostics, gen_provenance, gen_envelope, gen_policy]
 
 
+def random_float(r):
+    while True:
+        value = struct.unpack(">d", r.getrandbits(64).to_bytes(8, "big"))[0]
+        if math.isfinite(value):
+            return value
+
+
 def random_json(r, depth=0):
     if depth > 3:
-        return r.choice([None, True, False, 0, 1, -1, 1.5, 1e21, 1e-7, 0.000001, "", rand_str(r, 8)])
-    kind = r.randint(0, 6)
+        return r.choice([None, True, False, 0, 1, -1, 1.5, 1e21, 1e-7, 0.000001, random_float(r), "", rand_str(r, 8)])
+    kind = r.randint(0, 7)
+    if kind == 7:
+        return random_float(r)
     if kind == 0:
         return {rand_word(r): random_json(r, depth + 1) for _ in range(r.randint(0, 4))}
     if kind == 1:
