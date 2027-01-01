@@ -13,7 +13,8 @@ Usage:
     --ruby "rt-ruby::ruby -Ilib bin/precono" \
     --rs "rt-rs::./target/debug/precono" \
     --py "rt-py::env PYTHONPATH=src python -m precono" \
-    --ts "rt-ts::node dist/cli.js"
+    --ts "rt-ts::node dist/cli.js" \
+    --go "rt-go::./bin/precono"
 """
 
 import argparse
@@ -25,12 +26,13 @@ import sys
 import tempfile
 import time
 
-RUNTIMES = ["ruby", "rs", "py", "ts"]
+RUNTIMES = ["ruby", "rs", "py", "ts", "go"]
 ENV_NAMES = {
     "ruby": "PRECONO_RUBY_CLI",
     "rs": "PRECONO_RS_CLI",
     "py": "PRECONO_PY_CLI",
     "ts": "PRECONO_TS_CLI",
+    "go": "PRECONO_GO_CLI",
 }
 
 
@@ -99,7 +101,7 @@ def main():
         sys.exit(
             "missing runtime CLI command(s) for: "
             + ", ".join(missing)
-            + " (pass --ruby/--rs/--py/--ts or set PRECONO_*_CLI)"
+            + " (pass --ruby/--rs/--py/--ts/--go or set PRECONO_*_CLI)"
         )
 
     cases = make_cases(args.cases)

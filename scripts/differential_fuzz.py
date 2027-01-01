@@ -30,12 +30,13 @@ import subprocess
 import sys
 import tempfile
 
-RUNTIMES = ["ruby", "rs", "py", "ts"]
+RUNTIMES = ["ruby", "rs", "py", "ts", "go"]
 ENV_NAMES = {
     "ruby": "PRECONO_RUBY_CLI",
     "rs": "PRECONO_RS_CLI",
     "py": "PRECONO_PY_CLI",
     "ts": "PRECONO_TS_CLI",
+    "go": "PRECONO_GO_CLI",
 }
 
 CODES = ["ACME_PARSE_ERROR", "ACME_NOTICE", "EXAMPLE_NOTICE", "STANDOC_38", "ACME_ITEM_NOT_FOUND"]
@@ -430,7 +431,7 @@ def main():
     if missing:
         sys.exit(
             "missing runtime CLI command(s) for: " + ", ".join(missing)
-            + " (pass --ruby/--rs/--py/--ts or set PRECONO_*_CLI)"
+            + " (pass --ruby/--rs/--py/--ts/--go or set PRECONO_*_CLI)"
         )
 
     r = random.Random(args.seed)
