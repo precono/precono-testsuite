@@ -35,7 +35,7 @@ jobs:
           node-version: '24'
       - name: Install CI-only validation tools
         run: |
-          python -m pip install --quiet jsonschema rfc3339-validator pyld
+          python -m pip install --quiet --require-hashes -r scripts/requirements-ci.txt
           npm ci --prefix scripts --no-audit --no-fund
       - name: Independent schema validation (Python jsonschema)
         run: python3 scripts/independent_check.py --schema-dir precono-schema
