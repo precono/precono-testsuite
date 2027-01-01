@@ -580,8 +580,8 @@ Independent checks and performance:
 # official OASIS SARIF 2.1.0 schema (checksum-pinned; --require-official-sarif
 # makes an unavailable schema a failure)
 python3 scripts/check_projections.py --require-official-sarif
-# cross-runtime differential fuzzing (validate + canonicalize)
-python3 scripts/differential_fuzz.py --cases 60 --ruby "..." --rs "..." --py "..." --ts "..."
+# cross-runtime differential fuzzing across all five runtimes (validate + canonicalize)
+python3 scripts/differential_fuzz.py --cases 60 --ruby "..." --rs "..." --py "..." --ts "..." --go "..."
 # cross-runtime benchmarks with a generous per-invocation time budget
-python3 scripts/benchmark.py --cases 20 --ruby "..." --rs "..." --py "..." --ts "..."
+python3 scripts/benchmark.py --cases 20 --ruby "..." --rs "..." --py "..." --ts "..." --go "..."
 ```

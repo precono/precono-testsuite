@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
 
 permissions:
   contents: read
@@ -38,6 +39,12 @@ jobs:
           repository: precono/precono-ts
           path: rt-ts
           submodules: recursive
+      - name: Checkout precono-go
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: precono/precono-go
+          path: rt-go
+          submodules: recursive
       - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1
         with:
           ruby-version: '4.0'
@@ -48,21 +55,29 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '24'
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: rt-go/go.mod
+          cache: true
       - name: Build runtime CLIs
         run: |
           (cd rt-rs && cargo build --bins)
           (cd rt-ts && npm ci && npm run build)
+          mkdir -p rt-go/bin
+          (cd rt-go && go build -o bin/precono ./cmd/precono)
       - name: Run differential fuzz harness
         run: |
           python3 scripts/differential_fuzz.py --cases 60 \
             --ruby "rt-ruby::ruby -Ilib bin/precono" \
             --rs "rt-rs::./target/debug/precono" \
             --py "rt-py::env PYTHONPATH=src python -m precono" \
-            --ts "rt-ts::node dist/cli.js"
+            --ts "rt-ts::node dist/cli.js" \
+            --go "rt-go::./bin/precono"
       - name: Run cross-runtime benchmarks
         run: |
           python3 scripts/benchmark.py --cases 20 \
             --ruby "rt-ruby::ruby -Ilib bin/precono" \
             --rs "rt-rs::./target/debug/precono" \
             --py "rt-py::env PYTHONPATH=src python -m precono" \
-            --ts "rt-ts::node dist/cli.js"
+            --ts "rt-ts::node dist/cli.js" \
+            --go "rt-go::./bin/precono"
